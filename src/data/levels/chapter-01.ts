@@ -3,7 +3,7 @@ import type { Level } from "../types.ts";
 /**
  * Chapter 1: Hallo & Familie.
  *
- * The learner is new in Dhaka, meets Shefa and is invited by her family.
+ * The learner is new in Dhaka, meets Shefa and is invited for tea by an aunty from the neighbourhood.
  * All texts fit any learner: "{name}" becomes the name from the start screen.
  *
  * Phonetics: every word has its first syllable marked, because Bangla stresses
@@ -189,8 +189,8 @@ export const chapter01: Level[] = [
   {
     kind: "teach",
     number: 2,
-    title: "Zu Besuch bei Shefas Eltern",
-    situation: "Shefas Familie hat dich zum Tee eingeladen. Die Tür geht auf und ihre Mutter steht vor dir. Jetzt zählt der höfliche Gruß.",
+    title: "Zu Besuch bei einer Tante",
+    situation: "Eine Tante aus der Nachbarschaft hat dich zum Tee eingeladen. Verwandt seid ihr nicht, aber „Tante“ sagt hier jeder. Jetzt zählt der höfliche Gruß.",
     words: [
       {
         id: "l02-w1",
@@ -305,7 +305,7 @@ export const chapter01: Level[] = [
       },
     ],
     dialogue: {
-      scene: "An der Haustür von Shefas Eltern",
+      scene: "An der Haustür der Tante",
       lines: [
         {
           id: "l02-d1",
@@ -316,7 +316,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l02-d2",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**o**-a-la-i-kum **as**-ssa-lam! **ah**-scho, **bo**-scho.",
           bangla: "ওয়ালাইকুম আসসালাম! আসো, বসো।",
           german: "Guten Tag! Komm, setz dich.",
@@ -331,7 +331,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l02-d4",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**bha**-lo **ah**-tschi. **tu**-mi **ke**-mon **ah**-tscho?",
           bangla: "ভালো আছি। তুমি কেমন আছো?",
           german: "Mir geht es gut. Wie geht es dir?",
@@ -659,7 +659,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l04-d2",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**at**-tscha. **kal**-ke **ah**-bar **ah**-scho!",
           bangla: "আচ্ছা। কালকে আবার আসো!",
           german: "Okay. Komm morgen wieder!",
@@ -674,7 +674,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l04-d4",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**scho**-ba-i-ke **ssa**-lam **di**-o. **bha**-lo **the**-ko!",
           bangla: "সবাইকে সালাম দিও। ভালো থেকো!",
           german: "Grüß alle von mir. Mach es gut!",
@@ -693,10 +693,10 @@ export const chapter01: Level[] = [
   {
     kind: "boss",
     number: 5,
-    title: "Die große Familienfeier",
-    situation: "Alle sind da: Shefa, ihre Mutter und Gäste, die dich noch nicht kennen. Du kannst schon alles, was du brauchst!",
+    title: "Die große Feier",
+    situation: "Bei der Tante sind alle da: Shefa, die halbe Nachbarschaft und Gäste, die dich noch nicht kennen. Du kannst schon alles, was du brauchst!",
     dialogue: {
-      scene: "Familienfeier bei Shefas Eltern",
+      scene: "Feier im Wohnzimmer der Tante",
       lines: [
         {
           id: "l05-d1",
@@ -707,7 +707,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l05-d2",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**o**-a-la-i-kum **as**-ssa-lam! **bha**-lo **ah**-tschi. **ah**-scho, **bo**-scho.",
           bangla: "ওয়ালাইকুম আসসালাম! ভালো আছি। আসো, বসো।",
           german: "Guten Tag! Uns geht es gut. Komm, setz dich.",
@@ -781,7 +781,7 @@ export const chapter01: Level[] = [
         },
         {
           id: "l05-d12",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**at**-tscha. **kal**-ke **ah**-bar **ah**-scho!",
           bangla: "আচ্ছা। কালকে আবার আসো!",
           german: "Okay. Komm morgen wieder!",

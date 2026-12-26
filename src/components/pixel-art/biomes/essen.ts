@@ -251,7 +251,7 @@ export const essen: BiomeArt = {
         { sprite: "yum", x: -36, y: -24, optional: true, attached: true },
         { sprite: "spices", x: 2, y: 22, optional: true },
         { sprite: "snackTable", x: 60, y: 6, optional: true },
-        { sprite: "mother", x: 40, y: 32, optional: true },
+        { sprite: "aunty", x: 40, y: 32, optional: true },
         { sprite: "bananaPlant", x: -68, y: 0, optional: true },
         { sprite: "bunting", x: 0, y: -64, optional: true },
       ],

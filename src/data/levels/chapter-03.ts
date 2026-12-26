@@ -3,7 +3,7 @@ import type { Level } from "../types.ts";
 /**
  * Chapter 3: Essen & Chai.
  *
- * Sellers and Shefa's mother are addressed with "apni", Meem and Sadman with "tumi".
+ * Sellers and the aunty are addressed with "apni", Meem and Sadman with "tumi".
  * Sellers are called "mama" (uncle), as everybody in Dhaka does.
  *
  * Phonetics: as in chapter 1. "ng" in "rong" is one sound, as in the German "Gong".
@@ -90,7 +90,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**dudh** **tscha**, **na**-ki **rong** **tscha**?",
         bangla: "দুধ চা, নাকি রং চা?",
         german: "Tee mit Milch oder schwarzer Tee?",
-        needsReview: "Is রং চা the usual name for black tea?",
         literal: "Milch Tee oder Farbe Tee?",
         tip: "„Rong“ reimt sich auf „Gong“ und heißt „Farbe“. Schwarzer Tee ist hier also „Farbtee“.",
         register: "neutral",
@@ -187,7 +186,7 @@ export const chapter03: Level[] = [
     kind: "teach",
     number: 12,
     title: "Nimm noch was!",
-    situation: "Abendessen bei Shefas Eltern. Dein Teller ist nie leer, denn ihre Mutter hat den Löffel schon wieder in der Hand.",
+    situation: "Abendessen bei der Tante. Dein Teller ist nie leer, denn sie hat den Löffel schon wieder in der Hand.",
     words: [
       {
         id: "l12-w1",
@@ -284,7 +283,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**an**-ti, **kha**-bar **khub** **mo**-dscha **ho**-je-tsche",
         bangla: "আন্টি, খাবার খুব মজা হয়েছে",
         german: "Tante, das Essen ist richtig lecker geworden.",
-        needsReview: "Is খাবার খুব মজা হয়েছে a natural compliment for the cook?",
         tip: "„Ho-je-tsche“ kennst du aus „Was ist los?“. Hier heißt es „ist geworden“.",
         register: "neutral",
         alsoCorrect: ["খাবার খুব মজা হয়েছে, আন্টি"],
@@ -307,11 +305,11 @@ export const chapter03: Level[] = [
       },
     ],
     dialogue: {
-      scene: "Am Esstisch bei Shefas Eltern, es duftet nach Reis und Gewürzen",
+      scene: "Am Esstisch der Tante, es duftet nach Reis und Gewürzen",
       lines: [
         {
           id: "l12-d1",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**ah**-scho, **bo**-scho! **bhat**, **matsch** **ar** **dal** **ah**-tsche.",
           bangla: "আসো, বসো! ভাত, মাছ আর ডাল আছে।",
           german: "Komm, setz dich! Es gibt Reis, Fisch und Linsen.",
@@ -326,7 +324,7 @@ export const chapter03: Level[] = [
         },
         {
           id: "l12-d3",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**khub** **bha**-lo! **matsch** **kha**-be?",
           bangla: "খুব ভালো! মাছ খাবে?",
           german: "Sehr gut! Möchtest du Fisch?",
@@ -341,7 +339,7 @@ export const chapter03: Level[] = [
         },
         {
           id: "l12-d5",
-          speaker: "mutter",
+          speaker: "tante",
           germanPhonetic: "**ar** **ek**-tu **na**-o!",
           bangla: "আর একটু নাও!",
           german: "Nimm noch ein bisschen!",
@@ -440,7 +438,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**ek**-tu **kom** **ra**-khen",
         bangla: "একটু কম রাখেন",
         german: "Machen Sie es etwas billiger.",
-        needsReview: "Is একটু কম রাখেন what you say when bargaining?",
         literal: "Ein bisschen weniger behalten Sie",
         tip: "„Kom“ heißt „weniger“. Dazu lächeln, das wirkt besser als jedes Argument.",
         register: "apni",
@@ -462,7 +459,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**ma**-ma, **ah**-mer **ke**-dschi **ko**-to?",
         bangla: "মামা, আমের কেজি কত?",
         german: "Onkel, was kostet das Kilo Mangos?",
-        needsReview: "Is আমের কেজি কত? natural at a fruit stall?",
         tip: "Genau hinhören: „ah-mer“ heißt „von der Mango“, „ah-mar“ heißt „mein“.",
         register: "neutral",
         alsoCorrect: ["আমের কেজি কত, মামা"],
@@ -587,7 +583,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**khi**-da",
         bangla: "খিদা",
         german: "Hunger",
-        needsReview: "খিদা or ক্ষুধা: which one do people in Dhaka say?",
         tip: "Das Alltagswort. In Büchern findest du oft „khu-dha“.",
         register: "neutral",
       },
@@ -598,7 +593,6 @@ export const chapter03: Level[] = [
         germanPhonetic: "**ah**-mar **khi**-da **le**-ge-tsche",
         bangla: "আমার খিদা লেগেছে",
         german: "Ich habe Hunger.",
-        needsReview: "Is আমার খিদা লেগেছে right for: I'm hungry?",
         literal: "Mein Hunger hat sich gemeldet",
         alsoCorrect: ["খিদা লেগেছে আমার"],
         tip: "Vorsicht bei Familien: Nach diesem Satz steht in zwei Minuten Essen auf dem Tisch.",

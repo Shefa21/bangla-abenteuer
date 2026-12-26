@@ -101,7 +101,6 @@ export const chapter05: Level[] = [
         tip: "„E-i“ ist „dies“, „kha-ne“ ist der Ort. Zusammen: genau hier!",
         register: "apni",
         alsoCorrect: ["থামেন এইখানে"],
-        needsReview: "Would you tell a rickshaw driver থামেন, or rather রাখেন?",
       },
     ],
     sentences: [
@@ -247,7 +246,6 @@ export const chapter05: Level[] = [
         tip: "Setz vorne ein, was du suchst, und schon kennst du die Richtung.",
         register: "neutral",
         alsoCorrect: ["কোনদিকে বাস"],
-        needsReview: "Is কোনদিকে natural here, or would you say কোথায়?",
       },
       {
         id: "l22-p2",
@@ -606,7 +604,6 @@ export const chapter05: Level[] = [
         tip: "Frag immer, bevor du Leute fotografierst. Die meisten freuen sich.",
         register: "neutral",
         alsoCorrect: ["ছবি তুলি একটা"],
-        needsReview: "Is this how you politely ask if you may take a picture?",
       },
       {
         id: "l24-p3",
@@ -626,7 +623,6 @@ export const chapter05: Level[] = [
         tip: "„Bho-i na-i“ kennst du schon. Mit „la-ge“ fühlst du die Angst.",
         register: "neutral",
         alsoCorrect: ["ভয় লাগে নৌকায়"],
-        needsReview: "Natural for: Are you afraid on the boat?",
       },
     ],
     sentences: [

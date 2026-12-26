@@ -119,7 +119,7 @@ const leaf = ramp("#a8e0a0 #5bb070 #3a8054");
 
 /** Friendly people for the map, in everyday clothes. All of them are made up, not portraits. */
 export const people: Record<string, Sheet> = {
-  mother: person({ top: rose, bottom: jeans, wear: "tunic", style: "bun", does: "wave" }),
+  aunty: person({ top: rose, bottom: jeans, wear: "tunic", style: "bun", does: "wave" }),
   father: person({ hair: grey, top: cream, bottom: khaki, wear: "shirt", beard: true, glasses: true, does: "wave" }),
   sister: person({ top: sun, bottom: jeans, wear: "tunic", style: "long", does: "wave" }),
   child: person({ top: sun, bottom: jeans, wear: "shirt", child: true, does: "wave" }),
@@ -137,7 +137,7 @@ const navy = ramp("#7f8fd0 #4d5ca6 #333f7a");
 
 /** Everyone who talks in the lessons. Made up as well, and each one easy to recognise. */
 export const cast: Record<CharacterId, Sheet> = {
-  mutter: people.mother!,
+  tante: people.aunty!,
   nachbarin: person({ hair: grey, top: violet, bottom: khaki, wear: "tunic", style: "bun", glasses: true, does: "talk" }),
   gast: person({ hair: grey, top: teal, bottom: khaki, wear: "shirt", moustache: true, does: "talk" }),
   teeverkaeufer: people.teaMan!,
@@ -145,6 +145,8 @@ export const cast: Record<CharacterId, Sheet> = {
   rikschafahrer: person({ top: rose, bottom: khaki, wear: "shirt", style: "cap", does: "talk" }),
   passant: person({ hair: grey, top: jeans, bottom: khaki, wear: "shirt", glasses: true, moustache: true, does: "talk" }),
   schaffner: person({ top: teal, bottom: navy, wear: "shirt", beard: true, does: "talk" }),
+  aerztin: person({ top: cream, bottom: navy, wear: "shirt", style: "bob", glasses: true, does: "talk" }),
+  apotheker: person({ hair: brown, top: cream, bottom: khaki, wear: "shirt", moustache: true, does: "talk" }),
   fahim: person({ top: navy, bottom: khaki, wear: "shirt", does: "talk" }),
   sadman: person({ top: cloth, bottom: jeans, wear: "shirt", glasses: true, does: "talk" }),
   alvi: person({ hair: brown, top: sun, bottom: jeans, wear: "shirt", style: "curly", does: "talk" }),

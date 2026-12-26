@@ -234,7 +234,7 @@ export const alltag: BiomeArt = {
       once: true,
       props: [
         { sprite: "laundry", x: 0, y: 0 },
-        { sprite: "mother", x: -40, y: 5, optional: true },
+        { sprite: "aunty", x: -40, y: 5, optional: true },
         { sprite: "love", x: -30, y: -25, optional: true, attached: true },
         { sprite: "flowerBed", x: 8, y: 14, optional: true },
       ],

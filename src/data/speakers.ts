@@ -1,7 +1,7 @@
 /** Everyone in the story, with the name shown in the dialogues. */
 export const speakers = {
   learner: "Du",
-  mutter: "Shefas Mutter",
+  tante: "Eine Tante",
   nachbarin: "Nachbarin",
   gast: "Ein Gast",
   teeverkaeufer: "Teeverkäufer",
@@ -9,6 +9,8 @@ export const speakers = {
   rikschafahrer: "Rikschafahrer",
   passant: "Passant",
   schaffner: "Schaffner",
+  aerztin: "Ärztin",
+  apotheker: "Apotheker",
   fahim: "Fahim",
   sadman: "Sadman",
   alvi: "Alvi",

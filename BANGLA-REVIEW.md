@@ -1,32 +1,18 @@
 # All Bangla in the app
 
-25 levels, 441 entries. Written by `npm run content:review` from the lessons.
+30 levels, 531 entries. Written by `npm run content:review` from the lessons.
 
 How to check: read the **Bangla** column. If something sounds wrong or bookish, write the better version into the last column, **Correction**. Leave it empty if the line is fine. Only that column is kept when this file is written again.
 
 `{name}` stands for the learner's own name.
 
-## Please look at these first (15)
+## Please look at these first (1)
 
 Answer in the Correction column of the same ID further down, where the line has a ❓.
 
 | Entry | Bangla | Question |
 | --- | --- | --- |
-| `l11-p3` | দুধ চা, নাকি রং চা? | Is রং চা the usual name for black tea? |
-| `l12-s1` | আন্টি, খাবার খুব মজা হয়েছে | Is খাবার খুব মজা হয়েছে a natural compliment for the cook? |
-| `l13-p3` | একটু কম রাখেন | Is একটু কম রাখেন what you say when bargaining? |
-| `l13-s1` | মামা, আমের কেজি কত? | Is আমের কেজি কত? natural at a fruit stall? |
-| `l14-w6` | খিদা | খিদা or ক্ষুধা: which one do people in Dhaka say? |
-| `l14-p1` | আমার খিদা লেগেছে | Is আমার খিদা লেগেছে right for: I'm hungry? |
-| `l16-p2` | আরে বাহ! | Do young people really say আরে বাহ! for: Wow, not bad? |
-| `l17-p1` | বুঝি নাই | বুঝি নাই or বুঝিনি in everyday Dhaka speech? |
-| `l17-d6` | আচ্ছা, এখন বুঝেছি! অনেক ধন্যবাদ! | Is এখন বুঝেছি natural, or would you say বুঝছি? |
-| `l18-p2` | আমার দেরি হবে | Is আমার দেরি হবে what you say on the phone? |
-| `l19-p4` | ভয় নাই | Is ভয় নাই normal, or rather ভয় পেয়ো না? |
-| `l21-p4` | এইখানে থামেন | Would you tell a rickshaw driver থামেন, or rather রাখেন? |
-| `l22-p1` | বাস কোনদিকে? | Is কোনদিকে natural here, or would you say কোথায়? |
-| `l24-p2` | একটা ছবি তুলি? | Is this how you politely ask if you may take a picture? |
-| `l24-p4` | নৌকায় ভয় লাগে? | Natural for: Are you afraid on the boat? |
+| `l27-s1` | কালকে থেকে মাথা ব্যথা করছে | Is কালকে থেকে natural for: since yesterday? Or rather গতকাল থেকে? |
 
 ## Chapter 1: Hallo & Familie
 
@@ -73,9 +59,9 @@ Dein erster Morgen in Dhaka! In der Küche deiner Unterkunft triffst du Shefa, u
 | l01-d5 | Shefa | আমি চা খাবো। তুমি চা খাবে? | ah-mi tscha kha-bo. tu-mi tscha kha-be? | Ich nehme einen Tee. Möchtest du Tee? |  |
 | l01-d6 | **Learner** | আমিও চা খাবো! | ah-mi-o tscha kha-bo! | Ich nehme auch einen Tee! |  |
 
-### Level 2: Zu Besuch bei Shefas Eltern
+### Level 2: Zu Besuch bei einer Tante
 
-Shefas Familie hat dich zum Tee eingeladen. Die Tür geht auf und ihre Mutter steht vor dir. Jetzt zählt der höfliche Gruß.
+Eine Tante aus der Nachbarschaft hat dich zum Tee eingeladen. Verwandt seid ihr nicht, aber „Tante“ sagt hier jeder. Jetzt zählt der höfliche Gruß.
 
 **Words**
 
@@ -105,14 +91,14 @@ Shefas Familie hat dich zum Tee eingeladen. Die Tür geht auf und ihre Mutter st
 | l02-s2 | আমি ভালো আছি, অনেক ধন্যবাদ | ah-mi bha-lo ah-tschi, o-nek dhon-no-bad | Mir geht es gut, vielen Dank. | „O-nek“ heißt „viel“. Das O ist offen wie in „Sonne“. |  |
 | l02-s3 | আন্টি, আপনিও বসেন | an-ti, ap-ni-o bo-schen | Tante, setzen Sie sich auch. | Aus „bo-scho“ wird höflich „bo-schen“. Das kleine „-o“ am Ende von „ap-ni-o“ heißt „auch“. |  |
 
-**Dialogue** (An der Haustür von Shefas Eltern)
+**Dialogue** (An der Haustür der Tante)
 
 | ID | Who | Bangla | How Germans read it | German | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l02-d1 | **Learner** | আসসালামু আলাইকুম, আন্টি! | as-ssa-la-mu a-la-i-kum, an-ti! | Guten Tag, Tante! |  |
-| l02-d2 | Shefas Mutter | ওয়ালাইকুম আসসালাম! আসো, বসো। | o-a-la-i-kum as-ssa-lam! ah-scho, bo-scho. | Guten Tag! Komm, setz dich. |  |
+| l02-d2 | Eine Tante | ওয়ালাইকুম আসসালাম! আসো, বসো। | o-a-la-i-kum as-ssa-lam! ah-scho, bo-scho. | Guten Tag! Komm, setz dich. |  |
 | l02-d3 | **Learner** | ধন্যবাদ। আপনি কেমন আছেন? | dhon-no-bad. ap-ni ke-mon ah-tschen? | Danke. Wie geht es Ihnen? |  |
-| l02-d4 | Shefas Mutter | ভালো আছি। তুমি কেমন আছো? | bha-lo ah-tschi. tu-mi ke-mon ah-tscho? | Mir geht es gut. Wie geht es dir? |  |
+| l02-d4 | Eine Tante | ভালো আছি। তুমি কেমন আছো? | bha-lo ah-tschi. tu-mi ke-mon ah-tscho? | Mir geht es gut. Wie geht es dir? |  |
 | l02-d5 | **Learner** | আমিও ভালো আছি। আপনিও বসেন, আন্টি। | ah-mi-o bha-lo ah-tschi. ap-ni-o bo-schen, an-ti. | Mir geht es auch gut. Setzen Sie sich auch, Tante. |  |
 
 ### Level 3: Darf ich mich vorstellen?
@@ -195,21 +181,21 @@ Du willst nach Hause und stehst schon an der Tür. Jetzt kommt der gemütlichste
 | ID | Who | Bangla | How Germans read it | German | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l04-d1 | **Learner** | আচ্ছা আন্টি, আসি। | at-tscha an-ti, ah-schi. | Also Tante, ich gehe dann. |  |
-| l04-d2 | Shefas Mutter | আচ্ছা। কালকে আবার আসো! | at-tscha. kal-ke ah-bar ah-scho! | Okay. Komm morgen wieder! |  |
+| l04-d2 | Eine Tante | আচ্ছা। কালকে আবার আসো! | at-tscha. kal-ke ah-bar ah-scho! | Okay. Komm morgen wieder! |  |
 | l04-d3 | **Learner** | জি আন্টি, কালকে দেখা হবে। | dschi an-ti, kal-ke de-kha ho-be. | Ja, Tante, wir sehen uns morgen. |  |
-| l04-d4 | Shefas Mutter | সবাইকে সালাম দিও। ভালো থেকো! | scho-ba-i-ke ssa-lam di-o. bha-lo the-ko! | Grüß alle von mir. Mach es gut! |  |
+| l04-d4 | Eine Tante | সবাইকে সালাম দিও। ভালো থেকো! | scho-ba-i-ke ssa-lam di-o. bha-lo the-ko! | Grüß alle von mir. Mach es gut! |  |
 | l04-d5 | **Learner** | জি, আপনিও ভালো থাকবেন! | dschi, ap-ni-o bha-lo thak-ben! | Ja, machen Sie es auch gut! |  |
 
-### Level 5: Die große Familienfeier
+### Level 5: Die große Feier
 
-Alle sind da: Shefa, ihre Mutter und Gäste, die dich noch nicht kennen. Du kannst schon alles, was du brauchst!
+Bei der Tante sind alle da: Shefa, die halbe Nachbarschaft und Gäste, die dich noch nicht kennen. Du kannst schon alles, was du brauchst!
 
-**Dialogue** (Familienfeier bei Shefas Eltern)
+**Dialogue** (Feier im Wohnzimmer der Tante)
 
 | ID | Who | Bangla | How Germans read it | German | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l05-d1 | **Learner** | আসসালামু আলাইকুম! সবাই কেমন আছেন? | as-ssa-la-mu a-la-i-kum! scho-ba-i ke-mon ah-tschen? | Guten Tag! Wie geht es allen? |  |
-| l05-d2 | Shefas Mutter | ওয়ালাইকুম আসসালাম! ভালো আছি। আসো, বসো। | o-a-la-i-kum as-ssa-lam! bha-lo ah-tschi. ah-scho, bo-scho. | Guten Tag! Uns geht es gut. Komm, setz dich. |  |
+| l05-d2 | Eine Tante | ওয়ালাইকুম আসসালাম! ভালো আছি। আসো, বসো। | o-a-la-i-kum as-ssa-lam! bha-lo ah-tschi. ah-scho, bo-scho. | Guten Tag! Uns geht es gut. Komm, setz dich. |  |
 | l05-d3 | **Learner** | ধন্যবাদ, আন্টি। আপনিও বসেন। | dhon-no-bad, an-ti. ap-ni-o bo-schen. | Danke, Tante. Setzen Sie sich auch. |  |
 | l05-d4 | Ein Gast | আপনার নাম কী? | ap-nar nam ki? | Wie heißen Sie? |  |
 | l05-d5 | **Learner** | আমার নাম {name}। আমি বাংলা শিখছি। | ah-mar nam {name}. ah-mi bang-la schikh-tschi. | Ich heiße {name}. Ich lerne gerade Bangla. |  |
@@ -219,7 +205,7 @@ Alle sind da: Shefa, ihre Mutter und Gäste, die dich noch nicht kennen. Du kann
 | l05-d9 | **Learner** | জি, একটু একটু পারি। | dschi, ek-tu ek-tu pa-ri. | Ja, ein kleines bisschen. |  |
 | l05-d10 | Shefa | খুব ভালো! | khub bha-lo! | Sehr gut! |  |
 | l05-d11 | **Learner** | ধন্যবাদ! আচ্ছা আন্টি, আসি। | dhon-no-bad! at-tscha an-ti, ah-schi. | Danke! Also Tante, ich gehe dann. |  |
-| l05-d12 | Shefas Mutter | আচ্ছা। কালকে আবার আসো! | at-tscha. kal-ke ah-bar ah-scho! | Okay. Komm morgen wieder! |  |
+| l05-d12 | Eine Tante | আচ্ছা। কালকে আবার আসো! | at-tscha. kal-ke ah-bar ah-scho! | Okay. Komm morgen wieder! |  |
 
 ## Chapter 2: Menschen & Gefühle
 
@@ -439,7 +425,7 @@ An der Straßenecke dampft ein großer Kessel, und alle trinken Tee aus kleinen 
 | --- | --- | --- | --- | --- | --- |
 | l11-p1 | মামা, একটা চা দেন | ma-ma, ek-ta tscha den | Onkel, einen Tee bitte. | „Den“ heißt „geben Sie“. Ein extra „bitte“ brauchst du nicht, ein Lächeln reicht. |  |
 | l11-p2 | চিনি ছাড়া | tschi-ni tscha-ra | ohne Zucker | „Tscha-ra“ heißt „ohne“ und steht hinter dem, was du nicht möchtest. |  |
-| l11-p3 | ❓ দুধ চা, নাকি রং চা? | dudh tscha, na-ki rong tscha? | Tee mit Milch oder schwarzer Tee? | „Rong“ reimt sich auf „Gong“ und heißt „Farbe“. Schwarzer Tee ist hier also „Farbtee“. |  |
+| l11-p3 | দুধ চা, নাকি রং চা? | dudh tscha, na-ki rong tscha? | Tee mit Milch oder schwarzer Tee? | „Rong“ reimt sich auf „Gong“ und heißt „Farbe“. Schwarzer Tee ist hier also „Farbtee“. |  |
 | l11-p4 | চা খুব গরম | tscha khub go-rom | Der Tee ist sehr heiß. | Halte das Glas oben am Rand, dann bleiben die Finger heil. |  |
 
 **Sentences**
@@ -463,7 +449,7 @@ An der Straßenecke dampft ein großer Kessel, und alle trinken Tee aus kleinen 
 
 ### Level 12: Nimm noch was!
 
-Abendessen bei Shefas Eltern. Dein Teller ist nie leer, denn ihre Mutter hat den Löffel schon wieder in der Hand.
+Abendessen bei der Tante. Dein Teller ist nie leer, denn sie hat den Löffel schon wieder in der Hand.
 
 **Words**
 
@@ -489,19 +475,19 @@ Abendessen bei Shefas Eltern. Dein Teller ist nie leer, denn ihre Mutter hat den
 
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l12-s1 | ❓ আন্টি, খাবার খুব মজা হয়েছে | an-ti, kha-bar khub mo-dscha ho-je-tsche | Tante, das Essen ist richtig lecker geworden. | „Ho-je-tsche“ kennst du aus „Was ist los?“. Hier heißt es „ist geworden“. |  |
+| l12-s1 | আন্টি, খাবার খুব মজা হয়েছে | an-ti, kha-bar khub mo-dscha ho-je-tsche | Tante, das Essen ist richtig lecker geworden. | „Ho-je-tsche“ kennst du aus „Was ist los?“. Hier heißt es „ist geworden“. |  |
 | l12-s2 | ভাত আর ডাল আমার খুব ভালো লাগে | bhat ar dal ah-mar khub bha-lo la-ge | Reis und Linsen mag ich sehr. | Damit bekommst du sofort noch eine Portion. Sag also später, dass du satt bist. |  |
 | l12-s3 | না আন্টি, ধন্যবাদ, পেট ভরে গেছে | na an-ti, dhon-no-bad, pet bho-re ge-tsche | Nein danke, Tante, ich bin satt. | Höflich, klar und trotzdem nur der Anfang der Verhandlung. |  |
 
-**Dialogue** (Am Esstisch bei Shefas Eltern, es duftet nach Reis und Gewürzen)
+**Dialogue** (Am Esstisch der Tante, es duftet nach Reis und Gewürzen)
 
 | ID | Who | Bangla | How Germans read it | German | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l12-d1 | Shefas Mutter | আসো, বসো! ভাত, মাছ আর ডাল আছে। | ah-scho, bo-scho! bhat, matsch ar dal ah-tsche. | Komm, setz dich! Es gibt Reis, Fisch und Linsen. |  |
+| l12-d1 | Eine Tante | আসো, বসো! ভাত, মাছ আর ডাল আছে। | ah-scho, bo-scho! bhat, matsch ar dal ah-tsche. | Komm, setz dich! Es gibt Reis, Fisch und Linsen. |  |
 | l12-d2 | **Learner** | ধন্যবাদ, আন্টি! ডাল আমার খুব ভালো লাগে। | dhon-no-bad, an-ti! dal ah-mar khub bha-lo la-ge. | Danke, Tante! Linsen mag ich sehr. |  |
-| l12-d3 | Shefas Mutter | খুব ভালো! মাছ খাবে? | khub bha-lo! matsch kha-be? | Sehr gut! Möchtest du Fisch? |  |
+| l12-d3 | Eine Tante | খুব ভালো! মাছ খাবে? | khub bha-lo! matsch kha-be? | Sehr gut! Möchtest du Fisch? |  |
 | l12-d4 | **Learner** | জি, একটু খাবো। | dschi, ek-tu kha-bo. | Ja, ein bisschen, bitte. |  |
-| l12-d5 | Shefas Mutter | আর একটু নাও! | ar ek-tu na-o! | Nimm noch ein bisschen! |  |
+| l12-d5 | Eine Tante | আর একটু নাও! | ar ek-tu na-o! | Nimm noch ein bisschen! |  |
 | l12-d6 | **Learner** | না আন্টি, পেট ভরে গেছে। খুব মজা! | na an-ti, pet bho-re ge-tsche. khub mo-dscha! | Nein, Tante, ich bin satt. Sehr lecker! |  |
 
 ### Level 13: Ein Kilo Mangos
@@ -525,14 +511,14 @@ Auf dem Obstmarkt duftet es nach reifen Mangos. Der Händler lächelt, nennt ein
 | --- | --- | --- | --- | --- | --- |
 | l13-p1 | দাম কত? | dam ko-to? | Was kostet das? | Dein Schlüssel zu jedem Markt in Bangladesch. |  |
 | l13-p2 | দাম একটু বেশি | dam ek-tu be-schi | Das ist ein bisschen teuer. | Freundlich gesagt ist das keine Beschwerde, sondern der Start zum Handeln. |  |
-| l13-p3 | ❓ একটু কম রাখেন | ek-tu kom ra-khen | Machen Sie es etwas billiger. | „Kom“ heißt „weniger“. Dazu lächeln, das wirkt besser als jedes Argument. |  |
+| l13-p3 | একটু কম রাখেন | ek-tu kom ra-khen | Machen Sie es etwas billiger. | „Kom“ heißt „weniger“. Dazu lächeln, das wirkt besser als jedes Argument. |  |
 | l13-p4 | এক কেজি আম দেন | ek ke-dschi ahm den | Ein Kilo Mangos bitte. | „Ke-dschi“ kommt vom englischen „kg“. Das „-ta“ von „ek-ta“ fällt vor Kilo weg. |  |
 
 **Sentences**
 
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l13-s1 | ❓ মামা, আমের কেজি কত? | ma-ma, ah-mer ke-dschi ko-to? | Onkel, was kostet das Kilo Mangos? | Genau hinhören: „ah-mer“ heißt „von der Mango“, „ah-mar“ heißt „mein“. |  |
+| l13-s1 | মামা, আমের কেজি কত? | ma-ma, ah-mer ke-dschi ko-to? | Onkel, was kostet das Kilo Mangos? | Genau hinhören: „ah-mer“ heißt „von der Mango“, „ah-mar“ heißt „mein“. |  |
 | l13-s2 | আমি একশো টাকা দিবো | ah-mi ek-scho ta-ka di-bo | Ich gebe Ihnen hundert Taka. | „Ek-scho“ heißt „hundert“. Fang ruhig etwas niedriger an, das gehört dazu. |  |
 | l13-s3 | কলা লাগবে না, ধন্যবাদ | ko-la lag-be na, dhon-no-bad | Bananen brauche ich nicht, danke. | „Lag-be na“ hilft bei allem, was man dir freundlich in die Hand drücken möchte. |  |
 
@@ -560,13 +546,13 @@ Meem kennt den besten Fuchka-Stand im Viertel und will wissen, wie viel Chili du
 | l14-w3 | মিষ্টি | misch-ti | süß | So heißen auch die süßen Milchbällchen, die man zu jeder guten Nachricht verschenkt. |  |
 | l14-w4 | টক | tok | sauer | Gemeint ist der Geschmack, nicht die Laune. Das saure Wasser zur Fuchka heißt genauso. |  |
 | l14-w5 | মরিচ | mo-ritsch | Chili | Klein, grün und harmlos aussehend. Nicht darauf hereinfallen! |  |
-| l14-w6 | ❓ খিদা | khi-da | Hunger | Das Alltagswort. In Büchern findest du oft „khu-dha“. |  |
+| l14-w6 | খিদা | khi-da | Hunger | Das Alltagswort. In Büchern findest du oft „khu-dha“. |  |
 
 **Phrases**
 
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l14-p1 | ❓ আমার খিদা লেগেছে | ah-mar khi-da le-ge-tsche | Ich habe Hunger. | Vorsicht bei Familien: Nach diesem Satz steht in zwei Minuten Essen auf dem Tisch. |  |
+| l14-p1 | আমার খিদা লেগেছে | ah-mar khi-da le-ge-tsche | Ich habe Hunger. | Vorsicht bei Familien: Nach diesem Satz steht in zwei Minuten Essen auf dem Tisch. |  |
 | l14-p2 | চলো, ফুচকা খাই | tscho-lo, futsch-ka kha-i | Komm, wir essen Fuchka! | „Tscho-lo“ heißt „los, gehen wir!“ und passt zu jedem spontanen Plan. |  |
 | l14-p3 | এইটা কি ঝাল? | e-i-ta ki dschal? | Ist das scharf? | Dieses „ki“ heißt nicht „was“. Es macht aus dem Satz eine Ja-Nein-Frage. |  |
 | l14-p4 | ঝাল কম দেন | dschal kom den | Bitte nicht so scharf. | Wird gern großzügig ausgelegt. Halte trotzdem Wasser bereit. |  |
@@ -634,7 +620,7 @@ Alvi aus dem ersten Stock kommt strahlend die Treppe herunter. Er hat Neuigkeite
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l16-p1 | কী খবর? | ki kho-bor? | Was gibt's Neues? | Lockerer Gruß unter jungen Leuten. Als Antwort reicht ein fröhliches „bha-lo!“. |  |
-| l16-p2 | ❓ আরে বাহ! | ah-re bah! | Wow, nicht schlecht! | Zwei kleine Wörter, die jede gute Neuigkeit noch besser machen. |  |
+| l16-p2 | আরে বাহ! | ah-re bah! | Wow, nicht schlecht! | Zwei kleine Wörter, die jede gute Neuigkeit noch besser machen. |  |
 | l16-p3 | সত্যি বলছো? | schot-ti bol-tscho? | Im Ernst? | Zu Älteren sagst du „schot-ti bol-tschen?“. |  |
 | l16-p4 | একদম ঠিক | ek-dom thik | Ganz genau! | Dazu gehört ein leichtes Wackeln mit dem Kopf. Das heißt hier Ja, nicht Nein. |  |
 
@@ -676,7 +662,7 @@ Die Nachbarin ruft dir an der Haustür etwas zu, und zwar in voller Dhaka-Geschw
 
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l17-p1 | ❓ বুঝি নাই | bu-dschi na-i | Das habe ich nicht verstanden. | „Bu-dschi na“ heißt „ich verstehe nicht“. Mit „na-i“ meinst du das, was gerade gesagt wurde. |  |
+| l17-p1 | বুঝি নাই | bu-dschi na-i | Das habe ich nicht verstanden. | „Bu-dschi na“ heißt „ich verstehe nicht“. Mit „na-i“ meinst du das, was gerade gesagt wurde. |  |
 | l17-p2 | একটু আস্তে বলেন | ek-tu ahs-te bo-len | Sprechen Sie bitte etwas langsamer. | Das „ek-tu“ macht die Bitte weich und freundlich, fast wie „bitte“. |  |
 | l17-p3 | মানে কী? | ma-ne ki? | Was heißt das? | Das Wort, das du nicht kennst, setzt du einfach davor. |  |
 | l17-p4 | আবার বলেন | ah-bar bo-len | Sagen Sie das noch einmal. | Zu Shefa oder Alvi sagst du „ah-bar bo-lo“. |  |
@@ -698,7 +684,7 @@ Die Nachbarin ruft dir an der Haustür etwas zu, und zwar in voller Dhaka-Geschw
 | l17-d3 | Nachbarin | ছাতা! ছাতা নেন! | tscha-ta! tscha-ta nen! | Einen Schirm! Nehmen Sie einen Schirm mit! |  |
 | l17-d4 | **Learner** | ছাতা মানে কী? | tscha-ta ma-ne ki? | Was heißt „tscha-ta“? |  |
 | l17-d5 | Nachbarin | বৃষ্টি হচ্ছে, ছাতা লাগবে! | brisch-ti hot-tsche, tscha-ta lag-be! | Es regnet, Sie brauchen einen Schirm! |  |
-| l17-d6 | **Learner** | ❓ আচ্ছা, এখন বুঝেছি! অনেক ধন্যবাদ! | at-tscha, e-khon bu-dsche-tschi! o-nek dhon-no-bad! | Ach so, jetzt habe ich es verstanden! Vielen Dank! |  |
+| l17-d6 | **Learner** | আচ্ছা, এখন বুঝেছি! অনেক ধন্যবাদ! | at-tscha, e-khon bu-dsche-tschi! o-nek dhon-no-bad! | Ach so, jetzt habe ich es verstanden! Vielen Dank! |  |
 
 ### Level 18: Mitten im Stau
 
@@ -720,7 +706,7 @@ Shaira und Alvi warten vor dem Kino, und du steckst im Dhaka-Verkehr fest. Zum G
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l18-p1 | কয়টা বাজে? | ko-i-ta ba-dsche? | Wie spät ist es? | Mit „e-khon“ davor fragst du: „Wie spät ist es jetzt?“ |  |
-| l18-p2 | ❓ আমার দেরি হবে | ah-mar de-ri ho-be | Ich verspäte mich. | Kurz anrufen ist höflich, auch wenn alle längst damit rechnen. |  |
+| l18-p2 | আমার দেরি হবে | ah-mar de-ri ho-be | Ich verspäte mich. | Kurz anrufen ist höflich, auch wenn alle längst damit rechnen. |  |
 | l18-p3 | তাড়াতাড়ি আসো | ta-ra-ta-ri ah-scho | Komm schnell! | Hörst du, wenn das Essen heiß ist oder der Film gleich anfängt. |  |
 | l18-p4 | রাস্তায় অনেক জ্যাম | ras-ta-i o-nek dschem | Auf der Straße ist viel Stau. | „Ras-ta“ ist die Straße. Mit dem „-i“ am Ende bist du mittendrin. |  |
 
@@ -765,7 +751,7 @@ Bei Afra steht die Tür offen, der Teller auf dem Tisch ist leer, und unter dem 
 | l19-p1 | ওইটা কী? | o-i-ta ki? | Was ist das da? | „E-i-ta“ ist hier bei dir, „o-i-ta“ ist weiter weg. |  |
 | l19-p2 | দরজা খোলা | dor-dscha kho-la | Die Tür ist offen. | „Kho-la“ steht auch an Läden: geöffnet! |  |
 | l19-p3 | দেখো, কী সুন্দর পাখি! | de-kho, ki schun-dor pa-khi! | Schau, was für ein schöner Vogel! | „Ki“ vor einem Lob heißt „was für ein …!“. Das klappt mit allem, was dich begeistert. |  |
-| l19-p4 | ❓ ভয় নাই | bho-i na-i | Keine Angst! | Beruhigt Menschen und Katzen. „Bho-i“ ist die Angst. |  |
+| l19-p4 | ভয় নাই | bho-i na-i | Keine Angst! | Beruhigt Menschen und Katzen. „Bho-i“ ist die Angst. |  |
 
 **Sentences**
 
@@ -832,7 +818,7 @@ Es klingelt, bimmelt und leuchtet bunt: An der Ecke warten die Rikschas. Heute s
 | l21-p1 | মামা, যাবেন? | ma-ma, dscha-ben? | Onkel, fahren Sie? | So fragst du jeden Rikschafahrer. Dein Ziel passt genau in die Mitte. |  |
 | l21-p2 | ডানে যান | da-ne dschan | Fahren Sie nach rechts. | „Dschan“ heißt „gehen Sie“ und „fahren Sie“. Für links tauschst du nur das erste Wort. |  |
 | l21-p3 | সোজা যান | scho-dscha dschan | Fahren Sie geradeaus. | Klappt auch zu Fuß, wenn dir jemand den Weg erklärt. |  |
-| l21-p4 | ❓ এইখানে থামেন | e-i-kha-ne tha-men | Halten Sie hier an. | „E-i“ ist „dies“, „kha-ne“ ist der Ort. Zusammen: genau hier! |  |
+| l21-p4 | এইখানে থামেন | e-i-kha-ne tha-men | Halten Sie hier an. | „E-i“ ist „dies“, „kha-ne“ ist der Ort. Zusammen: genau hier! |  |
 
 **Sentences**
 
@@ -872,7 +858,7 @@ Irgendwo hier fährt dein Bus ab, aber jede Straße sieht gleich aus. Zum Glück
 
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
-| l22-p1 | ❓ বাস কোনদিকে? | bahs kon-di-ke? | Wo geht es zum Bus? | Setz vorne ein, was du suchst, und schon kennst du die Richtung. |  |
+| l22-p1 | বাস কোনদিকে? | bahs kon-di-ke? | Wo geht es zum Bus? | Setz vorne ein, was du suchst, und schon kennst du die Richtung. |  |
 | l22-p2 | কাছে, নাকি দূরে? | ka-tsche, na-ki du-re? | Ist es nah oder weit? | Das „na-ki“ kennst du vom Teestand: „dudh tscha, na-ki rong tscha?“ |  |
 | l22-p3 | খুব কাছে | khub ka-tsche | Ganz in der Nähe! | Mit „khub“ wird alles stärker: sehr nah, sehr gut, sehr lecker. |  |
 | l22-p4 | এই রাস্তা দিয়ে যান | e-i ras-ta di-je dschan | Gehen Sie diese Straße entlang. | Das „di-je“ bedeutet hier „durch“ oder „entlang“. |  |
@@ -959,9 +945,9 @@ In Alt-Dhaka schaukeln Hunderte Boote auf dem Fluss Buriganga. Meem zeigt dir de
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l24-p1 | চলো, ঘুরতে যাই | tscho-lo, ghur-te dscha-i | Komm, wir machen einen Ausflug! | Ein Satz, zu dem in Dhaka kaum jemand Nein sagt. |  |
-| l24-p2 | ❓ একটা ছবি তুলি? | ek-ta tscho-bi tu-li? | Darf ich ein Foto machen? | Frag immer, bevor du Leute fotografierst. Die meisten freuen sich. |  |
+| l24-p2 | একটা ছবি তুলি? | ek-ta tscho-bi tu-li? | Darf ich ein Foto machen? | Frag immer, bevor du Leute fotografierst. Die meisten freuen sich. |  |
 | l24-p3 | নদীটা অনেক বড় | no-di-ta o-nek bo-ro | Der Fluss ist sehr groß. | Da ist es wieder, das „-ta“: nicht irgendein Fluss, sondern dieser hier. |  |
-| l24-p4 | ❓ নৌকায় ভয় লাগে? | no-u-ka-i bho-i la-ge? | Hast du Angst auf dem Boot? | „Bho-i na-i“ kennst du schon. Mit „la-ge“ fühlst du die Angst. |  |
+| l24-p4 | নৌকায় ভয় লাগে? | no-u-ka-i bho-i la-ge? | Hast du Angst auf dem Boot? | „Bho-i na-i“ kennst du schon. Mit „la-ge“ fühlst du die Angst. |  |
 
 **Sentences**
 
@@ -1003,3 +989,200 @@ Anika und die anderen warten am Fluss, und du bist am anderen Ende der Stadt. Al
 | l25-d11 | Anika | আরে, তুমি! দেখো, কী সুন্দর নৌকা! | ah-re, tu-mi! de-kho, ki schun-dor no-u-ka! | Hey, da bist du ja! Schau, was für ein schönes Boot! |  |
 | l25-d12 | **Learner** | বাহ! একটা ছবি তুলি? | bah! ek-ta tscho-bi tu-li? | Wow! Darf ich ein Foto machen? |  |
 | l25-d13 | Anika | হ্যাঁ! তারপর চলো, নৌকায় ঘুরতে যাই! | hä! tar-por tscho-lo, no-u-ka-i ghur-te dscha-i! | Ja! Und dann komm, wir machen einen Ausflug mit dem Boot! |  |
+
+## Chapter 6: Notfall-Sätze
+
+### Level 26: Wo bin ich hier?
+
+Drei Mal abgebogen, und plötzlich kennst du keine einzige Straße mehr. Keine Sorge: Fragen hilft, und zwar sofort.
+
+**Words**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l26-w1 | ঠিকানা | thi-ka-na | Adresse | Am besten auf Bangla aufs Handy schreiben, dann kann jeder helfen. |  |
+| l26-w2 | ফোন | fon | Telefon | Vom englischen „phone“. Die Rettung in fast jeder Lage, wenn der Akku mitspielt. |  |
+| l26-w3 | নাম্বার | nam-bar | Nummer | Vom englischen „number“. Gemeint ist meistens die Telefonnummer. |  |
+| l26-w4 | পুলিশ | pu-lisch | Polizei | Den Notruf erreichst du in Bangladesch unter 999, für Polizei, Feuerwehr und Krankenwagen. |  |
+| l26-w5 | ডাকেন | da-ken | rufen Sie | So bittest du jemanden, Hilfe zu holen. |  |
+| l26-w6 | কীভাবে | ki-bha-be | wie / auf welche Weise | „Ke-mon“ fragt nach dem Befinden, „ki-bha-be“ nach dem Weg oder der Methode. |  |
+
+**Phrases**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l26-p1 | আমাকে সাহায্য করেন | ah-ma-ke scha-hadsch-dscho ko-ren | Helfen Sie mir! | Laut und deutlich. In Dhaka bleibt garantiert jemand stehen. |  |
+| l26-p2 | পুলিশ ডাকেন | pu-lisch da-ken | Rufen Sie die Polizei! | Hoffentlich brauchst du den Satz nie. Aber gut, dass du ihn kennst. |  |
+| l26-p3 | ফোন নাম্বার কত? | fon nam-bar ko-to? | Wie ist die Telefonnummer? | Auf Bangla fragst du, wie viel die Nummer ist, nicht wie sie heißt. |  |
+| l26-p4 | এই ঠিকানা কোথায়? | e-i thi-ka-na ko-tha-i? | Wo ist diese Adresse? | Dazu das Handy hinhalten. Oft beraten dann gleich drei Leute über den besten Weg. |  |
+
+**Sentences**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l26-s1 | ভাই, আমি রাস্তা হারিয়ে ফেলেছি | bha-i, ah-mi ras-ta ha-ri-je fe-le-tschi | Bruder, ich habe mich verlaufen. | Wörtlich hast du „die Straße verloren“. Zum Glück findet sie meistens jemand wieder. |  |
+| l26-s2 | আমার ফোন হারিয়ে গেছে | ah-mar fon ha-ri-je ge-tsche | Mein Telefon ist verschwunden. | „Ha-ri-je ge-tsche“ heißt „ist verloren gegangen“. Passt zu allem, was plötzlich weg ist. |  |
+| l26-s3 | এই ঠিকানায় কীভাবে যাবো? | e-i thi-ka-na-i ki-bha-be dscha-bo? | Wie komme ich zu dieser Adresse? | Statt „thi-ka-na-i“ geht auch ein Ort: „Dhan-mon-di ki-bha-be dscha-bo?“ |  |
+
+**Dialogue** (In einer kleinen Gasse, ein Passant schaut dich freundlich an)
+
+| ID | Who | Bangla | How Germans read it | German | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l26-d1 | **Learner** | ভাই, আমাকে একটু সাহায্য করেন! | bha-i, ah-ma-ke ek-tu scha-hadsch-dscho ko-ren! | Bruder, helfen Sie mir bitte! |  |
+| l26-d2 | Passant | জি, বলেন। কী হয়েছে? | dschi, bo-len. ki ho-je-tsche? | Ja, sagen Sie. Was ist los? |  |
+| l26-d3 | **Learner** | আমি রাস্তা হারিয়ে ফেলেছি। | ah-mi ras-ta ha-ri-je fe-le-tschi. | Ich habe mich verlaufen. |  |
+| l26-d4 | Passant | চিন্তা করবেন না। ঠিকানা আছে? | tschin-ta kor-ben na. thi-ka-na ah-tsche? | Machen Sie sich keine Sorgen. Haben Sie die Adresse? |  |
+| l26-d5 | **Learner** | জি, এই যে ঠিকানা। কীভাবে যাবো? | dschi, e-i dsche thi-ka-na. ki-bha-be dscha-bo? | Ja, hier ist die Adresse. Wie komme ich hin? |  |
+| l26-d6 | Passant | খুব কাছে! সোজা যান, তারপর ডানে। | khub ka-tsche! scho-dscha dschan, tar-por da-ne. | Ganz in der Nähe! Gehen Sie geradeaus, dann rechts. |  |
+
+### Level 27: Beim Arzt
+
+Dein Kopf brummt, und die Stirn ist heiß. Die Ärztin nimmt sich Zeit und möchte wissen, was dir fehlt.
+
+**Words**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l27-w1 | ডাক্তার | dak-tar | Arzt / Ärztin | Vom englischen „doctor“. Das Wort gilt für Frauen und Männer. |  |
+| l27-w2 | ব্যথা | be-tha | Schmerz | Das E ist ganz offen, fast ein Ä. Dabei auf die Stelle zeigen, die wehtut. |  |
+| l27-w3 | মাথা | ma-tha | Kopf | Fast wie „Mathe“. Davon tut er manchmal auch weh. |  |
+| l27-w4 | জ্বর | dschor | Fieber | Bei Fieber in der Regenzeit lieber gleich in die Praxis, es kann Dengue sein. |  |
+| l27-w5 | শরীর | scho-rir | Körper | Fragt jemand nach deinem „scho-rir“, will er wissen, wie es dir gesundheitlich geht. |  |
+| l27-w6 | ওষুধ | o-schudh | Medizin | Am Ende steckt ein kleiner Hauch. Genau das Richtige bei Schnupfen. |  |
+
+**Phrases**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l27-p1 | আমার শরীর খারাপ | ah-mar scho-rir kha-rap | Mir geht es nicht gut. | „Mon kha-rap“ heißt traurig, „scho-rir kha-rap“ heißt krank. |  |
+| l27-p2 | মাথা ব্যথা করছে | ma-tha be-tha kor-tsche | Ich habe Kopfschmerzen. | Tausch das erste Wort aus: Mit „pet“ sind es Bauchschmerzen. |  |
+| l27-p3 | ডাক্তার লাগবে | dak-tar lag-be | Ich brauche einen Arzt. | „Lag-be“ kennst du vom Obstmarkt. Es passt für Bananen und für Notfälle. |  |
+| l27-p4 | আমার জ্বর হয়েছে | ah-mar dschor ho-je-tsche | Ich habe Fieber bekommen. | Danach legt dir garantiert jemand die Hand auf die Stirn. |  |
+
+**Sentences**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l27-s1 | ❓ কালকে থেকে মাথা ব্যথা করছে | kal-ke the-ke ma-tha be-tha kor-tsche | Seit gestern habe ich Kopfschmerzen. | Überraschung: „Kal-ke“ heißt morgen und auch gestern. Der Rest des Satzes verrät, was gemeint ist. |  |
+| l27-s2 | ভাত খেয়ে ওষুধ খাবেন | bhat khe-je o-schudh kha-ben | Nehmen Sie die Medizin nach dem Essen. | Medizin wird auf Bangla gegessen, und „Reis“ steht hier für jede richtige Mahlzeit. |  |
+| l27-s3 | আমার পেট ব্যথা, ডাক্তার কোথায়? | ah-mar pet be-tha, dak-tar ko-tha-i? | Ich habe Bauchschmerzen, wo ist ein Arzt? | Kommt manchmal nach der dritten Portion Fuchka. Das war es trotzdem wert. |  |
+
+**Dialogue** (In der Praxis, ein Ventilator dreht sich an der Decke)
+
+| ID | Who | Bangla | How Germans read it | German | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l27-d1 | Ärztin | আসেন, বসেন। কী হয়েছে? | ah-schen, bo-schen. ki ho-je-tsche? | Kommen Sie, setzen Sie sich. Was ist los? |  |
+| l27-d2 | **Learner** | আমার শরীর খারাপ। মাথা ব্যথা করছে। | ah-mar scho-rir kha-rap. ma-tha be-tha kor-tsche. | Mir geht es nicht gut. Ich habe Kopfschmerzen. |  |
+| l27-d3 | Ärztin | জ্বর আছে? | dschor ah-tsche? | Haben Sie Fieber? |  |
+| l27-d4 | **Learner** | জি, একটু জ্বর আছে। কালকে থেকে। | dschi, ek-tu dschor ah-tsche. kal-ke the-ke. | Ja, ein bisschen Fieber. Seit gestern. |  |
+| l27-d5 | Ärztin | ভাত খেয়ে এই ওষুধ খাবেন। অনেক পানি খাবেন! | bhat khe-je e-i o-schudh kha-ben. o-nek pa-ni kha-ben! | Nehmen Sie diese Medizin nach dem Essen. Trinken Sie viel Wasser! |  |
+| l27-d6 | **Learner** | আচ্ছা, বুঝেছি। অনেক ধন্যবাদ! | at-tscha, bu-dsche-tschi. o-nek dhon-no-bad! | Okay, verstanden. Vielen Dank! |  |
+
+### Level 28: In der Apotheke
+
+An der Ecke leuchtet das grüne Kreuz. Der Apotheker sucht schon in der Schublade, jetzt musst du nur noch gut zuhören.
+
+**Words**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l28-w1 | ফার্মেসি | far-me-ssi | Apotheke | Vom englischen „pharmacy“. In Dhaka gibt es fast an jeder Ecke eine, viele haben bis spät offen. |  |
+| l28-w2 | দোকান | do-kan | Laden / Geschäft | Vom Kiosk bis zum Kaufhaus heißt alles so. |  |
+| l28-w3 | দিনে | di-ne | am Tag | Auf der Schachtel steht oft nur „1+0+1“: morgens eine, mittags keine, abends eine. |  |
+| l28-w4 | রাতে | ra-te | nachts / am späten Abend | „Ich rate dir, nachts zu schlafen.“ Schon hast du dir das Wort gemerkt. |  |
+| l28-w5 | আগে | ah-ge | vorher | Im Verkehr ruft man es auch: „Ich zuerst!“ |  |
+| l28-w6 | পরে | po-re | nachher | Auch als freundliches „später“: „Po-re kha-bo“, ich esse später. |  |
+
+**Phrases**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l28-p1 | ফার্মেসি কোথায়? | far-me-ssi ko-tha-i? | Wo ist eine Apotheke? | Vor „ko-tha-i“ passt jeder Ort, den du dringend suchst. |  |
+| l28-p2 | দিনে কয়বার? | di-ne ko-i-bar? | Wie oft am Tag? | „Ko-i-ta“ zählt Dinge, „ko-i-bar“ zählt, wie oft etwas passiert. |  |
+| l28-p3 | খাওয়ার আগে | kha-o-ar ah-ge | vor dem Essen | Passt auf dem Rezept und beim Händewaschen. |  |
+| l28-p4 | খাওয়ার পরে | kha-o-ar po-re | nach dem Essen | Danach kommt in Dhaka fast immer noch etwas Süßes. |  |
+
+**Sentences**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l28-s1 | মাথা ব্যথার ওষুধ দেন | ma-tha be-thar o-schudh den | Etwas gegen Kopfschmerzen bitte. | Du bittest wörtlich um „Kopfschmerz-Medizin“. Klar und einfach. |  |
+| l28-s2 | সকালে আর রাতে, খাওয়ার পরে | scho-ka-le ar ra-te, kha-o-ar po-re | Morgens und abends, nach dem Essen. | So kurz klingt es oft. Zur Sicherheit wiederholst du es einmal laut. |  |
+| l28-s3 | রাতে কোন ফার্মেসি খোলা আছে? | ra-te kon far-me-ssi kho-la ah-tsche? | Welche Apotheke hat nachts offen? | „Kon“ heißt „welcher“. Neben großen Krankenhäusern ist fast immer eine offen. |  |
+
+**Dialogue** (Am Tresen der Apotheke, hinter dem Glas stapeln sich Schachteln)
+
+| ID | Who | Bangla | How Germans read it | German | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l28-d1 | Apotheker | আসেন! কী লাগবে? | ah-schen! ki lag-be? | Kommen Sie! Was brauchen Sie? |  |
+| l28-d2 | **Learner** | মাথা ব্যথার ওষুধ দেন। | ma-tha be-thar o-schudh den. | Etwas gegen Kopfschmerzen bitte. |  |
+| l28-d3 | Apotheker | আচ্ছা। এই যে ওষুধ। | at-tscha. e-i dsche o-schudh. | Okay. Hier ist die Medizin. |  |
+| l28-d4 | **Learner** | দিনে কয়বার? খাওয়ার আগে, নাকি পরে? | di-ne ko-i-bar? kha-o-ar ah-ge, na-ki po-re? | Wie oft am Tag? Vor dem Essen oder danach? |  |
+| l28-d5 | Apotheker | দিনে দুইবার, খাওয়ার পরে। | di-ne du-i-bar, kha-o-ar po-re. | Zweimal am Tag, nach dem Essen. |  |
+| l28-d6 | **Learner** | ঠিক আছে। দাম কত? | thik ah-tsche. dam ko-to? | In Ordnung. Was kostet das? |  |
+
+### Level 29: Wo ist meine Tasche?
+
+Eben stand sie noch neben dir, jetzt ist sie weg. Tief durchatmen und zurück zum Teestand!
+
+**Words**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l29-w1 | ব্যাগ | beg | Tasche | Vom englischen „bag“. Im Gedränge trägst du sie am besten vorne. |  |
+| l29-w2 | চাবি | tscha-bi | Schlüssel | Immer dann weg, wenn man vor der Tür steht. Das ist auf der ganzen Welt gleich. |  |
+| l29-w3 | খুঁজছি | khudsch-tschi | ich suche | Klingt wie ein Niesen, hilft aber beim Finden. |  |
+| l29-w4 | কালো | ka-lo | schwarz | Praktisch für Beschreibungen. Leider ist fast jede Tasche schwarz. |  |
+| l29-w5 | পাসপোর্ট | pass-port | Reisepass | Mach vorher ein Foto davon. Mit einer Kopie geht im Notfall alles schneller. |  |
+| l29-w6 | ভিতরে | bhi-to-re | drin / innen | Hörst du auch an der Haustür: Komm herein! |  |
+
+**Phrases**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l29-p1 | আমার ব্যাগ কোথায়? | ah-mar beg ko-tha-i? | Wo ist meine Tasche? | Erst unter den Tisch schauen, dann fragen. Meistens reicht der erste Schritt. |  |
+| l29-p2 | আমি চাবি খুঁজছি | ah-mi tscha-bi khudsch-tschi | Ich suche den Schlüssel. | Mit „khudsch-tschi“ suchst du alles: Schlüssel, Läden und das richtige Wort. |  |
+| l29-p3 | ভিতরে কী আছে? | bhi-to-re ki ah-tsche? | Was ist drin? | Fragt der Finder, und auch du vor dem ersten Samosa. |  |
+| l29-p4 | ব্যাগ পেয়েছি! | beg pe-je-tschi! | Ich habe die Tasche gefunden! | „Pe-je-tschi“ kennst du von Alvi. Er hat so von seinem neuen Job erzählt. |  |
+
+**Sentences**
+
+| ID | Bangla | How Germans read it | German | Tip in the app | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l29-s1 | আমার কালো ব্যাগ হারিয়ে গেছে | ah-mar ka-lo beg ha-ri-je ge-tsche | Meine schwarze Tasche ist verschwunden. | Farben stehen wie im Deutschen vor dem Ding, und sie verändern sich nie. |  |
+| l29-s2 | ভিতরে পাসপোর্ট আর চাবি আছে | bhi-to-re pass-port ar tscha-bi ah-tsche | Drin sind der Pass und der Schlüssel. | „Ah-tsche“ heißt „ist da“, egal ob eine Sache oder zehn. |  |
+| l29-s3 | চিন্তা করবেন না, আমরা খুঁজছি | tschin-ta kor-ben na, am-ra khudsch-tschi | Machen Sie sich keine Sorgen, wir suchen schon. | „Tschin-ta ko-ro na“ in höflich. In Dhaka sucht dann gleich die halbe Straße mit. |  |
+
+**Dialogue** (Am Teestand, der Verkäufer schaut unter jede Bank)
+
+| ID | Who | Bangla | How Germans read it | German | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l29-d1 | **Learner** | মামা, আমার ব্যাগ হারিয়ে গেছে! | ma-ma, ah-mar beg ha-ri-je ge-tsche! | Onkel, meine Tasche ist verschwunden! |  |
+| l29-d2 | Teeverkäufer | চিন্তা করবেন না। ভিতরে কী আছে? | tschin-ta kor-ben na. bhi-to-re ki ah-tsche? | Machen Sie sich keine Sorgen. Was ist drin? |  |
+| l29-d3 | **Learner** | পাসপোর্ট আর চাবি আছে। | pass-port ar tscha-bi ah-tsche. | Der Pass und der Schlüssel sind drin. |  |
+| l29-d4 | Teeverkäufer | কালো ব্যাগ? এই যে, এইখানে! | ka-lo beg? e-i dsche, e-i-kha-ne! | Eine schwarze Tasche? Hier ist sie! |  |
+| l29-d5 | **Learner** | হ্যাঁ! অনেক অনেক ধন্যবাদ, মামা! | hä! o-nek o-nek dhon-no-bad, ma-ma! | Ja! Tausend Dank, Onkel! |  |
+| l29-d6 | Teeverkäufer | কোনো সমস্যা নাই। চা লাগবে? | ko-no scho-mosch-scha na-i. tscha lag-be? | Kein Problem. Möchten Sie einen Tee? |  |
+
+### Level 30: Ende gut, alles gut
+
+Spät am Abend hält sich Fahim den Bauch. Die Fuchka waren wohl doch zu scharf. Jetzt zählt alles, was du gelernt hast!
+
+**Dialogue** (Nachts auf der Straße, nur die Laternen leuchten)
+
+| ID | Who | Bangla | How Germans read it | German | Correction |
+| --- | --- | --- | --- | --- | --- |
+| l30-d1 | Fahim | আমার শরীর খারাপ। পেট ব্যথা করছে! | ah-mar scho-rir kha-rap. pet be-tha kor-tsche! | Mir geht es nicht gut. Ich habe Bauchschmerzen! |  |
+| l30-d2 | **Learner** | কী হয়েছে? বেশি ফুচকা? | ki ho-je-tsche? be-schi futsch-ka? | Was ist los? Zu viel Fuchka? |  |
+| l30-d3 | Fahim | হ্যাঁ, খুব ঝাল ছিলো। ওষুধ লাগবে! | hä, khub dschal tschi-lo. o-schudh lag-be! | Ja, sie waren sehr scharf. Ich brauche Medizin! |  |
+| l30-d4 | **Learner** | চিন্তা করো না। চলো, ফার্মেসি খুঁজি। | tschin-ta ko-ro na. tscho-lo, far-me-ssi khudsch-i. | Mach dir keine Sorgen. Komm, wir suchen eine Apotheke. |  |
+| l30-d5 | Passant | কী হয়েছে? সাহায্য লাগবে? | ki ho-je-tsche? scha-hadsch-dscho lag-be? | Was ist los? Brauchen Sie Hilfe? |  |
+| l30-d6 | **Learner** | জি, ভাই! রাতে কোন ফার্মেসি খোলা আছে? | dschi, bha-i! ra-te kon far-me-ssi kho-la ah-tsche? | Ja, Bruder! Welche Apotheke hat nachts offen? |  |
+| l30-d7 | Passant | সোজা যান, তারপর বামে। খুব কাছে। | scho-dscha dschan, tar-por ba-me. khub ka-tsche. | Gehen Sie geradeaus, dann links. Ganz in der Nähe. |  |
+| l30-d8 | **Learner** | অনেক ধন্যবাদ, ভাই! | o-nek dhon-no-bad, bha-i! | Vielen Dank, Bruder! |  |
+| l30-d9 | Apotheker | আসেন! কী লাগবে? | ah-schen! ki lag-be? | Kommen Sie! Was brauchen Sie? |  |
+| l30-d10 | **Learner** | পেট ব্যথার ওষুধ দেন। দিনে কয়বার? | pet be-thar o-schudh den. di-ne ko-i-bar? | Etwas gegen Bauchschmerzen bitte. Wie oft am Tag? |  |
+| l30-d11 | Apotheker | দিনে দুইবার, খাওয়ার পরে। ঝাল খাবেন না! | di-ne du-i-bar, kha-o-ar po-re. dschal kha-ben na! | Zweimal am Tag, nach dem Essen. Und nichts Scharfes essen! |  |
+| l30-d12 | Fahim | আরে! আমার ব্যাগ কোথায়? | ah-re! ah-mar beg ko-tha-i? | Ach! Wo ist meine Tasche? |  |
+| l30-d13 | **Learner** | চিন্তা করো না, ব্যাগ আমার কাছে! | tschin-ta ko-ro na, beg ah-mar ka-tsche! | Keine Sorge, die Tasche habe ich! |  |
+| l30-d14 | Fahim | তুমি খুব ভালো! কালকে আবার ফুচকা? | tu-mi khub bha-lo! kal-ke ah-bar futsch-ka? | Du bist super! Morgen wieder Fuchka? |  |

@@ -239,7 +239,7 @@ export const familie: BiomeArt = {
     {
       props: [
         { sprite: "home", x: 0, y: 0 },
-        { sprite: "mother", x: -24, y: 26, optional: true },
+        { sprite: "aunty", x: -24, y: 26, optional: true },
         { sprite: "father", x: 24, y: 26, optional: true },
         { sprite: "alpona", x: 0, y: 18, optional: true },
         { sprite: "pottedPalm", x: 50, y: 2, optional: true },
@@ -254,7 +254,7 @@ export const familie: BiomeArt = {
     {
       props: [
         { sprite: "livingRoom", x: 0, y: 0 },
-        { sprite: "mother", x: -50, y: 0, optional: true },
+        { sprite: "aunty", x: -50, y: 0, optional: true },
         { sprite: "sister", x: 50, y: 0, optional: true },
         { sprite: "love", x: 60, y: -30, optional: true, attached: true },
         { sprite: "cat", x: -14, y: 24, optional: true },

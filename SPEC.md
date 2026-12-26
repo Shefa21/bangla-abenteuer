@@ -14,10 +14,10 @@ A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla.
 - **Everything learners see is in natural, warm German**: buttons, instructions, feedback, tips, translations. Never assume that they know English.
 - **The app is for everyone.** No couple talk, pet names or private details. Never assume the learner's gender, age, family or reason for learning.
 - **Learners get Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
-- **No grammar drills.** Topics: greetings, visiting a family, meeting people and feelings, food, everyday reactions, getting around Dhaka, emergencies.
-- **The story:** the learner is new in Dhaka and learning Bangla, and meets Shefa, her family, other young people and neighbours. The learner is a guest and never presented as anyone's friend, partner or relative: no "Ich bin mit Shefa befreundet".
+- **No grammar drills.** Topics: greetings, visiting someone at home, meeting people and feelings, food, everyday reactions, getting around Dhaka, emergencies.
+- **The story:** the learner is new in Dhaka and learning Bangla, and meets Shefa, other young people, an aunty from the neighbourhood and other neighbours. Nobody's parents or relatives appear. The learner is a guest and never presented as anyone's friend, partner or relative: no "Ich bin mit Shefa befreundet".
 - **The young people:** Fahim, Sadman, Alvi and Tanvir (men), Shefa, Subah, Shaira, Meem, Afra and Anika (women). Use only these names, and let the same people come back. Each has a pixel character of their own (`cast` in `src/components/pixel-art/people.ts`), as do the older people. Everyone wears normal everyday clothes such as shirts, tops, trousers and jeans: no sarees and no lungis, also not on the map. It appears in dialogues, and on cards and questions when the person talks or is named.
-- **Tumi or apni:** tumi between the learner and Shefa or other young people; apni to her parents, elders, sellers and strangers. Sellers and drivers are called "mama" (uncle), as is usual in Dhaka. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
+- **Tumi or apni:** tumi between the learner and Shefa or other young people; apni to elders, sellers and strangers. Sellers and drivers are called "mama" (uncle), as is usual in Dhaka. The aunty may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with a question in `needsReview`. Never guess silently.
 
 ## 3. German-style phonetics
@@ -158,7 +158,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 
 1. **Wörter:** 6 new words, then 5 exercises
 2. **Phrasen:** 4 phrases using those words, then 5 exercises
-3. **Im Gespräch:** 3 sentences and a mini dialogue of 4-6 lines from real life with Shefa, her family or people in Dhaka, then 5 exercises
+3. **Im Gespräch:** 3 sentences and a mini dialogue of 4-6 lines from real life with Shefa or other people in Dhaka, then 5 exercises
 
 **Boss level:** also 3 rounds, with 8 mixed exercises each, about everything from the chapter.
 
