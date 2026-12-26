@@ -38,10 +38,10 @@ const rickshaw = animated(
     // Pedals go round
     const [px, py] = [[2, 0], [0, 2], [-2, 0], [0, -2]][frame]!;
     grid.rect(36 + px!, 37 + py!, 3, 1, iron[3]!);
-    // Driver: shirt, checked lungi, legs
+    // Driver: shirt and trousers
     grid.polygon([[31, 14], [38, 14], [39, 25], [30, 26]], (x) => steel[x < 34 ? 0 : x < 37 ? 1 : 2]!);
-    grid.rect(30, 23, 9, 6, (x, y) => ((x + y) % 3 === 0 ? teal[0]! : teal[2]!));
-    grid.line(37, 28, 37 + px!, 36 + py!, driver.skin[1]!, 2).rect(37 + px!, 36 + py!, 3, 1, bark[3]!);
+    grid.rect(30, 24, 8, 4, (x) => driver.trousers[x < 34 ? 0 : 1]!);
+    grid.line(36, 27, 37 + px!, 35 + py!, driver.trousers[1]!, 3).rect(37 + px!, 36 + py!, 3, 1, bark[3]!);
     grid.line(37, 16, 44, 21, steel[1]!, 2).rect(44, 20, 2, 2, driver.skin[0]!);
     rider(grid, 31, 6);
     grid.rect(31, 6, 7, 2, cloth[1]!);
@@ -235,7 +235,7 @@ const boat = animated(
     }
     grid.rect(24, 13 + y, 3, 6, bark[3]!);
     // Boatman with a pole
-    grid.rect(40, 9 + y, 5, 6, cloth[1]!).rect(40, 15 + y, 5, 3, teal[2]!);
+    grid.rect(40, 9 + y, 5, 6, cloth[1]!).rect(40, 15 + y, 5, 3, driver.trousers[1]!);
     rider(grid, 39, 2 + y);
     grid.line(49, 1 + y, 46, 25, wood[1]!).rect(45, 11 + y, 3, 2, driver.skin[0]!);
     grid.outline();
