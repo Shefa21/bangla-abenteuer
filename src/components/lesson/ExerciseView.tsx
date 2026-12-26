@@ -9,7 +9,7 @@ import { Bubble } from "./DialogueView";
 
 interface Shared {
   answered: boolean;
-  /** The item Marvin got wrong, or null when everything was right. */
+  /** The item that was wrong, or null when everything was right. */
   onAnswer: (missed: Spoken | null) => void;
 }
 

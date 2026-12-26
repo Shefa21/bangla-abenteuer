@@ -54,7 +54,7 @@ export interface OrderExercise extends Base {
 
 export type Exercise = ChoiceExercise | GapExercise | ReplyExercise | PairsExercise | OrderExercise;
 
-/** Everything exercises are made from: only what Marvin has already seen. */
+/** Everything exercises are made from: only what the learner has already seen. */
 export interface Material {
   words: Item[];
   phrases: Item[];
@@ -166,7 +166,7 @@ function order(item: Spoken, material: Material): OrderExercise | null {
 
   const extras: string[] = [];
   if (parts.length <= 3) {
-    // So few tiles would be too easy, and in short phrases many orders are right. Extra ones make him choose.
+    // So few tiles would be too easy, and in short phrases many orders are right. Extra ones force a choice.
     const others = material.known.filter((entry) => !isAmbiguous(entry, item));
     const candidates =
       unit === "syllable"
@@ -309,7 +309,7 @@ export function createExercises(round: number, boss: boolean, material: Material
   return arrange(made.map((exercise) => exercise.type), random).map((type) => queues.get(type)!.shift()!);
 }
 
-/** A different exercise about the same item, for retries and when Marvin cannot listen. */
+/** A different exercise about the same item, for retries and when there is no sound. */
 export function replaceExercise(exercise: Exercise, avoid: readonly (ExerciseType | undefined)[], material: Material): Exercise {
   const single = lengthOf(exercise.item) === 1;
   const partners = shuffle(material.known, material.random).filter((other) => (lengthOf(other) === 1) === single);
@@ -327,7 +327,7 @@ function itemsOf(level: Level): Item[] {
   return level.kind === "teach" ? [...level.words, ...level.phrases, ...level.sentences] : [];
 }
 
-/** Collects what Marvin knows in this round. `round` counts from 0. */
+/** Collects what the learner knows in this round. `round` counts from 0. */
 export function materialFor(
   level: Level,
   round: number,

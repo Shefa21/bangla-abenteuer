@@ -3,6 +3,7 @@ import { levels } from "../src/data/levels.ts";
 import { speakers } from "../src/data/speakers.ts";
 import type { Item, Level, Spoken } from "../src/data/types.ts";
 import { isAmbiguous } from "../src/lib/exercises.ts";
+import { NAME } from "../src/lib/personal.ts";
 import { wordsOf } from "../src/lib/text.ts";
 
 /** How much of each part must be made of words that were taught before it. */
@@ -11,9 +12,9 @@ const KNOWN_SHARE = { sentences: 0.5, dialogue: 0.75, bossDialogue: 0.9 };
 const errors: string[] = [];
 const numbers = new Set<number>();
 const ids = new Set<string>();
-/** Words, phrases and sentences Marvin has learned up to the current point. */
+/** Words, phrases and sentences taught up to the current point. */
 const taught = new Map<string, Item>();
-/** Every Bangla word he has seen on a card. */
+/** Every Bangla word that was on a card. */
 const vocabulary = new Set<string>();
 
 /** Words from West Bengal, and what people say in Bangladesh instead. See section 2 of SPEC.md. */
@@ -56,6 +57,9 @@ function checkSpoken(item: Spoken, expectedId: string) {
   }
   checkPhonetic(item);
   checkBangla(item);
+  const named = [item.germanPhonetic, item.bangla, item.german].filter((text) => text.includes(NAME)).length;
+  if (named !== 0 && named !== 3) errors.push(`${item.id}: "${NAME}" has to be in the phonetics, the Bangla and the German`);
+  if (/[{}]/.test(JSON.stringify(Object.values(item)).replaceAll(NAME, ""))) errors.push(`${item.id}: unknown placeholder, only "${NAME}" is filled in`);
   if (wordsOf(item.germanPhonetic).length !== wordsOf(item.bangla).length) {
     errors.push(`${item.id}: phonetics and Bangla need the same number of words`);
   }
@@ -108,7 +112,7 @@ function checkDialogue(level: Level, prefix: string) {
     checkSpoken(line, `${prefix}-d${i + 1}`);
     if (!Object.hasOwn(speakers, line.speaker)) errors.push(`${line.id}: unknown speaker "${line.speaker}"`);
     if (!line.wrongReplies) return;
-    if (line.speaker !== "marvin") errors.push(`${line.id}: only Marvin's lines can be reply exercises`);
+    if (line.speaker !== "learner") errors.push(`${line.id}: only the learner's lines can be reply exercises`);
     if (!lines[i - 1] || lines[i - 1]!.speaker === line.speaker) errors.push(`${line.id}: a reply needs someone else to speak before it`);
     if (new Set(line.wrongReplies).size !== 2) errors.push(`${line.id}: needs two different wrong replies`);
     for (const id of line.wrongReplies) {
@@ -130,6 +134,7 @@ levels.forEach((level, index) => {
   if (numbers.has(level.number)) errors.push(`${name}: this number exists twice`);
   numbers.add(level.number);
   if (!level.title?.trim()) errors.push(`${name}: "title" is missing`);
+  if (level.title.includes(NAME)) errors.push(`${name}: the map shows the title, so it cannot use "${NAME}"`);
   if (!level.situation?.trim()) errors.push(`${name}: "situation" is missing`);
   if ((level.kind === "boss") !== isBossLevel(level.number)) errors.push(`${name}: the last level of a chapter, and only that, is a boss level`);
 

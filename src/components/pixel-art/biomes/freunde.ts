@@ -179,7 +179,7 @@ const mushrooms = still(14, 14, (grid) => {
   grid.outline().shadow(7, 12, 6, 1.3);
 });
 
-/** An old cherry tree full of love letters, with a swing. */
+/** An old cherry tree full of letters, with a swing. */
 const letterTree = still(
   66,
   62,
@@ -233,7 +233,7 @@ const pavilion = still(
   { lights: [[18, 33, 11], [31, 35, 13], [44, 33, 11]] },
 );
 
-export const liebe: BiomeArt = {
+export const freunde: BiomeArt = {
   sprites: { cherryTree, youngCherry, leafTree, cottage, heartPond, heartBush, mailbox, letterTree, pavilion, lantern, bench, picnic, roseBush, flowerBed, fence, stones, mushrooms },
   ground: {
     tones: grass,

@@ -3,7 +3,7 @@ import type { Dialogue, DialogueLine } from "@/data/types";
 import { AudioButton } from "../AudioButton";
 import { Phonetic } from "../Phonetic";
 
-/** Speech bubbles that appear one after the other. Marvin talks on the right. */
+/** Speech bubbles that appear one after the other. The learner talks on the right. */
 export function DialogueView({ dialogue, shown, showBangla }: { dialogue: Dialogue; shown: number; showBangla: boolean }) {
   return (
     <section className="flex flex-col gap-4">
@@ -11,7 +11,7 @@ export function DialogueView({ dialogue, shown, showBangla }: { dialogue: Dialog
       <p className="text-lg">{dialogue.scene}</p>
       <ol aria-live="polite" className="flex flex-col gap-4">
         {dialogue.lines.slice(0, shown).map((line) => (
-          <li key={line.id} className={line.speaker === "marvin" ? "pl-8" : "pr-8"}>
+          <li key={line.id} className={line.speaker === "learner" ? "pl-8" : "pr-8"}>
             <Bubble line={line} showBangla={showBangla} audio translated />
           </li>
         ))}
@@ -28,10 +28,10 @@ interface BubbleProps {
 }
 
 export function Bubble({ line, showBangla = false, audio = false, translated = false }: BubbleProps) {
-  const own = line.speaker === "marvin";
+  const own = line.speaker === "learner";
   return (
     <div className={`pixel-box flex items-start gap-3 px-3 py-3 ${own ? "bg-[#d9ecd2]" : "bg-paper"}`}>
-      <div className="grow">
+      <div className="min-w-0 grow">
         <p className="text-sm font-bold text-muted">{speakers[line.speaker]}</p>
         <p className="text-xl leading-snug font-semibold">
           <Phonetic text={line.germanPhonetic} />

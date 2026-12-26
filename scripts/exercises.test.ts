@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { isBossLevel } from "../src/data/course.ts";
-import { levels } from "../src/data/levels.ts";
+import { levels as rawLevels } from "../src/data/levels.ts";
 import type { Level, Spoken } from "../src/data/types.ts";
 import { createExercises, isAmbiguous, materialFor, type Exercise, type Material } from "../src/lib/exercises.ts";
+import { cleanName, withName } from "../src/lib/personal.ts";
 import { seededRandom } from "../src/lib/random.ts";
 import { answerRun, skipListening, startRun, type Run } from "../src/lib/round.ts";
 import { cleanText, wordsOf } from "../src/lib/text.ts";
 import { itemsOf } from "./lib.ts";
 
 const SEEDS = 150;
+/** Two words, because that is the hardest kind of name for the exercises. */
+const levels = withName(rawLevels, "Anna Lena");
 const everything = new Map<string, Spoken>(levels.flatMap(itemsOf).map((item) => [item.id, item]));
 
 /** Everything that must be true for a single exercise. */
@@ -141,4 +144,28 @@ test("listening can be swapped at any point", () => {
     checkNeighbours(shown, name);
     assert.equal(run.solved, run.total);
   });
+});
+
+test("the name is filled in everywhere and stays in one piece", () => {
+  assert.ok(JSON.stringify(rawLevels).includes("{name}"));
+  assert.ok(!JSON.stringify(levels).includes("{name}"));
+  const word = "Anna\u00a0Lena";
+  const introduction = everything.get("l03-p1")!;
+  assert.equal(introduction.german, `Ich heiße ${word}.`);
+  assert.deepEqual(wordsOf(introduction.germanPhonetic).slice(2), [word]);
+  let built = 0;
+  forEveryRound(false, (level, round, material) => {
+    for (const exercise of createExercises(round, level.kind === "boss", material)) {
+      if (exercise.type !== "order" || exercise.item.id !== "l03-p1") continue;
+      built++;
+      assert.ok(exercise.tiles.includes(word));
+    }
+  });
+  assert.ok(built > 0);
+});
+
+test("names are cleaned before they are used", () => {
+  const cases = { "  Jörg ": "Jörg", "Hans-Peter": "Hans-Peter", "Anna   Lena": "Anna Lena", "O’Neil": "O’Neil", "{name}": "name", "**Tom**/(x)": "Tomx", "$& 7 🙂": "" };
+  for (const [typed, clean] of Object.entries(cases)) assert.equal(cleanName(typed), clean);
+  assert.equal(cleanName("a".repeat(50)).length, 20);
 });

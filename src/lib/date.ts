@@ -32,11 +32,6 @@ export function weekdayIndex(key: string): number {
   return (fromDateKey(key).getDay() + 6) % 7;
 }
 
-/** Same day and month, in a later year than `start`. */
-export function isAnniversary(start: string, today: string): boolean {
-  return isDateKey(start) && today.slice(5) === start.slice(5) && today.slice(0, 4) > start.slice(0, 4);
-}
-
 /** Reports every half minute, and when the app comes back to the front. */
 export function subscribeToClock(onChange: () => void) {
   const timer = window.setInterval(onChange, 30_000);

@@ -1,7 +1,8 @@
 const PUNCTUATION = /[.,!?;:।„“”"…]/g;
 
+/** Non-breaking spaces stay: they hold names like "Anna Lena" together. */
 export function cleanText(text: string): string {
-  return text.replace(PUNCTUATION, "").replace(/\s+/g, " ").trim();
+  return text.replace(PUNCTUATION, "").replace(/[ \n\t]+/g, " ").trim();
 }
 
 /** The words of a phrase without punctuation. Phonetics keep their ** marks. */

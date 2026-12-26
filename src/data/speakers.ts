@@ -1,8 +1,8 @@
-/** Everyone who talks in the dialogues. The name is what Marvin sees. */
+/** Everyone who talks in the dialogues, with the name shown above the speech bubble. */
 export const speakers = {
-  marvin: "Marvin",
+  learner: "Du",
   shefa: "Shefa",
-  amma: "Amma (Shefas Mama)",
+  mutter: "Shefas Mutter",
   nachbarin: "Nachbarin",
   gast: "Ein Gast",
 };

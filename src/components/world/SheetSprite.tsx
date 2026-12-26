@@ -38,7 +38,7 @@ interface Props {
 
 export function SheetSprite({ sheet, scale, night, look, flip = false, offset = 0 }: Props) {
   const { w, h, frames, motion } = sheet;
-  const loops = motion !== "cat" && motion !== "marvin";
+  const loops = motion !== "cat" && motion !== "learner";
   return (
     <span className="sheet" style={{ width: w * scale, height: h * scale, transform: flip ? "scaleX(-1)" : undefined }}>
       <span

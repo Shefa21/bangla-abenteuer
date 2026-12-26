@@ -120,7 +120,7 @@ const cream = ramp("#ffffff #f3ead8 #cfc0a5");
 const violet = ramp("#c9b0f0 #9276cc #654f9c");
 const leaf = ramp("#a8e0a0 #5bb070 #3a8054");
 
-/** Shefa's family and other friendly people. All of them are made up, not portraits. */
+/** Friendly people for the map. All of them are made up, not portraits. */
 export const people: Record<string, Sheet> = {
   mother: person({ top: rose, bottom: teal, wear: "sari", style: "bun", does: "wave" }),
   father: person({ hair: grey, top: cream, bottom: cream, wear: "panjabi", beard: true, glasses: true, does: "wave" }),

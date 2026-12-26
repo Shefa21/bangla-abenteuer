@@ -5,11 +5,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 interface Props {
   title: string;
   children: ReactNode;
+  closeLabel?: string;
   onClose: () => void;
 }
 
 /** A modal box. Closes with the button, a tap outside, or Escape. */
-export function PixelDialog({ title, children, onClose }: Props) {
+export function PixelDialog({ title, children, closeLabel = "Alles klar", onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function PixelDialog({ title, children, onClose }: Props) {
         </h2>
         {children}
         <button type="button" onClick={() => ref.current?.close()} className="pixel-button bg-paper">
-          Alles klar
+          {closeLabel}
         </button>
       </div>
     </dialog>

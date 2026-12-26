@@ -61,7 +61,7 @@ export function nodeY(number: number): number {
   return chapterIndex(number) * CHAPTER_HEIGHT + nodeOffset(number);
 }
 
-/** Where the avatar's feet are when he stands next to a level. */
+/** Where the avatar's feet are when it stands next to a level. */
 export function avatarSpot(number: number, size: MapSize): { x: number; y: number } {
   const x = trailX(nodeY(number), size);
   // Phones: on the outer side, so the scenery keeps the wider one. Desktop: on the inner side.
@@ -69,7 +69,7 @@ export function avatarSpot(number: number, size: MapSize): { x: number; y: numbe
   return { x: x + side * avatarGap(size), y: nodeY(number) + 30 };
 }
 
-/** The way from one level to the next: from his spot onto the trail and to his next spot. */
+/** The way from one level to the next: from the avatar's spot onto the trail and to its next spot. */
 export function avatarWalk(from: number, to: number, size: MapSize): { x: number; y: number }[] {
   const start = avatarSpot(from, size);
   const end = avatarSpot(to, size);

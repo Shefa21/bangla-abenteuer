@@ -2,7 +2,7 @@ import type { SpeakerId } from "./speakers.ts";
 
 export type Register = "tumi" | "apni" | "neutral";
 
-/** Anything Marvin can read and hear. */
+/** Anything the learner can read and hear. "{name}" stands for the learner's own name. */
 export interface Spoken {
   /** Also the name of the audio file. Never change it once there is a recording. */
   id: string;

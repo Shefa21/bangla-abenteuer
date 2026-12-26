@@ -2,8 +2,11 @@ import { useSyncExternalStore } from "react";
 import { ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../data/course.ts";
 import { isDateKey, toDateKey } from "./date.ts";
 import { getRoundAccess, type Stars } from "./path.ts";
+import { cleanName } from "./personal.ts";
 
-const STORAGE_KEY = "marvins-bangla-abenteuer";
+const STORAGE_KEY = "bangla-abenteuer";
+/** Where progress was saved before the app was for everyone. */
+const OLD_STORAGE_KEY = "marvins-bangla-abenteuer";
 /** Unreadable data is copied here instead of being thrown away. */
 const BACKUP_KEY = `${STORAGE_KEY}-backup`;
 /** Version 1 was the test version with 365 small levels. */
@@ -11,6 +14,8 @@ const VERSION = 2;
 
 export interface Progress {
   version: typeof VERSION;
+  /** Empty until the learner has typed it on the welcome screen. */
+  name: string;
   /** Level number -> local date (YYYY-MM-DD) of each star, in the order of the rounds. */
   stars: Stars;
   /** Local dates with at least one finished round, new or repeated. Sorted, each one once. */
@@ -18,7 +23,7 @@ export interface Progress {
   showBangla: boolean;
 }
 
-const emptyProgress: Progress = { version: VERSION, stars: {}, activeDays: [], showBangla: true };
+const emptyProgress: Progress = { version: VERSION, name: "", stars: {}, activeDays: [], showBangla: true };
 
 function sortedDays(days: readonly string[]): string[] {
   return [...new Set(days)].sort();
@@ -36,7 +41,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { stars, activeDays, showBangla } = data as Record<string, unknown>;
+  const { name, stars, activeDays, showBangla } = data as Record<string, unknown>;
   const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
   const entries = isRecord ? Object.entries(stars) : [];
   const valid = entries.filter((entry): entry is [string, string[]] => {
@@ -57,6 +62,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
   return {
     progress: {
       version: VERSION,
+      name: typeof name === "string" ? cleanName(name) : "",
       stars: Object.fromEntries(valid) as Record<number, string[]>,
       activeDays: sortedDays([...validDays, ...valid.flatMap(([, dates]) => dates)]),
       showBangla: typeof showBangla === "boolean" ? showBangla : true,
@@ -70,7 +76,7 @@ const listeners = new Set<() => void>();
 
 function load(): Progress {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(OLD_STORAGE_KEY);
     if (raw === null) return emptyProgress;
     const { progress, damaged } = parseProgress(raw);
     if (damaged) window.localStorage.setItem(BACKUP_KEY, raw);
@@ -117,13 +123,17 @@ export function useProgress(): Progress | null {
   return useSyncExternalStore<Progress | null>(subscribe, read, () => null);
 }
 
+export function setName(name: string) {
+  write({ ...read(), name: cleanName(name) });
+}
+
 export function setShowBangla(showBangla: boolean) {
   write({ ...read(), showBangla });
 }
 
 /**
  * Call when a round is finished. A repeated round also counts for the streak.
- * Returns true if this was the first time, so Marvin earned a star. `round` counts from 0.
+ * Returns true if this was the first time, so it earned a star. `round` counts from 0.
  */
 export function finishRound(number: number, round: number): boolean {
   const progress = read();

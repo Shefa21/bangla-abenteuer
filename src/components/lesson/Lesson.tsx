@@ -3,8 +3,11 @@
 import { Lock, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { levels as allLevels } from "@/data/levels";
 import type { Level } from "@/data/types";
-import { getAccess, getLevel, getRoundAccess, getRounds, type Stars } from "@/lib/path";
+import { getAccess, getRoundAccess, getRounds, type Stars } from "@/lib/path";
+import { withName } from "@/lib/personal";
 import { useProgress } from "@/lib/progress";
 import { accessMessage } from "../access-message";
 import { Loading } from "../Loading";
@@ -17,10 +20,12 @@ export function Lesson() {
   const number = Number(params.get("level"));
   const round = Number(params.get("runde") ?? 0) - 1;
   const progress = useProgress();
+  const name = progress?.name ?? "";
+  const levels = useMemo(() => withName(allLevels, name), [name]);
   if (!progress) return <Loading />;
 
   const access = getAccess(number, progress.stars);
-  const level = getLevel(number);
+  const level = levels.find((other) => other.number === number);
   if (!level || (access !== "open" && access !== "replay")) {
     const message = accessMessage(access, progress.stars);
     return (
@@ -39,7 +44,7 @@ export function Lesson() {
   const roundAccess = getRoundAccess(number, round, progress.stars);
   // A round that was just finished stays on screen: it is now a replay.
   if (roundAccess === "open" || roundAccess === "replay") {
-    return <RoundPlayer key={`${number}-${round}`} level={level} round={round} progress={progress} />;
+    return <RoundPlayer key={`${number}-${round}`} level={level} levels={levels} round={round} progress={progress} />;
   }
   return <LevelOverview level={level} stars={progress.stars} />;
 }

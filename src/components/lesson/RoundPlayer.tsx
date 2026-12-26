@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { levels } from "@/data/levels";
 import type { Item, Level, Spoken } from "@/data/types";
 import { isAudible, prepareVoices } from "@/lib/audio";
 import { createExercises, materialFor, type Exercise } from "@/lib/exercises";
@@ -27,9 +26,17 @@ function introFor(level: Level, round: number): Step[] {
   return round === 2 ? [...cards, { kind: "dialogue" }] : cards;
 }
 
-export function RoundPlayer({ level, round, progress }: { level: Level; round: number; progress: Progress }) {
+interface Props {
+  level: Level;
+  /** All levels, for words from earlier ones. */
+  levels: readonly Level[];
+  round: number;
+  progress: Progress;
+}
+
+export function RoundPlayer({ level, levels, round, progress }: Props) {
   const steps = useMemo(() => introFor(level, round), [level, round]);
-  const material = useMemo(() => materialFor(level, round, levels, isAudible, Math.random), [level, round]);
+  const material = useMemo(() => materialFor(level, round, levels, isAudible, Math.random), [level, levels, round]);
   const [step, setStep] = useState(0);
   const [lines, setLines] = useState(1);
   const [run, setRun] = useState<Run | null>(null);

@@ -1,7 +1,7 @@
 import { Grid, joinFrames } from "./grid";
 
 /** How a sprite moves; the matching CSS lives in world.css. */
-export type SheetMotion = "sway" | "cat" | "marvin" | "walk" | "flap" | "ripple" | "wave" | "roll" | "talk";
+export type SheetMotion = "sway" | "cat" | "learner" | "walk" | "flap" | "ripple" | "wave" | "roll" | "talk";
 
 export interface Sheet {
   w: number;

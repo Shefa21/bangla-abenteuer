@@ -105,7 +105,7 @@ export const sittingCat: Sheet = animated(
   { motion: "cat" },
 );
 
-const marvinColors = {
+const learnerColors = {
   o: color("#3a2420"),
   H: color("#a86a3c"),
   h: color("#7d4828"),
@@ -122,7 +122,7 @@ const marvinColors = {
   b: color("#3f5590"),
   k: color("#6b3f2a"),
 };
-const marvinHead = [
+const learnerHead = [
   "....oooooooo....",
   "..oohHHHHhhhoo..",
   ".ohHHHHhhhhhhdo.",
@@ -137,7 +137,7 @@ const marvinHead = [
   "..ossssSSssssSo.",
   "...oSssssssSoo..",
 ];
-const marvinBody = [
+const learnerBody = [
   "...ooSSSSSSoo...",
   "..oTTTtssttuuo..",
   ".oTTTTttttttuuo.",
@@ -151,7 +151,7 @@ const marvinBody = [
   "...ooooo.ooooo..",
 ];
 /** Seen from the right, walking to the right. */
-const marvinSideHead = [
+const learnerSideHead = [
   "....oooooooo....",
   "..oohHHHHHhhoo..",
   ".ohhHHHHhhhhhho.",
@@ -166,12 +166,12 @@ const marvinSideHead = [
   "...oSsssssssSSo.",
   "....oSSsssssoo..",
 ];
-const marvinSideBody = [
+const learnerSideBody = [
   "....ooSSSSooo...",
   "...oTTttttttuo..",
   "...oTTttttttuo..",
 ];
-const marvinSteps: string[][] = [
+const learnerSteps: string[][] = [
   ["...oTtoTtttttuo.", "..osottttttotso.", "..oSoutttttuoSo.", "...obbbbbbbbo...", "..oBbbbbobbbbo..", ".oBbbbo..obbbbo.", "okkko.....okkko.", ".oooo.....ooooo."],
   ["...oTtTtttttuo..", "...ottTttttuuo..", "...ouossttuuo...", "...obooobbbbo...", "....oBbbbbbo....", "....oBbbbbbo....", "....okkkokko....", "....oooooooo...."],
   ["...oTttttTtttuo.", "..osotttttottso.", "..oSouttttuoSo..", "...oBbbbbbbbo...", "..obbbbobBbbbo..", ".obbbbo..oBbbbo.", "okkko.....okkko.", ".oooo.....ooooo."],
@@ -179,26 +179,26 @@ const marvinSteps: string[][] = [
 ];
 
 /** Frames: standing, breathing in, blinking. */
-export const marvinIdle: Sheet = animated(
+export const learnerIdle: Sheet = animated(
   16,
   26,
   3,
   (grid, _night, frame) => {
     const lift = frame === 1 ? 0 : 1;
-    grid.rows(0, 13, [marvinBody[0]!, ...marvinBody], marvinColors).rows(0, lift, marvinHead, marvinColors);
-    if (frame === 2) grid.rows(4, lift + 8, ["ss....ss", "oo....oo"], marvinColors);
+    grid.rows(0, 13, [learnerBody[0]!, ...learnerBody], learnerColors).rows(0, lift, learnerHead, learnerColors);
+    if (frame === 2) grid.rows(4, lift + 8, ["ss....ss", "oo....oo"], learnerColors);
     grid.shadow(8, 24.4, 8, 1.6);
   },
-  { motion: "marvin" },
+  { motion: "learner" },
 );
 
-export const marvinWalk: Sheet = animated(
+export const learnerWalk: Sheet = animated(
   16,
   26,
   4,
   (grid, _night, frame) => {
     const lift = frame % 2 ? 0 : 1;
-    grid.rows(0, 17, marvinSteps[frame]!, marvinColors).rows(0, 13, [marvinSideBody[0]!, ...marvinSideBody], marvinColors).rows(0, lift, marvinSideHead, marvinColors);
+    grid.rows(0, 17, learnerSteps[frame]!, learnerColors).rows(0, 13, [learnerSideBody[0]!, ...learnerSideBody], learnerColors).rows(0, lift, learnerSideHead, learnerColors);
     grid.shadow(8, 24.4, 8, 1.6);
   },
   { motion: "walk" },

@@ -1,4 +1,4 @@
-/** Where Marvin is most of the time. Other time zones use a rough estimate. */
+/** Where most learners are. Other time zones use a rough estimate. */
 const PLACES: Record<string, { latitude: number; longitude: number }> = {
   "Europe/Berlin": { latitude: 51, longitude: 10 },
   "Asia/Dhaka": { latitude: 23.8, longitude: 90.4 },

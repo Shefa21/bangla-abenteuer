@@ -65,10 +65,10 @@
 }
 
 /* Frames: standing, breathing in, blinking */
-.sheet-marvin {
-  animation: marvin-idle 4s step-end infinite;
+.sheet-learner {
+  animation: learner-idle 4s step-end infinite;
 }
-@keyframes marvin-idle {
+@keyframes learner-idle {
   0%, 25%, 50%, 78%, 100% { transform: translateX(0); }
   12.5%, 37.5%, 62.5%, 87.5% { transform: translateX(-33.3333%); }
   75% { transform: translateX(-66.6667%); }

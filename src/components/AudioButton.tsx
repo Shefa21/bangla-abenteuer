@@ -2,7 +2,6 @@
 
 import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { appConfig } from "@/config/app";
 import type { Spoken } from "@/data/types";
 import { playItem, prepareVoices, stopAudio } from "@/lib/audio";
 
@@ -50,7 +49,7 @@ export function AudioButton({ item, compact = false, onUnavailable }: Props) {
       <div role="status" className={state === "unavailable" ? "" : "hidden"}>
         {state === "unavailable" && !onUnavailable && (
           <p className="border-[3px] border-dashed border-ink bg-parchment px-3 py-2 text-base">
-            {`Dein Gerät hat gerade keine Bangla-Stimme. Lies es einfach laut vor, oder frag ${appConfig.partnerName}, wie es klingt!`}
+            Dein Gerät hat gerade keine Bangla-Stimme. Lies es einfach laut vor, die Lautschrift hilft dir dabei!
           </p>
         )}
       </div>

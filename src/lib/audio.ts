@@ -74,7 +74,7 @@ function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: strin
 }
 
 /**
- * Plays Shefa's recording, or a Bangla voice of the device.
+ * Plays a recording, or a Bangla voice of the device.
  * Resolves to false if nothing could be heard, so the UI can show a tip.
  */
 export async function playItem(item: Spoken): Promise<boolean> {

@@ -1,6 +1,6 @@
-# SPEC: Marvins Bangla-Abenteuer
+# SPEC: Bangla-Abenteuer
 
-A mobile-first PWA for Vercel, made as a 1-year anniversary gift from Shefa to her German husband, Marvin. He learns everyday spoken Bangla through a playful, 60-level pixel-art adventure.
+A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla. Learners pick up everyday spoken Bangla through a playful, 60-level pixel-art adventure, and the dialogues use their own name.
 
 ## 1. Rules for working on this project
 
@@ -11,19 +11,21 @@ A mobile-first PWA for Vercel, made as a 1-year anniversary gift from Shefa to h
 
 ## 2. Language
 
-- **Everything Marvin sees is in natural, warm German**: buttons, instructions, feedback, tips, translations. He does not speak English well.
-- **He learns Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
-- **No grammar drills.** Topics: affection, food, greeting Shefa's family, getting around Dhaka, playful couple banter.
-- **Tumi or apni:** tumi between Marvin and Shefa; apni to her parents, elders and strangers. Shefa's mother may say tumi to Marvin, but he answers with apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
+- **Everything learners see is in natural, warm German**: buttons, instructions, feedback, tips, translations. Never assume that they know English.
+- **The app is for everyone.** No couple talk, pet names or private details. Never assume the learner's gender, age, family or reason for learning.
+- **Learners get Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
+- **No grammar drills.** Topics: greetings, visiting a family, friends and feelings, food, everyday reactions, getting around Dhaka, emergencies.
+- **The story:** the learner stays with a friend, Shefa, in Dhaka and meets her family, neighbours and the city.
+- **Tumi or apni:** tumi between the learner and Shefa or other friends; apni to her parents, elders and strangers. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with `needsReview: true`. Never guess silently.
 
 ## 3. German-style phonetics
 
-Marvin cannot read Bangla script, so the phonetic spelling is the **largest text on every card**. The Bangla script appears smaller underneath, with a toggle `Bangla-Schrift anzeigen`.
+Learners cannot read Bangla script, so the phonetic spelling is the **largest text on every card**. The Bangla script appears smaller underneath, with a toggle `Bangla-Schrift anzeigen`.
 
 Hyphenate syllables and mark the stressed one with `**`. Example:
 
-`**Ah**-mi **to**-ma-ke **bha**-lo-ba-schi`
+`**Ah**-mi **tscha** **kha**-bo`
 
 Use one consistent system everywhere:
 
@@ -41,15 +43,17 @@ Use one consistent system everywhere:
 | vowel pairs | split with a hyphen | "e-i", "o-i", "o-u"; never write ei, ie or eu |
 | st / sp at the start | split: "s-t", "s-p" | otherwise Germans say "scht" / "schp" |
 
-An "h" after a vowel only makes it longer. The same table, written for Marvin in German, is the basis of the Aussprache-Guide.
+An "h" after a vowel only makes it longer. The same table, written for learners in German, is the basis of the Aussprache-Guide.
 
 ## 4. Audio
 
 Every word, phrase, sentence and dialogue line has an audio button:
 
-1. Play Shefa's recording if it exists at `public/audio/{id}.mp3` or `.m4a`.
+1. Play a recording if it exists at `public/audio/{id}.mp3` or `.m4a`.
 2. Otherwise use the Web Speech API: `bn-BD`, then `bn-IN`.
 3. If the device has no Bangla voice, show a small friendly tip in German. Never fail silently.
+
+Lines with the learner's name are never recorded, because a recording cannot say every name.
 
 A script generates a list of the existing audio files before each build, so the app never requests missing files. Provide `npm run audio:missing`, which lists item IDs without a recording next to their Bangla text and German meaning.
 
@@ -61,7 +65,7 @@ A script generates a list of the existing audio files before each build, so the 
 - `localStorage` for all progress, with a version number and safe handling of missing or damaged data
 - No backend, no login, no environment variables
 
-**PWA:** manifest, icons, mobile viewport, and a service worker so the app works offline after the first load. Add a short German hint on how to put it on the Home Screen. Set `noindex`.
+**PWA:** manifest, icons, mobile viewport, and a service worker so the app works offline after the first load. Add a short German hint on how to put it on the Home Screen. Set `noindex` until the app is released to the public.
 
 ## 6. Visual style: cozy 16-bit pixel world
 
@@ -73,25 +77,30 @@ A script generates a list of the existing audio files before each build, so the 
 - Accents: terracotta, emerald, marigold, rose pink.
 - Bottom navigation: `Pfad`, `Üben`, `Spielen`, `Notizen`.
 - Top bar: levels done, streak, XP, sound toggle, settings.
-- Cozy banner above the map: "Für Marvin — Dein tägliches Stück Bangla".
+- Cozy banner above the map: "Hallo, {name}! Dein tägliches Stück Bangla", with a button to change the name.
 
-## 7. Personal text: `src/config/app.ts`
+## 7. The learner's name
 
-Keep all personal text here: names, anniversary date, banner, welcome note, and a special anniversary-day message. Use clearly marked placeholders for anything not given. Do not invent personal memories.
+- On the first visit a welcome screen asks for the name, before anything else. It is saved with the progress on the device and can be changed above the map.
+- Level data writes `{name}` wherever the name belongs, in the phonetics, the Bangla and the German. The app fills it in (`src/lib/personal.ts`). It appears in Latin letters everywhere, because a name cannot be put into Bangla script reliably.
+- Names keep only letters, spaces, hyphens and apostrophes, up to 20 characters. A name of several words counts as one word in exercises.
+- In dialogues the learner's own lines are labelled "Du".
+- If accounts are added later, the name from the sign-in takes the place of the welcome screen.
+- The app name and tagline are in `src/config/app.ts`.
 
 ## 8. The path (`Pfad`)
 
 **Structure**
-- 60 levels, `Level 1` to `Level 60`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: Marvin can do as much as he likes in one day.
+- 60 levels, `Level 1` to `Level 60`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: learners can do as much as they like in one day.
 - 12 chapters of 5 levels. The 6 biomes run twice; the second time uses harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
 - Levels 1-4 of each chapter teach new content. Level 5 is a **boss level**: it teaches nothing new and reviews the chapter with a longer dialogue and mixed exercises.
 - Every level has 3 rounds, and every round earns a star (section 9).
-- The path starts with greetings: chapter 1 covers a good morning with Shefa, visiting her parents, introducing himself, and saying goodbye.
+- The path starts with greetings: chapter 1 covers a good morning with tea at Shefa's place, visiting her parents, introducing yourself, and saying goodbye.
 
 | Biome | Scenery |
 |---|---|
 | 1. Hallo & Familie | family home, waving people, living room, tea table, lanterns |
-| 2. Süße Sachen & Liebe | cherry blossoms, hearts, cottage, letters |
+| 2. Freunde & Gefühle | cherry blossoms, hearts, cottage, letters |
 | 3. Essen & Chai | steaming cha, samosas, mangoes, spices, food stalls |
 | 4. Alltag & Reaktionen | people with speech bubbles, cat, bird, clock, washing line |
 | 5. In Dhaka unterwegs | rickshaw, CNG, bus, river boat, signposts, lotus pond, palms, fairy lights |
@@ -101,16 +110,16 @@ Keep all personal text here: names, anniversary date, banner, welcome note, and 
 - Level 1 starts unlocked. Each later level unlocks only when the previous one has all 3 stars. Inside a level, each round unlocks the next one.
 - There is no daily limit. After a round, a button leads straight to the next round or level.
 - Finished rounds can be repeated at any time.
-- Levels without content are placeholders. They cannot be opened or completed. When Marvin reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
+- Levels without content are placeholders. They cannot be opened or completed. When a learner reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
 - When content is added later, the path continues without losing progress.
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
 - Completed: gold coin with a checkmark, or a crown on a boss level
-- Current: glowing ring, a "START!" bubble ("WEITER!" once a round is done, "BOSS!" on a boss level), Marvin's avatar standing beside it
+- Current: glowing ring, a "START!" bubble ("WEITER!" once a round is done, "BOSS!" on a boss level), the learner's avatar standing beside it
 - Locked: muted stone with a padlock
 - The current and completed levels show their 3 stars
 
-Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level Marvin is on, such as `Level 12 / 60`.
+Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level the learner is on, such as `Level 12 / 60`.
 
 **The world:** a lively, cozy 16-bit game world, never an empty or static background.
 
@@ -125,15 +134,15 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 | Biome | Landmarks |
 |---|---|
 | 1. Hallo & Familie | family home with lanterns · living room · welcome gate |
-| 2. Süße Sachen & Liebe | cottage with cherry tree · old tree with love letters · garden pavilion |
+| 2. Freunde & Gefühle | cottage with cherry tree · old tree with letters · garden pavilion |
 | 3. Essen & Chai | cha stall · fruit market · open-air kitchen |
 | 4. Alltag & Reaktionen | cozy street with clock · café · fountain |
 | 5. In Dhaka unterwegs | rickshaw by a lotus pond · old fort gate · double-decker bus |
 | 6. Notfall-Sätze | help post with flag · pharmacy with ambulance · fire station |
 
 - **Movement:** drifting clouds, falling petals, swaying trees, rising steam, flickering lanterns, a flying bird, a cat that blinks and flicks its tail, rippling water, and a rickshaw that drives across its scene. Use frame-by-frame sprite steps where that looks more authentic.
-- **Marvin's avatar:** stands beside the current node with an idle bounce and blink, and walks along the trail to the next node after a level.
-- **Day and night:** the map shows the real time of day where Marvin is. Sunrise and sunset are calculated from the date and the time zone of the device, so the app never asks for his location. The night version has stars, fireflies and glowing windows. The dark mode setting of the device does not change the map.
+- **The learner's avatar:** stands beside the current node with an idle bounce and blink, and walks along the trail to the next node after a level.
+- **Day and night:** the map shows the real time of day where the learner is. Sunrise and sunset are calculated from the date and the time zone of the device, so the app never asks for the location. The night version has stars, fireflies and glowing windows. The dark mode setting of the device does not change the map.
 
 **Layout and performance**
 - Calculate the curve and scenery in code. Never hardcode positions on the map.
@@ -144,7 +153,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 
 ## 9. Lesson flow
 
-**Teaching level:** one clear everyday situation, such as "Guten Morgen, Schatz", in 3 rounds of about 3-5 minutes.
+**Teaching level:** one clear everyday situation, such as "Guten Morgen!", in 3 rounds of about 3-5 minutes.
 
 1. **Wörter:** 6 new words, then 5 exercises
 2. **Phrasen:** 4 phrases using those words, then 5 exercises
@@ -156,9 +165,9 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 2. **Phrasen-Mix**
 3. **Das große Gespräch:** a dialogue of 8-14 lines, then exercises about it
 
-Opening a level shows its situation and its 3 rounds. Progress is saved after each round, so Marvin can stop and continue later. Each round earns a star and counts for the streak. The third star completes the level and unlocks the next one.
+Opening a level shows its situation and its 3 rounds. Progress is saved after each round, so learners can stop and continue later. Each round earns a star and counts for the streak. The third star completes the level and unlocks the next one.
 
-**Exercises:** generated from the level data, using only what Marvin has already seen. Two in a row are never the same type.
+**Exercises:** generated from the level data, using only what the learner has already seen. Two in a row are never the same type.
 
 | Type | Task |
 |---|---|
@@ -167,15 +176,15 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 | `pairs` | match pairs |
 | `order` | put syllables or words in the right order |
 | `gap` | fill the gap in a phrase |
-| `listen` | listen and choose; left out if no audio is available, and Marvin can swap it for another exercise when he cannot listen |
+| `listen` | listen and choose; left out if no audio is available, and learners can swap it for another exercise when they cannot listen |
 | `reply` | choose the right reply in a dialogue |
 
 - Each exercise has exactly one clearly correct answer. Items with the same or a similar meaning are never offered against each other (`similar`). Wrong replies are chosen by hand (`wrongReplies`), and other correct word orders are accepted (`alsoCorrect`).
-- A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Marvin can never fail a round.
+- A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Nobody can ever fail a round.
 
 ## 10. Streak and practice (`Üben`)
 
-**Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, or 1 finished review session. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so he can always keep his streak.
+**Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, or 1 finished review session. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so a streak can always be kept.
 
 **Spaced repetition:** store `ease`, `intervalDays`, `repetitions` and `nextReviewDate` per item. After each card, show:
 - **Nochmal:** appears again in this session, interval 0
@@ -188,7 +197,7 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 
 - **Karteikarten:** flip cards with phonetics and audio on the front, German meaning and a fun tip on the back
 - **Schnell-Quiz:** 5 multiple-choice questions in either direction, with instant feedback
-- **Alltags-Szenario:** choose the right reply. Example: Shefas Mutter fragt "Ke-mon ah-tscho?" and Marvin should answer politely with apni. Scenarios live in `src/data/scenarios.ts`.
+- **Alltags-Szenario:** choose the right reply. Example: Shefas Mutter fragt "Ke-mon ah-tscho?" and the learner should answer politely with apni. Scenarios live in `src/data/scenarios.ts`.
 
 Games use only items from completed levels. If there are too few, show a friendly message.
 
@@ -209,7 +218,7 @@ type Register = "tumi" | "apni" | "neutral";
 
 interface Spoken {
   id: string;              // also the name of the audio file; never change once recorded
-  germanPhonetic: string;  // "**Ah**-mi"
+  germanPhonetic: string;  // "**Ah**-mi"; "{name}" becomes the learner's name
   bangla: string;
   german: string;
   needsReview?: boolean;
@@ -257,7 +266,7 @@ interface BossLevel {
 - Each level has one clear situation. No filler and no near-duplicate items.
 - Phrases, sentences and dialogues use mainly words already taught, plus earlier vocabulary. A boss dialogue uses the chapter's vocabulary.
 - Phonetics and Bangla have the same number of words, so exercises can take them apart.
-- A check fails the build on wrong counts, duplicate IDs or items, missing fields, phonetics that break section 3, words from West Bengal, too many untaught words, and wrong replies that Marvin has not learned yet.
+- A check fails the build on wrong counts, duplicate IDs or items, missing fields, phonetics that break section 3, words from West Bengal, too many untaught words, and wrong replies that were not taught yet.
 - Tests check the exercises of every level, unlocking, and saved rounds.
 - `npm run content:review` lists everything marked `needsReview`.
 
@@ -268,4 +277,4 @@ interface BossLevel {
 3. **Practice:** Üben, Spielen, Notizen, export and import. Test the review date logic. (The streak is already done.)
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 
-After phase 4, write a short README covering the file structure, where to edit personal text, how to add levels, and how to add voice recordings.
+After phase 4, write a short README covering the file structure, how the learner's name works, how to add levels, and how to add voice recordings.

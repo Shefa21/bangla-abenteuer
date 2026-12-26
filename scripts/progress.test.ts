@@ -4,7 +4,7 @@ import { ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../src/data/course.ts";
 import { levels } from "../src/data/levels.ts";
 import { currentLevel, getAccess, getRoundAccess, starCount, totalStars, type Stars } from "../src/lib/path.ts";
 
-const KEY = "marvins-bangla-abenteuer";
+const KEY = "bangla-abenteuer";
 const day = "2026-12-26";
 const full = [day, day, day];
 const starsUpTo = (last: number): Stars => Object.fromEntries(Array.from({ length: last }, (_, i) => [i + 1, full]));
@@ -93,8 +93,25 @@ test("old test data starts fresh, and broken data is repaired and kept as a back
   const mixed = app.parseProgress(
     JSON.stringify({ version: 2, stars: { 1: full, 2: [day, "gestern"], 3: [], 61: full, 4: [day, day, day, day] }, activeDays: [day, 5], showBangla: false }),
   );
-  assert.deepEqual(mixed, { progress: { version: 2, stars: { 1: full }, activeDays: [day], showBangla: false }, damaged: true });
+  assert.deepEqual(mixed, { progress: { version: 2, name: "", stars: { 1: full }, activeDays: [day], showBangla: false }, damaged: true });
 
-  const good = { version: 2, stars: { 1: full, 2: [day] }, activeDays: [day], showBangla: true };
+  const good = { version: 2, name: "Lena", stars: { 1: full, 2: [day] }, activeDays: [day], showBangla: true };
   assert.deepEqual(app.parseProgress(JSON.stringify(good)), { progress: good, damaged: false });
+});
+
+test("the name is saved and can be changed without losing stars", async () => {
+  let app = await openApp();
+  app.setName("  Lena ");
+  app.finishRound(1, 0);
+  app = await openApp();
+  app.setName("Jonas");
+  const { progress } = app.parseProgress(store.get(KEY)!);
+  assert.deepEqual([progress.name, totalStars(progress.stars)], ["Jonas", 1]);
+});
+
+test("progress saved under the old key is taken over", async () => {
+  store.set("marvins-bangla-abenteuer", JSON.stringify({ version: 2, stars: { 1: full }, activeDays: [day], showBangla: true }));
+  const app = await openApp();
+  app.setName("Lena");
+  assert.deepEqual(saved().stars, { 1: full });
 });

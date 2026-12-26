@@ -22,7 +22,7 @@ function again(exercise: Exercise, material: Material): Exercise {
   return { ...exercise, options: shuffle(exercise.options, material.random) };
 }
 
-/** `missed` is the item Marvin got wrong, or null if everything was right. */
+/** `missed` is the item that was wrong, or null if everything was right. */
 export function answerRun(run: Run, missed: Spoken | null, material: Material): Run {
   const last = run.current;
   if (!last) return run;
@@ -45,7 +45,7 @@ export function answerRun(run: Run, missed: Spoken | null, material: Material): 
   return { ...next, current: replaceExercise(first!, [last.type], material), upcoming: [], missed: others };
 }
 
-/** Marvin cannot listen right now, or there is no sound: every listening exercise becomes another one. */
+/** Listening is not possible right now: every listening exercise becomes another one. */
 export function skipListening(run: Run, previous: Exercise["type"] | undefined, material: Material): Run {
   const queue = run.current ? [run.current, ...run.upcoming] : [];
   const replaced: Exercise[] = [];

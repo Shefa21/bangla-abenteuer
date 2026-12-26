@@ -2,17 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AVATAR, avatarSpot, avatarWalk, type MapSize } from "@/lib/map-layout";
-import { marvinIdle, marvinWalk } from "../pixel-art/shared";
+import { learnerIdle, learnerWalk } from "../pixel-art/shared";
 import { SheetSprite } from "./SheetSprite";
 
-/** The level he stood at when the map was last open, so he can walk on from there. */
+/** The level the avatar stood at when the map was last open, so it can walk on from there. */
 let lastLevel: number | null = null;
 
 const WALK_DELAY = 700;
 /** Milliseconds per pixel of way. */
 const PACE = 9;
 
-export function MarvinAvatar({ number, size }: { number: number; size: MapSize }) {
+export function LearnerAvatar({ number, size }: { number: number; size: MapSize }) {
   const placeRef = useRef<HTMLDivElement>(null);
   const turnRef = useRef<HTMLDivElement>(null);
   const [from] = useState(() => {
@@ -73,8 +73,8 @@ export function MarvinAvatar({ number, size }: { number: number; size: MapSize }
       style={{ left: Math.round(spot.x - (AVATAR.w * scale) / 2), top: Math.round(spot.y - AVATAR.h * scale) }}
     >
       <div ref={turnRef}>
-        {/* The glowing level lights him up at night, so he always keeps his day colours. */}
-        <SheetSprite key={String(walking)} sheet={walking ? marvinWalk : marvinIdle} scale={scale} night={false} />
+        {/* The glowing level lights the avatar up at night, so it always keeps its day colours. */}
+        <SheetSprite key={String(walking)} sheet={walking ? learnerWalk : learnerIdle} scale={scale} night={false} />
       </div>
     </div>
   );

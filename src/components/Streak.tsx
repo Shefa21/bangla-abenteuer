@@ -21,7 +21,7 @@ export function dayCount(count: number): string {
   return count === 1 ? "1 Tag" : `${count} Tage`;
 }
 
-/** Monday to Sunday, with a flame on every day Marvin learned. */
+/** Monday to Sunday, with a flame on every learning day. */
 export function StreakWeek({ activeDays, today }: Props) {
   return (
     <ol className="grid w-full grid-cols-7 gap-1">

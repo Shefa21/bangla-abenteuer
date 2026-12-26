@@ -6,11 +6,11 @@ import { alltag } from "./alltag";
 import { dhaka } from "./dhaka";
 import { essen } from "./essen";
 import { familie } from "./familie";
-import { liebe } from "./liebe";
+import { freunde } from "./freunde";
 import { notfall } from "./notfall";
 import type { BiomeArt } from "./types";
 
-const biomes: Record<string, BiomeArt> = { familie, liebe, essen, alltag, dhaka, notfall };
+const biomes: Record<string, BiomeArt> = { familie, freunde, essen, alltag, dhaka, notfall };
 
 export function biomeArt(biome: Biome): BiomeArt {
   const art = biomes[biome.id];

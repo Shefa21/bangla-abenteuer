@@ -28,6 +28,8 @@
     background: var(--color-parchment);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Long names break instead of leaving their box. */
+    overflow-wrap: break-word;
   }
   button {
     cursor: pointer;

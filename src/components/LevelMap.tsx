@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { chapters } from "@/data/chapters";
 import { TOTAL_LEVELS } from "@/data/course";
-import { useToday } from "@/lib/date";
 import { CHAPTER_HEIGHT, chapterIndex, mapSize, nodeY } from "@/lib/map-layout";
 import { currentLevel, getAccess, type Access } from "@/lib/path";
 import { useProgress, type Progress } from "@/lib/progress";
@@ -13,14 +12,13 @@ import { AccessDialog } from "./AccessDialog";
 import { Banner } from "./Banner";
 import { ChapterSection } from "./ChapterSection";
 import { Loading } from "./Loading";
-import { MarvinAvatar } from "./world/MarvinAvatar";
+import { LearnerAvatar } from "./world/LearnerAvatar";
 import { Sky } from "./world/Sky";
 
 export function LevelMap() {
   const progress = useProgress();
-  const today = useToday();
-  if (!progress || !today) return <Loading />;
-  return <LoadedMap progress={progress} today={today} />;
+  if (!progress) return <Loading />;
+  return <LoadedMap progress={progress} />;
 }
 
 /** The width before the first measurement: the whole page on desktop, a phone column below. */
@@ -29,7 +27,7 @@ function expectedWidth(): number {
   return window.matchMedia("(min-width: 64rem)").matches ? page : Math.min(page, 480);
 }
 
-function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
+function LoadedMap({ progress }: { progress: Progress }) {
   const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
   const { stars } = progress;
@@ -86,7 +84,7 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
   return (
     <>
       <Sky size={size} night={night}>
-        <Banner today={today} />
+        <Banner name={progress.name} />
       </Sky>
       <div ref={mapRef} data-world className="world relative">
         {chapters.map((chapter, index) => (
@@ -101,7 +99,7 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
             )}
           </section>
         ))}
-        <MarvinAvatar number={startLevel} size={size} />
+        <LearnerAvatar number={startLevel} size={size} />
       </div>
       {blocked && <AccessDialog access={blocked} stars={stars} onClose={() => setBlocked(null)} />}
     </>

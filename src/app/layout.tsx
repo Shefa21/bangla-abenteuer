@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Nunito, Press_Start_2P } from "next/font/google";
 import { Motion } from "@/components/Motion";
+import { Welcome } from "@/components/Welcome";
 import { appConfig } from "@/config/app";
 import "./globals.css";
 
@@ -10,7 +11,7 @@ const hind = Hind_Siliguri({ weight: ["500"], subsets: ["bengali"], variable: "-
 
 export const metadata: Metadata = {
   title: appConfig.appName,
-  description: appConfig.bannerText,
+  description: appConfig.tagline,
   robots: { index: false, follow: false },
 };
 
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" className={`${pressStart.variable} ${nunito.variable} ${hind.variable}`}>
       <body>
-        <Motion>{children}</Motion>
+        <Motion>
+          <Welcome>{children}</Welcome>
+        </Motion>
       </body>
     </html>
   );
