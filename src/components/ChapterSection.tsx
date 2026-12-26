@@ -15,10 +15,12 @@ interface Props {
   size: MapSize;
   night: boolean;
   stars: Stars;
+  /** On the screen when the map opens. */
+  first: boolean;
   onSelect: (number: number) => void;
 }
 
-export const ChapterSection = memo(function ChapterSection({ chapter, size, night, stars, onSelect }: Props) {
+export const ChapterSection = memo(function ChapterSection({ chapter, size, night, stars, first, onSelect }: Props) {
   const { biome } = chapter;
   const next = currentLevel(stars);
   const numbers = Array.from({ length: chapter.lastLevel - chapter.firstLevel + 1 }, (_, i) => chapter.firstLevel + i);
@@ -27,7 +29,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
   return (
     <>
       <div className="absolute inset-0">
-        <Ground chapter={chapter.number - 1} size={size} night={night} />
+        <Ground chapter={chapter.number - 1} size={size} night={night} first={first} />
         <CloudShadows chapter={chapter} size={size} night={night} />
         <Scenery chapter={chapter} items={items} size={size} night={night} />
         <Ambient chapter={chapter} items={items} size={size} night={night} />

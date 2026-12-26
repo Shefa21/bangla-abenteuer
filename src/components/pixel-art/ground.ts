@@ -4,7 +4,7 @@ import { CHAPTER_HEIGHT, nodeY, trailHalf, trailSlope, trailX, type MapSize } fr
 import { biomeArt } from "./biomes";
 import type { GroundStyle, Motif } from "./biomes/types";
 import { lookOf } from "./looks";
-import { Grid, color, hash, ramp, smoothNoise, type Color } from "./grid";
+import { Grid, color, hash, ramp, smoothNoise, toRgba, type Color } from "./grid";
 
 /** Size of one ground tile; every tile holds at most one motif. */
 const TILE = 8;
@@ -22,6 +22,13 @@ interface Surface {
 function surfaceOf(chapter: number): Surface | null {
   const data = chapters[chapter];
   return data ? { style: biomeArt(data.biome).ground, swap: lookOf(data).swap } : null;
+}
+
+/** The main colour of a chapter's ground as CSS, for the moment before the ground itself is painted. */
+export function groundColor(chapter: number, night: boolean): string {
+  const { style, swap } = surfaceOf(chapter)!;
+  const [r, g, b] = toRgba(new Grid(1, 1).set(0, 0, style.tones[1]!), night, swap);
+  return `rgb(${r} ${g} ${b})`;
 }
 
 /** How far the border above a chapter is pushed up or down at this spot, so biomes interlock. */

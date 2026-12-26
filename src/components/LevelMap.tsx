@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { chapters } from "@/data/chapters";
 import { TOTAL_LEVELS } from "@/data/course";
 import { CHAPTER_HEIGHT, chapterIndex, mapSize, nodeY } from "@/lib/map-layout";
@@ -12,6 +12,7 @@ import { AccessDialog } from "./AccessDialog";
 import { Banner } from "./Banner";
 import { ChapterSection } from "./ChapterSection";
 import { Loading } from "./Loading";
+import { groundColor } from "./pixel-art/ground";
 import { LearnerAvatar } from "./world/LearnerAvatar";
 import { Sky } from "./world/Sky";
 
@@ -27,6 +28,22 @@ function expectedWidth(): number {
   return window.matchMedia("(min-width: 64rem)").matches ? page : Math.min(page, 480);
 }
 
+/** The chapters on the screen when the map opens with this level in the middle. */
+function chaptersAround(level: number): { from: number; to: number } {
+  const half = window.innerHeight / 2;
+  return {
+    from: Math.floor((nodeY(level) - half) / CHAPTER_HEIGHT),
+    to: Math.floor((nodeY(level) + half) / CHAPTER_HEIGHT),
+  };
+}
+
+/** Puts the level in the middle of the screen. */
+function scrollToLevel(map: HTMLElement, level: number) {
+  const top = map.getBoundingClientRect().top + window.scrollY + nodeY(level) - window.innerHeight / 2;
+  // Close to the start the whole banner stays visible.
+  window.scrollTo(0, top < 60 ? 0 : top);
+}
+
 function LoadedMap({ progress }: { progress: Progress }) {
   const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
@@ -35,9 +52,18 @@ function LoadedMap({ progress }: { progress: Progress }) {
   // The map opens at the level that was current when it was mounted.
   const [startLevel] = useState(() => Math.min(currentLevel(stars), TOTAL_LEVELS));
   const [visible, setVisible] = useState(() => ({ from: chapterIndex(startLevel) - 1, to: chapterIndex(startLevel) + 1 }));
+  const [first] = useState(() => chaptersAround(startLevel));
   const [size, setSize] = useState(() => mapSize(expectedWidth()));
   const night = useNight();
   const [blocked, setBlocked] = useState<Access | null>(null);
+
+  // Before the first picture, so the map never shows another place first. The router scrolls
+  // to the top in the same step; the microtask runs right after it, and still before the picture.
+  useLayoutEffect(() => {
+    queueMicrotask(() => {
+      if (mapRef.current) scrollToLevel(mapRef.current, startLevel);
+    });
+  }, [startLevel]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -55,11 +81,9 @@ function LoadedMap({ progress }: { progress: Progress }) {
     const observer = new ResizeObserver(measure);
     observer.observe(map);
 
-    // One frame later, so it wins over the router's own scroll to the top.
+    // Again one frame later, in case something above the map has changed its height.
     const frame = requestAnimationFrame(() => {
-      const top = mapTop() + nodeY(startLevel) - window.innerHeight / 2;
-      // Close to the start the whole banner stays visible.
-      window.scrollTo(0, top < 60 ? 0 : top);
+      scrollToLevel(map, startLevel);
       update();
     });
     window.addEventListener("scroll", update, { passive: true });
@@ -92,10 +116,17 @@ function LoadedMap({ progress }: { progress: Progress }) {
             key={chapter.number}
             aria-label={`Kapitel ${chapter.number}: ${chapter.title}`}
             className="relative overflow-x-clip"
-            style={{ height: CHAPTER_HEIGHT }}
+            style={{ height: CHAPTER_HEIGHT, background: groundColor(index, night) }}
           >
             {index >= visible.from && index <= visible.to && (
-              <ChapterSection chapter={chapter} size={size} night={night} stars={stars} onSelect={select} />
+              <ChapterSection
+                chapter={chapter}
+                size={size}
+                night={night}
+                stars={stars}
+                first={index >= first.from && index <= first.to}
+                onSelect={select}
+              />
             )}
           </section>
         ))}
