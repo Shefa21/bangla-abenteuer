@@ -1,62 +1,77 @@
-import { TOTAL_LEVELS, isReviewLevel } from "@/data/course";
-import { levels } from "@/data/levels";
-import type { Item, Level } from "@/data/types";
-import { seededRandom, shuffle } from "./random";
+import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, isBossLevel } from "../data/course.ts";
+import { levels } from "../data/levels.ts";
+import type { Level } from "../data/types.ts";
 
-export const XP_PER_LEVEL = 10;
-
-export type Completed = Readonly<Record<number, string>>;
+/** Level number -> the local date of every star, in the order of the rounds. */
+export type Stars = Readonly<Record<number, readonly string[]>>;
 
 /**
- * open: can be played now · replay: already completed · locked: earlier levels first
+ * open: can be played now · replay: already done · locked: something else comes first
  * placeholder: no content yet
  */
 export type Access = "open" | "replay" | "locked" | "placeholder";
 
 const levelByNumber = new Map(levels.map((level) => [level.number, level]));
 
-export function hasContent(number: number): boolean {
-  return levelByNumber.has(number) || isReviewLevel(number);
+/** The written level, or null for placeholders. */
+export function getLevel(number: number): Level | null {
+  return levelByNumber.get(number) ?? null;
 }
 
-export function countCompleted(completed: Completed): number {
-  return Object.keys(completed).length;
+/** Stars of one level, 0-3. Also the index of its next round. */
+export function starCount(number: number, stars: Stars): number {
+  return stars[number]?.length ?? 0;
 }
 
-/** The first level that is not completed yet; TOTAL_LEVELS + 1 when all are done. */
-export function currentLevel(completed: Completed): number {
+export function totalStars(stars: Stars): number {
+  return Object.values(stars).reduce((sum, dates) => sum + dates.length, 0);
+}
+
+export function isCompleted(number: number, stars: Stars): boolean {
+  return starCount(number, stars) >= ROUNDS_PER_LEVEL;
+}
+
+/** The first level without all its stars; TOTAL_LEVELS + 1 when everything is done. */
+export function currentLevel(stars: Stars): number {
   let number = 1;
-  while (number <= TOTAL_LEVELS && completed[number]) number++;
+  while (number <= TOTAL_LEVELS && isCompleted(number, stars)) number++;
   return number;
 }
 
-/** Any number of levels can be done in one day, as long as they are done in order. */
-export function getAccess(number: number, completed: Completed): Access {
-  if (completed[number]) return hasContent(number) ? "replay" : "placeholder";
-  if (number !== currentLevel(completed)) return "locked";
-  return hasContent(number) ? "open" : "placeholder";
+/** Levels are done in order, but any number of them in one day. */
+export function getAccess(number: number, stars: Stars): Access {
+  const current = currentLevel(stars);
+  if (!Number.isInteger(number) || number < 1 || number > TOTAL_LEVELS || number > current) return "locked";
+  if (!levelByNumber.has(number)) return "placeholder";
+  return number === current ? "open" : "replay";
 }
 
-/** Levels Marvin has completed before the given one. */
-export function learnedLevels(completed: Completed, before = Infinity): Level[] {
-  return levels.filter((level) => level.number < before && completed[level.number]);
+/** `round` counts from 0. */
+export function getRoundAccess(number: number, round: number, stars: Stars): Access {
+  const access = getAccess(number, stars);
+  if (access !== "open" && access !== "replay") return access;
+  if (!Number.isInteger(round) || round < 0 || round >= ROUNDS_PER_LEVEL) return "locked";
+  const done = starCount(number, stars);
+  return round < done ? "replay" : round === done ? "open" : "locked";
 }
 
-/** The written level, or a generated review level. Null for placeholders. */
-export function getLevel(number: number, completed: Completed): Level | null {
-  const written = levelByNumber.get(number);
-  if (written) return written;
-  if (!isReviewLevel(number)) return null;
-
-  const learned = learnedLevels(completed, number);
-  const random = seededRandom(number);
-  const pick = (items: Item[], count: number) => shuffle(items, random).slice(0, count);
-  const words = pick(learned.flatMap((level) => level.words), 3);
-  const phrases = pick(learned.flatMap((level) => level.phrases), 2);
-  const [sentence] = pick(learned.map((level) => level.sentence), 1);
-  return sentence ? { number, title: "Weißt du noch?", words, phrases, sentence } : null;
+export interface RoundInfo {
+  title: string;
+  text: string;
 }
 
-export function levelTitle(number: number): string | null {
-  return levelByNumber.get(number)?.title ?? (isReviewLevel(number) ? "Weißt du noch?" : null);
+const teachingRounds: RoundInfo[] = [
+  { title: "Wörter", text: "6 neue Wörter" },
+  { title: "Phrasen", text: "4 kurze Phrasen" },
+  { title: "Im Gespräch", text: "3 Sätze und ein Gespräch" },
+];
+
+const bossRounds: RoundInfo[] = [
+  { title: "Wörter-Mix", text: "Alle Wörter aus dem Kapitel" },
+  { title: "Phrasen-Mix", text: "Phrasen und Sätze gemischt" },
+  { title: "Das große Gespräch", text: "Alles, was du jetzt kannst" },
+];
+
+export function getRounds(number: number): RoundInfo[] {
+  return isBossLevel(number) ? bossRounds : teachingRounds;
 }

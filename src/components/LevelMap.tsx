@@ -32,10 +32,10 @@ function expectedWidth(): number {
 function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
   const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
-  const { completed } = progress;
+  const { stars } = progress;
 
   // The map opens at the level that was current when it was mounted.
-  const [startLevel] = useState(() => Math.min(currentLevel(completed), TOTAL_LEVELS));
+  const [startLevel] = useState(() => Math.min(currentLevel(stars), TOTAL_LEVELS));
   const [visible, setVisible] = useState(() => ({ from: chapterIndex(startLevel) - 1, to: chapterIndex(startLevel) + 1 }));
   const [size, setSize] = useState(() => mapSize(expectedWidth()));
   const night = useNight();
@@ -76,11 +76,11 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
 
   const select = useCallback(
     (number: number) => {
-      const access = getAccess(number, completed);
+      const access = getAccess(number, stars);
       if (access === "open" || access === "replay") router.push(`/lektion?level=${number}`);
       else setBlocked(access);
     },
-    [completed, router],
+    [stars, router],
   );
 
   return (
@@ -92,18 +92,18 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
         {chapters.map((chapter, index) => (
           <section
             key={chapter.number}
-            aria-label={`Kapitel ${chapter.number}: ${chapter.biome.title}`}
+            aria-label={`Kapitel ${chapter.number}: ${chapter.title}`}
             className="relative overflow-x-clip"
             style={{ height: CHAPTER_HEIGHT }}
           >
             {index >= visible.from && index <= visible.to && (
-              <ChapterSection chapter={chapter} size={size} night={night} completed={completed} onSelect={select} />
+              <ChapterSection chapter={chapter} size={size} night={night} stars={stars} onSelect={select} />
             )}
           </section>
         ))}
         <MarvinAvatar number={startLevel} size={size} />
       </div>
-      {blocked && <AccessDialog access={blocked} completed={completed} onClose={() => setBlocked(null)} />}
+      {blocked && <AccessDialog access={blocked} stars={stars} onClose={() => setBlocked(null)} />}
     </>
   );
 }

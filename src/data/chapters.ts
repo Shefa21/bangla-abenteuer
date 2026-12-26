@@ -10,6 +10,8 @@ export interface Biome {
 
 export interface Chapter {
   number: number;
+  /** The biome title; the second time around with "II". */
+  title: string;
   firstLevel: number;
   lastLevel: number;
   biome: Biome;
@@ -31,6 +33,7 @@ export const chapters: Chapter[] = Array.from(
   { length: Math.ceil(TOTAL_LEVELS / LEVELS_PER_CHAPTER) },
   (_, index) => ({
     number: index + 1,
+    title: biomes[index % biomes.length]!.title + (index < biomes.length ? "" : " II"),
     firstLevel: index * LEVELS_PER_CHAPTER + 1,
     lastLevel: Math.min((index + 1) * LEVELS_PER_CHAPTER, TOTAL_LEVELS),
     biome: biomes[index % biomes.length]!,

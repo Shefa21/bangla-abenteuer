@@ -2,8 +2,8 @@
 
 import type { Item } from "@/data/types";
 import { setShowBangla } from "@/lib/progress";
-import { AudioButton } from "./AudioButton";
-import { Phonetic } from "./Phonetic";
+import { AudioButton } from "../AudioButton";
+import { Phonetic } from "../Phonetic";
 
 const registerLabels = {
   tumi: "vertraut · tumi (du)",

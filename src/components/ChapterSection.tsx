@@ -3,7 +3,7 @@
 import { memo, useMemo } from "react";
 import type { Chapter } from "@/data/chapters";
 import { HEADER_HEIGHT, SIDE_HEADER, nodeOffset, nodeY, trailX, type MapSize } from "@/lib/map-layout";
-import { currentLevel, getAccess, levelTitle, type Completed } from "@/lib/path";
+import { currentLevel, getAccess, getLevel, starCount, type Stars } from "@/lib/path";
 import { sceneryFor } from "@/lib/scenery-layout";
 import { LevelNode } from "./LevelNode";
 import { Ambient, CloudShadows } from "./world/Ambient";
@@ -14,13 +14,13 @@ interface Props {
   chapter: Chapter;
   size: MapSize;
   night: boolean;
-  completed: Completed;
+  stars: Stars;
   onSelect: (number: number) => void;
 }
 
-export const ChapterSection = memo(function ChapterSection({ chapter, size, night, completed, onSelect }: Props) {
+export const ChapterSection = memo(function ChapterSection({ chapter, size, night, stars, onSelect }: Props) {
   const { biome } = chapter;
-  const next = currentLevel(completed);
+  const next = currentLevel(stars);
   const numbers = Array.from({ length: chapter.lastLevel - chapter.firstLevel + 1 }, (_, i) => chapter.firstLevel + i);
   const items = useMemo(() => sceneryFor(chapter, size), [chapter, size]);
 
@@ -39,9 +39,9 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
           >
             <LevelNode
               number={number}
-              title={levelTitle(number)}
-              access={getAccess(number, completed)}
-              completed={Boolean(completed[number])}
+              title={getLevel(number)?.title ?? null}
+              access={getAccess(number, stars)}
+              stars={starCount(number, stars)}
               current={number === next}
               night={night}
               onSelect={onSelect}
@@ -57,7 +57,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
           className={`pixel-box px-3 py-1.5 ${night ? "text-parchment" : ""}`}
           style={{ background: night ? "#4a3a6e" : biome.accent }}
         >
-          <h2 className="text-lg leading-tight font-black">{biome.title}</h2>
+          <h2 className="text-lg leading-tight font-black">{chapter.title}</h2>
           <p className="text-sm font-bold">{`Level ${chapter.firstLevel}–${chapter.lastLevel} · ${biome.subtitle}`}</p>
         </div>
       </header>

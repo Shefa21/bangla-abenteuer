@@ -1,5 +1,5 @@
 import manifest from "@/generated/audio-manifest.json";
-import type { Item } from "@/data/types";
+import type { Spoken } from "@/data/types";
 
 const recordings: Record<string, string> = manifest;
 
@@ -16,6 +16,13 @@ function synth(): SpeechSynthesis | null {
 /** Asks the browser to load its voices early, so the first tap can speak at once. */
 export function prepareVoices() {
   synth()?.getVoices();
+}
+
+/** Whether a recording or a Bangla voice is there. Voices load late, so call prepareVoices() before. */
+export function isAudible(item: Spoken): boolean {
+  if (recordings[item.id]) return true;
+  const speech = synth();
+  return speech !== null && findVoice(speech) !== undefined;
 }
 
 export function stopAudio() {
@@ -70,7 +77,7 @@ function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: strin
  * Plays Shefa's recording, or a Bangla voice of the device.
  * Resolves to false if nothing could be heard, so the UI can show a tip.
  */
-export async function playItem(item: Item): Promise<boolean> {
+export async function playItem(item: Spoken): Promise<boolean> {
   stopAudio();
   const mine = playback;
   const replaced = () => playback !== mine;

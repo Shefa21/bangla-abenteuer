@@ -1,8 +1,10 @@
 /** The shape of the course. Kept free of imports so scripts can use it too. */
-export const TOTAL_LEVELS = 365;
+export const TOTAL_LEVELS = 60;
 export const LEVELS_PER_CHAPTER = 5;
+export const ROUNDS_PER_LEVEL = 3;
+export const XP_PER_STAR = 10;
 
-/** From level 31, every 7th level (35, 42, ...) reviews items already learned. */
-export function isReviewLevel(number: number): boolean {
-  return number > 30 && number % 7 === 0;
+/** The last level of every chapter. */
+export function isBossLevel(number: number): boolean {
+  return number % LEVELS_PER_CHAPTER === 0;
 }

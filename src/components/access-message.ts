@@ -1,9 +1,9 @@
 import { TOTAL_LEVELS } from "@/data/course";
-import { currentLevel, type Access, type Completed } from "@/lib/path";
+import { currentLevel, type Access, type Stars } from "@/lib/path";
 
 /** Friendly explanation why a level cannot be opened right now. */
-export function accessMessage(access: Access, completed: Completed) {
-  const next = currentLevel(completed);
+export function accessMessage(access: Access, stars: Stars) {
+  const next = currentLevel(stars);
   if (access === "placeholder") {
     return {
       title: "Neue Level kommen bald",

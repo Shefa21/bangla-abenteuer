@@ -1,16 +1,18 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { levels } from "../src/data/levels.ts";
-import type { Item, Level } from "../src/data/types.ts";
+import type { Level, Spoken } from "../src/data/types.ts";
 
 export const audioDir = fileURLToPath(new URL("../public/audio/", import.meta.url));
 export const generatedDir = fileURLToPath(new URL("../src/generated/", import.meta.url));
 
-export function itemsOf(level: Level): Item[] {
-  return [...level.words, ...level.phrases, level.sentence];
+/** Everything in a level that can be heard. */
+export function itemsOf(level: Level): Spoken[] {
+  const items = level.kind === "teach" ? [...level.words, ...level.phrases, ...level.sentences] : [];
+  return [...items, ...level.dialogue.lines];
 }
 
-export const allItems: Item[] = levels.flatMap(itemsOf);
+export const allItems: Spoken[] = levels.flatMap(itemsOf);
 
 /** Item ID -> public URL. An .mp3 wins over an .m4a with the same name. */
 export function findAudio(): Record<string, string> {

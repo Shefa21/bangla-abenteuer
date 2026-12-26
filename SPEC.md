@@ -1,6 +1,6 @@
 # SPEC: Marvins Bangla-Abenteuer
 
-A mobile-first PWA for Vercel, made as a 1-year anniversary gift from Shefa to her German husband, Marvin. He learns everyday spoken Bangla through a playful, 365-level pixel-art adventure.
+A mobile-first PWA for Vercel, made as a 1-year anniversary gift from Shefa to her German husband, Marvin. He learns everyday spoken Bangla through a playful, 60-level pixel-art adventure.
 
 ## 1. Rules for working on this project
 
@@ -45,9 +45,9 @@ An "h" after a vowel only makes it longer. The same table, written for Marvin in
 
 ## 4. Audio
 
-Every word, phrase and sentence card has an audio button:
+Every word, phrase, sentence and dialogue line has an audio button:
 
-1. Play Shefa's recording if it exists at `public/audio/{itemId}.mp3` or `.m4a`.
+1. Play Shefa's recording if it exists at `public/audio/{id}.mp3` or `.m4a`.
 2. Otherwise use the Web Speech API: `bn-BD`, then `bn-IN`.
 3. If the device has no Bangla voice, show a small friendly tip in German. Never fail silently.
 
@@ -82,8 +82,11 @@ Keep all personal text here: names, anniversary date, banner, welcome note, and 
 ## 8. The path (`Pfad`)
 
 **Structure**
-- 365 levels, `Level 1` to `Level 365`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: Marvin can do as many as he likes in one day.
-- Chapters of 5 levels cycle through the 6 biomes, so levels 1-30 cover every theme and the cycle repeats every 30 levels. The path starts with greetings: levels 1-5 teach hello, how are you, thank you, my name is, and goodbye. Chapters are defined in data and have a sticky header card.
+- 60 levels, `Level 1` to `Level 60`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: Marvin can do as much as he likes in one day.
+- 12 chapters of 5 levels. The 6 biomes run twice; the second time uses harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
+- Levels 1-4 of each chapter teach new content. Level 5 is a **boss level**: it teaches nothing new and reviews the chapter with a longer dialogue and mixed exercises.
+- Every level has 3 rounds, and every round earns a star (section 9).
+- The path starts with greetings: chapter 1 covers a good morning with Shefa, visiting her parents, introducing himself, and saying goodbye.
 
 | Biome | Scenery |
 |---|---|
@@ -95,18 +98,19 @@ Keep all personal text here: names, anniversary date, banner, welcome note, and 
 | 6. Notfall-Sätze | shield, megaphone, flag, SOS heart badge, ambulance, phone box with 999 |
 
 **Unlocking**
-- Level 1 starts unlocked. Each later level unlocks only when the previous one is completed.
-- There is no daily limit. After a level, a button leads straight to the next one.
-- Levels 1-30 all have real content. From level 31, every 7th level (35, 42, ...) is a review level built from items he has already learned.
-- Other levels without content are placeholders. They cannot be opened or completed. When Marvin reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
+- Level 1 starts unlocked. Each later level unlocks only when the previous one has all 3 stars. Inside a level, each round unlocks the next one.
+- There is no daily limit. After a round, a button leads straight to the next round or level.
+- Finished rounds can be repeated at any time.
+- Levels without content are placeholders. They cannot be opened or completed. When Marvin reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
 - When content is added later, the path continues without losing progress.
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
-- Completed: gold or emerald coin with a checkmark or crown
-- Current: glowing ring, "START!" bubble, Marvin's avatar standing beside it
+- Completed: gold coin with a checkmark, or a crown on a boss level
+- Current: glowing ring, a "START!" bubble ("WEITER!" once a round is done, "BOSS!" on a boss level), Marvin's avatar standing beside it
 - Locked: muted stone with a padlock
+- The current and completed levels show their 3 stars
 
-Completing a level triggers pixel confetti, a floating `+10 XP`, the next node popping open, and an updated counter such as `12/365 Level`.
+Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level Marvin is on, such as `Level 12 / 60`.
 
 **The world:** a lively, cozy 16-bit game world, never an empty or static background.
 
@@ -116,7 +120,7 @@ Completing a level triggers pixel confetti, a floating `+10 XP`, the next node p
 - **Borders:** neighbouring biomes blend into each other at chapter borders.
 - **Sprites:** at least 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
 - **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items. Every biome has three landmarks that take turns, and the scenery always shows what the chapter is about.
-- **No repetition:** a biome comes back about 12 times. Each round uses the next landmark, a new arrangement, and the next of four seasons (spring, summer, autumn, rainy season), which recolour plants, ground, roofs and cloth. People and the cat appear at most once per chapter.
+- **No repetition:** a biome comes back once. The second time uses the next landmark, a new arrangement, and the next season, which recolours plants, ground, roofs and cloth. (Three landmarks and four seasons are drawn, so there is room for more chapters.) People and the cat appear at most once per chapter.
 
 | Biome | Landmarks |
 |---|---|
@@ -140,15 +144,38 @@ Completing a level triggers pixel confetti, a floating `+10 XP`, the next node p
 
 ## 9. Lesson flow
 
-1. **Wörter:** 2-3 everyday words
-2. **Phrasen:** 1-2 short phrases using those words
-3. **Einfacher Satz:** 1 easy real-life sentence combining them, then a one-tap quiz that completes the level
+**Teaching level:** one clear everyday situation, such as "Guten Morgen, Schatz", in 3 rounds of about 3-5 minutes.
 
-A wrong answer gets kind feedback and another try. Marvin can never fail a level.
+1. **Wörter:** 6 new words, then 5 exercises
+2. **Phrasen:** 4 phrases using those words, then 5 exercises
+3. **Im Gespräch:** 3 sentences and a mini dialogue of 4-6 lines from real life with Shefa, her family or people in Dhaka, then 5 exercises
+
+**Boss level:** also 3 rounds, with 8 mixed exercises each, about everything from the chapter.
+
+1. **Wörter-Mix**
+2. **Phrasen-Mix**
+3. **Das große Gespräch:** a dialogue of 8-14 lines, then exercises about it
+
+Opening a level shows its situation and its 3 rounds. Progress is saved after each round, so Marvin can stop and continue later. Each round earns a star and counts for the streak. The third star completes the level and unlocks the next one.
+
+**Exercises:** generated from the level data, using only what Marvin has already seen. Two in a row are never the same type.
+
+| Type | Task |
+|---|---|
+| `meaning` | choose the German meaning |
+| `phonetic` | choose the Bangla phonetics |
+| `pairs` | match pairs |
+| `order` | put syllables or words in the right order |
+| `gap` | fill the gap in a phrase |
+| `listen` | listen and choose; left out if no audio is available, and Marvin can swap it for another exercise when he cannot listen |
+| `reply` | choose the right reply in a dialogue |
+
+- Each exercise has exactly one clearly correct answer. Items with the same or a similar meaning are never offered against each other (`similar`). Wrong replies are chosen by hand (`wrongReplies`), and other correct word orders are accepted (`alsoCorrect`).
+- A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Marvin can never fail a round.
 
 ## 10. Streak and practice (`Üben`)
 
-**Streak:** counts calendar days in a row with at least 1 finished lesson, new or repeated, or 1 finished review session. Several levels on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every lesson shows them too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so he can always keep his streak.
+**Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, or 1 finished review session. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so he can always keep his streak.
 
 **Spaced repetition:** store `ease`, `intervalDays`, `repetitions` and `nextReviewDate` per item. After each card, show:
 - **Nochmal:** appears again in this session, interval 0
@@ -173,41 +200,71 @@ Games use only items from completed levels. If there are too few, show a friendl
 - "Aussprache-Guide für Deutsche": a 1-minute guide
 - Export and import progress as JSON. Check the file before importing and ask before overwriting.
 
-## 13. Content data: `src/data/levels.ts`
+## 13. Content data: `src/data/levels/`
+
+One file per chapter (`chapter-01.ts`), collected in `src/data/levels.ts`. The people in the dialogues are listed in `src/data/speakers.ts`.
 
 ```ts
 type Register = "tumi" | "apni" | "neutral";
 
-interface Item {
-  id: string;              // "l01-w1", "l01-p1", "l01-s1"; never change once used
+interface Spoken {
+  id: string;              // also the name of the audio file; never change once recorded
   germanPhonetic: string;  // "**Ah**-mi"
   bangla: string;
   german: string;
-  literal?: string;
-  tip?: string;            // short, warm or funny, in German
-  register: Register;
   needsReview?: boolean;
 }
 
-interface Level {
-  number: number;          // position on the path, 1-365
+interface Item extends Spoken {   // "l01-w1", "l01-p1", "l01-s1"
+  register: Register;
+  literal?: string;
+  tip?: string;            // short, warm or funny, in German
+  similar?: string[];      // IDs that mean nearly the same
+  alsoCorrect?: string[];  // other natural word orders, in Bangla
+}
+
+interface DialogueLine extends Spoken {   // "l01-d1"
+  speaker: SpeakerId;
+  wrongReplies?: [string, string];  // IDs of two items that clearly do not fit here
+}
+
+interface Dialogue {
+  scene: string;           // German: where we are
+  lines: DialogueLine[];   // 4-6, on boss levels 8-14
+}
+
+interface TeachingLevel {
+  kind: "teach";
+  number: number;          // position on the path, 1-60
   title: string;           // German
-  words: Item[];           // 2-3
-  phrases: Item[];         // 1-2
-  sentence: Item;
+  situation: string;       // German, one or two sentences
+  words: Item[];           // 6
+  phrases: Item[];         // 4
+  sentences: Item[];       // 3
+  dialogue: Dialogue;
+}
+
+interface BossLevel {
+  kind: "boss";
+  number: number;          // the last level of a chapter
+  title: string;
+  situation: string;
+  dialogue: Dialogue;
 }
 ```
 
-- Only levels with real content are written in the file. Placeholders and review levels are generated.
-- Quiz answers are generated from other items, and each question has exactly one correct answer.
-- Phrases and sentences reuse the level's words. Later levels reuse earlier vocabulary.
-- Add a check that fails the build on duplicate IDs, missing fields, or phonetics without a stressed syllable.
-- Provide `npm run content:review`, which lists every item marked `needsReview`.
+- Only levels with real content are written in the files. Placeholders are generated.
+- Each level has one clear situation. No filler and no near-duplicate items.
+- Phrases, sentences and dialogues use mainly words already taught, plus earlier vocabulary. A boss dialogue uses the chapter's vocabulary.
+- Phonetics and Bangla have the same number of words, so exercises can take them apart.
+- A check fails the build on wrong counts, duplicate IDs or items, missing fields, phonetics that break section 3, words from West Bengal, too many untaught words, and wrong replies that Marvin has not learned yet.
+- Tests check the exercises of every level, unlocking, and saved rounds.
+- `npm run content:review` lists everything marked `needsReview`.
 
 ## 14. Build phases
 
-1. **Working core:** setup, config, data types, levels 1-10, path with unlocking, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
-2. **Content:** levels 11-30. No app code changes.
+1. **Working core:** setup, config, data types, chapter 1 (levels 1-5), path with unlocking and rounds, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
+2. **Content:** chapters 2-12 (levels 6-60), chapter by chapter with a review after each. No app code changes.
 3. **Practice:** Üben, Spielen, Notizen, export and import. Test the review date logic. (The streak is already done.)
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 

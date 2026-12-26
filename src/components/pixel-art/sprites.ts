@@ -36,6 +36,23 @@ export const star: Sprite = {
   palette: { o: ink, a: "#ffd85c", w: "#fff3b8", b: "#e79c2d" },
 };
 
+/** On the button of a boss level. */
+export const crown: Sprite = {
+  rows: [
+    ".....oo.....",
+    "....oaao....",
+    "o...oaao...o",
+    "ao.oaaaao.oa",
+    "aaooaaaaooaa",
+    "awaaaaaaaaba",
+    "owaaaaaaaabo",
+    "owarrarrarbo",
+    "oaaaaaaaaabo",
+    ".oooooooooo.",
+  ],
+  palette: { o: ink, a: "#ffd85c", w: "#fff3b8", b: "#e79c2d", r: "#d9486b" },
+};
+
 /** The streak. */
 export const flame: Sprite = {
   rows: [

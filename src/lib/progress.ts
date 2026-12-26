@@ -1,23 +1,24 @@
 import { useSyncExternalStore } from "react";
-import { TOTAL_LEVELS } from "@/data/course";
-import { isDateKey, toDateKey } from "./date";
-import { getAccess } from "./path";
+import { ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../data/course.ts";
+import { isDateKey, toDateKey } from "./date.ts";
+import { getRoundAccess, type Stars } from "./path.ts";
 
 const STORAGE_KEY = "marvins-bangla-abenteuer";
 /** Unreadable data is copied here instead of being thrown away. */
 const BACKUP_KEY = `${STORAGE_KEY}-backup`;
-const VERSION = 1;
+/** Version 1 was the test version with 365 small levels. */
+const VERSION = 2;
 
 export interface Progress {
   version: typeof VERSION;
-  /** Level number -> local date (YYYY-MM-DD) of the first completion. */
-  completed: Readonly<Record<number, string>>;
-  /** Local dates with at least one finished lesson, new or repeated. Sorted, each one once. */
+  /** Level number -> local date (YYYY-MM-DD) of each star, in the order of the rounds. */
+  stars: Stars;
+  /** Local dates with at least one finished round, new or repeated. Sorted, each one once. */
   activeDays: readonly string[];
   showBangla: boolean;
 }
 
-const emptyProgress: Progress = { version: VERSION, completed: {}, activeDays: [], showBangla: true };
+const emptyProgress: Progress = { version: VERSION, stars: {}, activeDays: [], showBangla: true };
 
 function sortedDays(days: readonly string[]): string[] {
   return [...new Set(days)].sort();
@@ -35,29 +36,32 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { completed, activeDays, showBangla } = data as Record<string, unknown>;
-  const isRecord = typeof completed === "object" && completed !== null && !Array.isArray(completed);
-  const entries = isRecord ? Object.entries(completed) : [];
-  const valid = entries.filter(([key, date]) => {
-    const number = Number(key);
-    return Number.isInteger(number) && number >= 1 && number <= TOTAL_LEVELS && isDateKey(date);
+  const { stars, activeDays, showBangla } = data as Record<string, unknown>;
+  const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
+  const entries = isRecord ? Object.entries(stars) : [];
+  const valid = entries.filter((entry): entry is [string, string[]] => {
+    const number = Number(entry[0]);
+    const dates: unknown = entry[1];
+    return (
+      Number.isInteger(number) &&
+      number >= 1 &&
+      number <= TOTAL_LEVELS &&
+      Array.isArray(dates) &&
+      dates.length > 0 &&
+      dates.length <= ROUNDS_PER_LEVEL &&
+      dates.every(isDateKey)
+    );
   });
-  const validCompleted = Object.fromEntries(valid) as Record<number, string>;
-  // Progress saved before the streak existed has no activeDays yet.
   const days = Array.isArray(activeDays) ? activeDays : [];
   const validDays = days.filter(isDateKey);
   return {
     progress: {
       version: VERSION,
-      completed: validCompleted,
-      activeDays: sortedDays([...validDays, ...Object.values(validCompleted)]),
+      stars: Object.fromEntries(valid) as Record<number, string[]>,
+      activeDays: sortedDays([...validDays, ...valid.flatMap(([, dates]) => dates)]),
       showBangla: typeof showBangla === "boolean" ? showBangla : true,
     },
-    damaged:
-      !isRecord ||
-      valid.length !== entries.length ||
-      (activeDays !== undefined && !Array.isArray(activeDays)) ||
-      validDays.length !== days.length,
+    damaged: !isRecord || valid.length !== entries.length || !Array.isArray(activeDays) || validDays.length !== days.length,
   };
 }
 
@@ -118,17 +122,17 @@ export function setShowBangla(showBangla: boolean) {
 }
 
 /**
- * Call when a lesson is finished. A repeated level also counts for the streak.
- * Returns true if this was the first completion, so XP was earned.
+ * Call when a round is finished. A repeated round also counts for the streak.
+ * Returns true if this was the first time, so Marvin earned a star. `round` counts from 0.
  */
-export function finishLevel(number: number): boolean {
+export function finishRound(number: number, round: number): boolean {
   const progress = read();
   const today = toDateKey(new Date());
-  const access = getAccess(number, progress.completed);
+  const access = getRoundAccess(number, round, progress.stars);
   if (access !== "open" && access !== "replay") return false;
   write({
     ...progress,
-    completed: access === "open" ? { ...progress.completed, [number]: today } : progress.completed,
+    stars: access === "open" ? { ...progress.stars, [number]: [...(progress.stars[number] ?? []), today] } : progress.stars,
     activeDays: sortedDays([...progress.activeDays, today]),
   });
   return access === "open";
