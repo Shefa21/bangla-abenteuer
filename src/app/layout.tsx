@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Nunito, Press_Start_2P } from "next/font/google";
 import { AccountSync } from "@/components/account/AccountSync";
 import { Daylight } from "@/components/Daylight";
+import { InstallSupport } from "@/components/install/InstallSupport";
 import { Motion } from "@/components/Motion";
 import { Welcome } from "@/components/welcome/Welcome";
 import { appConfig } from "@/config/app";
@@ -14,6 +15,7 @@ const hind = Hind_Siliguri({ weight: ["500"], subsets: ["bengali"], variable: "-
 export const metadata: Metadata = {
   title: appConfig.appName,
   description: appConfig.tagline,
+  appleWebApp: { capable: true, title: appConfig.shortName, statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 
@@ -30,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Daylight />
         <AccountSync />
+        <InstallSupport />
         <Motion>
           <Welcome>{children}</Welcome>
         </Motion>

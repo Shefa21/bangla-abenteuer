@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { showLegal } from "@/config/legal";
 import { deleteAccount, signOut, useAccount } from "@/lib/account";
 import { Choices } from "../Choices";
 import { PixelDialog } from "../PixelDialog";
@@ -34,11 +35,17 @@ export function AccountPanel() {
         <Choices label="Konto" options={kinds} value={kind ?? (account.expired ? "existing" : "new")} onChange={setKind} />
         <AccountForm kind={kind ?? (account.expired ? "existing" : "new")} />
         <p className="text-sm text-muted">
-          Wir speichern dann deine E-Mail-Adresse und alles, was du in der App einträgst und lernst, bei unserem Anbieter Supabase. Du kannst dein Konto jederzeit hier löschen. Mehr steht unter{" "}
-          <Link href="/datenschutz" className="font-bold underline underline-offset-4">
-            Datenschutz
-          </Link>
-          .
+          Wir speichern dann deine E-Mail-Adresse und alles, was du in der App einträgst und lernst, bei unserem Anbieter Supabase. Du kannst dein Konto jederzeit hier löschen.
+          {showLegal && (
+            <>
+              {" "}
+              Mehr steht unter{" "}
+              <Link href="/datenschutz" className="font-bold underline underline-offset-4">
+                Datenschutz
+              </Link>
+              .
+            </>
+          )}
         </p>
       </>
     );

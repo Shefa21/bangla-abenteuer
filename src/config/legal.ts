@@ -15,3 +15,8 @@ export const legalConfig = {
   /** Change it whenever the privacy page changes. */
   updated: "27. Dezember 2026",
 };
+
+/** The pages stay hidden on the live site until everything is filled in. While developing they are always there. */
+export const showLegal =
+  process.env.NODE_ENV === "development" ||
+  ([legalConfig.name, legalConfig.street, legalConfig.city, legalConfig.country, legalConfig.email].every(Boolean) && legalConfig.representative.length > 0);

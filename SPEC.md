@@ -66,7 +66,7 @@ A script generates a list of the existing audio files before each build, so the 
 - `localStorage` for all progress, with a version number and safe handling of missing or damaged data. An optional account syncs it (section 11).
 - No server code of our own. Supabase holds the accounts; its public address and key are in `src/config/supabase.ts`.
 
-**PWA:** manifest, icons, mobile viewport, and a service worker so the app works offline after the first load. Add a short German hint on how to put it on the Home Screen. Set `noindex` until the app is released to the public.
+**PWA:** manifest, icons, mobile viewport, and a service worker so the app works offline after the first load. Optionen has an install button, or a short German guide where only the browser menu can do it (iPhone). The service worker (`public/sw.js`) keeps one complete copy of all pages; a new version replaces it as soon as it is fully loaded. Every new page has to be added to its list. The icon is drawn by `npm run icons`. Set `noindex` until the app is released to the public.
 
 ## 6. Visual style: cozy 16-bit pixel world
 
@@ -214,7 +214,7 @@ There are no games.
 ### Privacy page and Impressum
 
 - `/datenschutz` and `/impressum`, linked in Optionen, on the welcome screen and in the account card. Both open without a name.
-- Name and address of the person who runs the app are in `src/config/legal.ts`. Whatever is missing there is marked on the pages.
+- Name and address of the person who runs the app are in `src/config/legal.ts`. Until everything is filled in, both pages and their links stay hidden on the live site; while developing, whatever is missing is marked.
 - The privacy page describes what the app really does. Whoever changes what is stored or sent also changes that page and its date.
 
 ## 12. Notes (`Notizen`)

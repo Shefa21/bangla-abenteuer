@@ -56,6 +56,7 @@ export default function DatenschutzPage() {
           Ohne diesen Speicher könnte die App deinen Fortschritt nicht behalten. Er ist also für die Funktion nötig, die du nutzen möchtest, und braucht keine Einwilligung (§&nbsp;25 Abs. 2 Nr. 2
           TDDDG). Du kannst ihn jederzeit in deinem Browser löschen.
         </p>
+        <p>Außerdem legt der Browser eine Kopie der App auf deinem Gerät ab, damit sie auch ohne Internet funktioniert. In dieser Kopie steht nichts über dich.</p>
       </LegalSection>
 
       <LegalSection title="Wenn du ein Konto anlegst">

@@ -2,11 +2,13 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { toDateKey } from "@/lib/date";
+import { useInstallState } from "@/lib/install";
 import { totalStars } from "@/lib/path";
 import { changeSettings, exportProgress, parseProgress, resetProgress, restoreProgress, useProgress, type Progress } from "@/lib/progress";
 import { useAccount } from "@/lib/account";
 import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
+import { InstallPanel } from "../install/InstallPanel";
 import { LegalLinks } from "../legal/LegalLinks";
 import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
@@ -21,6 +23,7 @@ type Dialog = { kind: "restore"; progress: Progress } | { kind: "unreadable" } |
 export function SettingsPage() {
   const progress = useProgress();
   const signedIn = useAccount().status === "on";
+  const installState = useInstallState();
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [nameSaved, setNameSaved] = useState(false);
   if (!progress) return <Loading />;
@@ -39,6 +42,12 @@ export function SettingsPage() {
       <Card title="Dein Konto">
         <AccountPanel />
       </Card>
+
+      {installState && (
+        <Card title="App installieren">
+          <InstallPanel state={installState} signedIn={signedIn} />
+        </Card>
+      )}
 
       <Card title="Tag und Nacht">
         <Choices label="Tag und Nacht" options={dayTimes} value={progress.dayTime} onChange={(dayTime) => changeSettings({ dayTime })} />
