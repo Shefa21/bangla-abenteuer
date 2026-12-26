@@ -1,0 +1,98 @@
+import manifest from "@/generated/audio-manifest.json";
+import type { Item } from "@/data/types";
+
+const recordings: Record<string, string> = manifest;
+
+/** Every new playback gets its own number, so older ones know they were replaced. */
+let playback = 0;
+let recording: HTMLAudioElement | null = null;
+/** Kept here because Chrome may otherwise drop the utterance before it is spoken. */
+let utterance: SpeechSynthesisUtterance | null = null;
+
+function synth(): SpeechSynthesis | null {
+  return typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+}
+
+/** Asks the browser to load its voices early, so the first tap can speak at once. */
+export function prepareVoices() {
+  synth()?.getVoices();
+}
+
+export function stopAudio() {
+  playback++;
+  recording?.pause();
+  recording = null;
+  utterance = null;
+  synth()?.cancel();
+}
+
+function findVoice(speech: SpeechSynthesis): SpeechSynthesisVoice | undefined {
+  const voices = speech.getVoices();
+  const byLanguage = (language: string) =>
+    voices.find((voice) => voice.lang.replace("_", "-").toLowerCase().startsWith(language));
+  return byLanguage("bn-bd") ?? byLanguage("bn-in") ?? byLanguage("bn");
+}
+
+function waitForVoices(speech: SpeechSynthesis): Promise<void> {
+  if (speech.getVoices().length > 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      window.clearTimeout(timer);
+      speech.removeEventListener("voiceschanged", done);
+      resolve();
+    };
+    const timer = window.setTimeout(done, 1500);
+    speech.addEventListener("voiceschanged", done);
+  });
+}
+
+function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const next = new SpeechSynthesisUtterance(text);
+    utterance = next;
+    next.voice = voice;
+    next.lang = voice.lang;
+    next.rate = 0.85;
+    // Some devices list a voice but never start speaking.
+    const timer = window.setTimeout(() => resolve(false), 5000);
+    const finish = (spoken: boolean) => {
+      window.clearTimeout(timer);
+      resolve(spoken);
+    };
+    next.onstart = () => finish(true);
+    next.onend = () => finish(true);
+    next.onerror = () => finish(false);
+    speech.speak(next);
+  });
+}
+
+/**
+ * Plays Shefa's recording, or a Bangla voice of the device.
+ * Resolves to false if nothing could be heard, so the UI can show a tip.
+ */
+export async function playItem(item: Item): Promise<boolean> {
+  stopAudio();
+  const mine = playback;
+  const replaced = () => playback !== mine;
+
+  const url = recordings[item.id];
+  if (url) {
+    try {
+      recording = new Audio(url);
+      await recording.play();
+      return true;
+    } catch {
+      if (replaced()) return true;
+    }
+  }
+
+  const speech = synth();
+  if (!speech) return false;
+  // Speak without waiting if possible: iOS only allows speech right after a tap.
+  if (!findVoice(speech)) await waitForVoices(speech);
+  if (replaced()) return true;
+  const voice = findVoice(speech);
+  if (!voice) return false;
+  const spoken = await speak(speech, voice, item.bangla);
+  return spoken || replaced();
+}

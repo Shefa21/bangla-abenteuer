@@ -1,0 +1,280 @@
+import type { Level } from "./types";
+
+/**
+ * Only levels with real content belong here. Placeholders and review levels
+ * are generated. Run "npm run content:check" after editing.
+ *
+ * Phonetics: every word has its first syllable marked, because Bangla stresses
+ * the start of a word. The open "ä"-like sound in "ekhon" is written "e", as in
+ * the "Ke-mon" example in SPEC.md.
+ */
+export const levels: Level[] = [
+  {
+    day: 1,
+    title: "Ich liebe dich",
+    words: [
+      {
+        id: "l01-w1",
+        germanPhonetic: "**Ah**-mi",
+        bangla: "আমি",
+        german: "ich",
+        tip: "Dein allererstes Wort! Vorne lang und entspannt: Aaah-mi.",
+        register: "neutral",
+      },
+      {
+        id: "l01-w2",
+        germanPhonetic: "**to**-ma-ke",
+        bangla: "তোমাকে",
+        german: "dich",
+        tip: "So sprichst du mit Shefa. Zu Shefas Eltern sagst du später eine höflichere Form.",
+        register: "tumi",
+      },
+      {
+        id: "l01-w3",
+        germanPhonetic: "**bha**-lo-ba-schi",
+        bangla: "ভালোবাসি",
+        german: "(ich) liebe",
+        tip: "Beim „bh“ kommt ein kleiner Luftstoß mit: b und h fast gleichzeitig.",
+        register: "neutral",
+      },
+    ],
+    phrases: [
+      {
+        id: "l01-p1",
+        germanPhonetic: "**Ah**-mi **to**-ma-ke **bha**-lo-ba-schi",
+        bangla: "আমি তোমাকে ভালোবাসি",
+        german: "Ich liebe dich.",
+        literal: "Ich dich liebe",
+        tip: "Im Bangla kommt das Verb zum Schluss. Die Liebe hat also das letzte Wort.",
+        register: "tumi",
+      },
+    ],
+    sentence: {
+      id: "l01-s1",
+      germanPhonetic: "**Ah**-mi **to**-ma-ke **o**-nek **bha**-lo-ba-schi",
+      bangla: "আমি তোমাকে অনেক ভালোবাসি",
+      german: "Ich liebe dich sehr.",
+      literal: "Ich dich viel liebe",
+      tip: "Neu ist nur „o-nek“: Es heißt „viel“ oder „sehr“. Bitte großzügig verwenden.",
+      register: "tumi",
+    },
+  },
+  {
+    day: 2,
+    title: "Mein Schatz",
+    words: [
+      {
+        id: "l02-w1",
+        germanPhonetic: "**tu**-mi",
+        bangla: "তুমি",
+        german: "du",
+        tip: "Das vertraute „du“ für euch beide. Bei Shefas Eltern und bei Fremden sagst du „ap-ni“, also „Sie“.",
+        register: "tumi",
+      },
+      {
+        id: "l02-w2",
+        germanPhonetic: "**ah**-mar",
+        bangla: "আমার",
+        german: "mein / meine",
+        tip: "Gilt für alles, was dir gehört. Es gibt kein der, die, das. Herrlich, oder?",
+        register: "neutral",
+      },
+      {
+        id: "l02-w3",
+        germanPhonetic: "**dschan**",
+        bangla: "জান",
+        german: "Schatz",
+        literal: "Leben",
+        tip: "Klingt am Anfang wie „Dschungel“. Wörtlich nennst du deinen Schatz „Leben“.",
+        register: "tumi",
+      },
+    ],
+    phrases: [
+      {
+        id: "l02-p1",
+        germanPhonetic: "**ah**-mar **dschan**",
+        bangla: "আমার জান",
+        german: "mein Schatz",
+        literal: "mein Leben",
+        tip: "Passt morgens, abends und besonders dann, wenn der Abwasch noch steht.",
+        register: "tumi",
+      },
+    ],
+    sentence: {
+      id: "l02-s1",
+      germanPhonetic: "**Tu**-mi **ah**-mar **dschan**",
+      bangla: "তুমি আমার জান",
+      german: "Du bist mein Schatz.",
+      literal: "Du mein Leben",
+      tip: "Das Wort „bist“ fällt einfach weg. Drei Wörter, fertig ist die Liebeserklärung.",
+      register: "tumi",
+    },
+  },
+  {
+    day: 3,
+    title: "Ich vermisse dich",
+    words: [
+      {
+        id: "l03-w1",
+        germanPhonetic: "**ahdsch**",
+        bangla: "আজ",
+        german: "heute",
+        tip: "Ein langes A und dann ein weiches „dsch“ wie in „Dschungel“.",
+        register: "neutral",
+      },
+      {
+        id: "l03-w2",
+        germanPhonetic: "**khub**",
+        bangla: "খুব",
+        german: "sehr",
+        tip: "„kh“ ist ein k mit kleinem Luftstoß, nicht das „ch“ aus „Bach“.",
+        register: "neutral",
+      },
+      {
+        id: "l03-w3",
+        germanPhonetic: "**miss** **kor**-tschi",
+        bangla: "মিস করছি",
+        german: "(ich) vermisse",
+        tip: "„Miss“ ist aus dem Englischen geliehen. So sagen es viele im Alltag.",
+        register: "neutral",
+      },
+    ],
+    phrases: [
+      {
+        id: "l03-p1",
+        germanPhonetic: "**to**-ma-ke **miss** **kor**-tschi",
+        bangla: "তোমাকে মিস করছি",
+        german: "Ich vermisse dich.",
+        literal: "Dich vermisse",
+        tip: "Das „ich“ darf fehlen, denn die Endung „-tschi“ verrät schon, wer hier vermisst.",
+        register: "tumi",
+      },
+    ],
+    sentence: {
+      id: "l03-s1",
+      germanPhonetic: "**Ahdsch** **to**-ma-ke **khub** **miss** **kor**-tschi",
+      bangla: "আজ তোমাকে খুব মিস করছি",
+      german: "Heute vermisse ich dich sehr.",
+      literal: "Heute dich sehr vermisse",
+      tip: "Perfekt als Nachricht in der Mittagspause.",
+      register: "tumi",
+    },
+  },
+  {
+    day: 4,
+    title: "Dein Lächeln",
+    words: [
+      {
+        id: "l04-w1",
+        germanPhonetic: "**ha**-schi",
+        bangla: "হাসি",
+        german: "Lächeln / Lachen",
+        tip: "Ein Wort für beides, vom kleinen Lächeln bis zum lauten Lachen.",
+        register: "neutral",
+      },
+      {
+        id: "l04-w2",
+        germanPhonetic: "**o**-nek",
+        bangla: "অনেক",
+        german: "viel / sehr",
+        tip: "Kennst du schon von Tag 1. Das O ist offen wie in „Sonne“.",
+        register: "neutral",
+      },
+      {
+        id: "l04-w3",
+        germanPhonetic: "**schun**-dor",
+        bangla: "সুন্দর",
+        german: "schön",
+        tip: "Fängt an wie „schön“, das kann man sich merken. Das R darf leicht rollen.",
+        register: "neutral",
+      },
+    ],
+    phrases: [
+      {
+        id: "l04-p1",
+        germanPhonetic: "**to**-mar **ha**-schi",
+        bangla: "তোমার হাসি",
+        german: "dein Lächeln",
+        tip: "„Ah-mar“ ist mein, „to-mar“ ist dein. Ein schönes Paar.",
+        register: "tumi",
+      },
+      {
+        id: "l04-p2",
+        germanPhonetic: "**o**-nek **schun**-dor",
+        bangla: "অনেক সুন্দর",
+        german: "sehr schön",
+        tip: "Geht für Menschen, Kleider, Sonnenuntergänge und gutes Essen.",
+        register: "neutral",
+      },
+    ],
+    sentence: {
+      id: "l04-s1",
+      germanPhonetic: "**To**-mar **ha**-schi **o**-nek **schun**-dor",
+      bangla: "তোমার হাসি অনেক সুন্দর",
+      german: "Dein Lächeln ist sehr schön.",
+      literal: "Dein Lächeln sehr schön",
+      tip: "Sag es einfach so, ganz ohne Anlass. Dann wirkt es am besten.",
+      register: "tumi",
+    },
+  },
+  {
+    day: 5,
+    title: "Gute Nacht",
+    words: [
+      {
+        id: "l05-w1",
+        germanPhonetic: "**rat**",
+        bangla: "রাত",
+        german: "Nacht",
+        tip: "Klingt fast wie der deutsche „Rat“, nur mit leicht gerolltem R.",
+        register: "neutral",
+      },
+      {
+        id: "l05-w2",
+        germanPhonetic: "**e**-khon",
+        bangla: "এখন",
+        german: "jetzt",
+        tip: "Das E klingt hier fast wie ein Ä. Danach ein k mit kleinem Luftstoß.",
+        register: "neutral",
+      },
+      {
+        id: "l05-w3",
+        germanPhonetic: "**ghu**-ma-o",
+        bangla: "ঘুমাও",
+        german: "schlaf!",
+        tip: "Nur für Vertraute. „a-o“ sind zwei getrennte Laute.",
+        register: "tumi",
+      },
+    ],
+    phrases: [
+      {
+        id: "l05-p1",
+        germanPhonetic: "**schu**-bho **rat**-ri",
+        bangla: "শুভ রাত্রি",
+        german: "Gute Nacht!",
+        tip: "Darin steckt „rat“, die Nacht. Der Gruß ist etwas feierlicher und geht bei allen.",
+        register: "neutral",
+      },
+      {
+        id: "l05-p2",
+        germanPhonetic: "**e**-khon **ghu**-ma-o",
+        bangla: "এখন ঘুমাও",
+        german: "Schlaf jetzt.",
+        literal: "Jetzt schlaf",
+        tip: "Liebevoll gemeint, vor allem wenn noch „nur eine Folge“ läuft.",
+        register: "tumi",
+      },
+    ],
+    sentence: {
+      id: "l05-s1",
+      germanPhonetic: "**O**-nek **rat** **ho**-je-tsche, **e**-khon **ghu**-ma-o",
+      bangla: "অনেক রাত হয়েছে, এখন ঘুমাও",
+      german: "Es ist schon spät, schlaf jetzt.",
+      literal: "Viel Nacht ist geworden, jetzt schlaf",
+      tip: "„Viel Nacht“ für „spät“, ist das nicht hübsch? „Ho-je-tsche“ heißt „ist geworden“.",
+      register: "tumi",
+      // Please check the phonetics of হয়েছে: "ho-je-tsche" or closer to "ho-e-tsche"?
+      needsReview: true,
+    },
+  },
+];

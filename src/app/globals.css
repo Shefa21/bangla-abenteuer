@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #fbf1dc;
+  --color-paper: #fffaf0;
+  --color-ink: #2b211e;
+  --color-muted: #6b5a50;
+  --color-stone: #cfc4b4;
+  --color-terracotta: #b5482a;
+  --color-emerald: #2f7d4f;
+  --color-marigold: #f2b134;
+  --color-rose: #f08ba5;
+  --font-pixel: var(--font-press-start), monospace;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-bangla: var(--font-hind), sans-serif;
+}
+
+:root {
+  --topbar: calc(3.5rem + env(safe-area-inset-top));
+  --bottomnav: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+}
+
+@utility pixel-box {
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+@utility pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  &:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+}
+
+@utility pixel-art {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}

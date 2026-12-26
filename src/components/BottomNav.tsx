@@ -1,0 +1,42 @@
+"use client";
+
+import { Dumbbell, Gamepad2, Map, NotebookPen } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const tabs = [
+  { href: "/", label: "Pfad", Icon: Map },
+  { href: "/ueben", label: "Üben", Icon: Dumbbell },
+  { href: "/spielen", label: "Spielen", Icon: Gamepad2 },
+  { href: "/notizen", label: "Notizen", Icon: NotebookPen },
+];
+
+export function BottomNav() {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label="Hauptmenü"
+      className="fixed inset-x-0 bottom-0 z-30 h-(--bottomnav) border-t-[3px] border-ink bg-paper pb-[env(safe-area-inset-bottom)]"
+    >
+      <ul className="mx-auto grid h-full max-w-[480px] grid-cols-4 gap-1 p-1.5">
+        {tabs.map(({ href, label, Icon }) => {
+          const active = pathname === href;
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex h-full flex-col items-center justify-center gap-0.5 border-[3px] text-sm font-extrabold ${
+                  active ? "border-ink bg-marigold" : "border-transparent"
+                }`}
+              >
+                <Icon size={22} strokeWidth={2.5} aria-hidden />
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

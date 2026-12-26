@@ -1,0 +1,35 @@
+{
+  "name": "marvins-bangla-abenteuer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "predev": "npm run audio:manifest",
+    "dev": "next dev",
+    "prebuild": "npm run content:check && npm run audio:manifest",
+    "build": "next build",
+    "start": "next start",
+    "content:check": "node scripts/content-check.ts",
+    "content:review": "node scripts/content-review.ts",
+    "audio:manifest": "node scripts/audio-manifest.ts",
+    "audio:missing": "node scripts/audio-missing.ts"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
