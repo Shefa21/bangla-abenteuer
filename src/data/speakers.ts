@@ -1,4 +1,4 @@
-/** Everyone in the story, with the name shown in the dialogues. The friends are in the order they were chosen. */
+/** Everyone in the story, with the name shown in the dialogues. */
 export const speakers = {
   learner: "Du",
   mutter: "Shefas Mutter",
@@ -20,7 +20,7 @@ export type SpeakerId = keyof typeof speakers;
 /** Everyone with a pixel character of their own. */
 export type CharacterId = Exclude<SpeakerId, "learner">;
 
-/** How the friends are written in Bangla. A question that contains one of these names shows the person. */
+/** How the younger people are written in Bangla. A question that contains one of these names shows the person. */
 export const banglaNames = {
   fahim: "ফাহিম",
   sadman: "সাদমান",

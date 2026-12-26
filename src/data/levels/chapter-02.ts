@@ -1,9 +1,9 @@
 import type { Level } from "../types.ts";
 
 /**
- * Chapter 2: Freunde & Gefühle.
+ * Chapter 2: Menschen & Gefühle.
  *
- * The learner meets Shefa's friends Fahim, Subah and Anika, so nearly everything uses "tumi".
+ * The learner meets Fahim, Subah and Anika, who are young, so nearly everything uses "tumi".
  * Bangla has one word, "o", for he and she; the tips point it out.
  *
  * Phonetics: as in chapter 1. "hä" (yes) is the only word written with "ä", because
@@ -13,8 +13,8 @@ export const chapter02: Level[] = [
   {
     kind: "teach",
     number: 6,
-    title: "Shefas Freunde",
-    situation: "Shefa nimmt dich mit ins Café. Am Tisch sitzt schon ihr Freundeskreis, und hier sagen alle „du“.",
+    title: "Neue Gesichter",
+    situation: "Im Café um die Ecke ist nur noch ein Platz frei, und zwar bei Fahim am Tisch. Hier sagen alle „du“.",
     words: [
       {
         id: "l06-w1",
@@ -37,7 +37,7 @@ export const chapter02: Level[] = [
         germanPhonetic: "**hä**",
         bangla: "হ্যাঁ",
         german: "ja",
-        tip: "Klingt wie ein deutsches „Hä?“ durch die Nase, ist aber ein freundliches Ja. Unter Freunden sagst du es statt „dschi“.",
+        tip: "Klingt wie ein deutsches „Hä?“ durch die Nase, ist aber ein freundliches Ja. Beim Du sagst du es statt „dschi“.",
         register: "neutral",
       },
       {
@@ -72,7 +72,7 @@ export const chapter02: Level[] = [
         bangla: "তোমার নাম কী?",
         german: "Wie heißt du?",
         literal: "Dein Name was?",
-        tip: "Die Frage kennst du schon mit „ap-nar“. So klingt sie unter Freunden.",
+        tip: "Die Frage kennst du schon mit „ap-nar“. So klingt sie beim Du.",
         register: "tumi",
         alsoCorrect: ["কী নাম তোমার", "নাম কী তোমার", "কী তোমার নাম"],
       },
@@ -88,13 +88,13 @@ export const chapter02: Level[] = [
       },
       {
         id: "l06-p3",
-        germanPhonetic: "**am**-ra **bon**-dhu",
-        bangla: "আমরা বন্ধু",
-        german: "Wir sind befreundet.",
-        literal: "Wir Freund",
-        tip: "Ein „sind“ braucht das Bangla hier nicht.",
+        germanPhonetic: "**am**-ra **dha**-ka-i **tha**-ki",
+        bangla: "আমরা ঢাকায় থাকি",
+        german: "Wir wohnen in Dhaka.",
+        literal: "Wir in Dhaka wohnen",
+        tip: "Das „-i“ an „dha-ka-i“ heißt „in“. Mit „ah-mi“ davor wird daraus „Ich wohne in Dhaka“.",
         register: "neutral",
-        alsoCorrect: ["বন্ধু আমরা"],
+        alsoCorrect: ["আমরা থাকি ঢাকায়", "ঢাকায় আমরা থাকি", "ঢাকায় থাকি আমরা"],
       },
       {
         id: "l06-p4",
@@ -109,22 +109,23 @@ export const chapter02: Level[] = [
     sentences: [
       {
         id: "l06-s1",
-        germanPhonetic: "**ah**-mi **ar** **sche**-fa **bha**-lo **bon**-dhu",
-        bangla: "আমি আর শেফা ভালো বন্ধু",
-        german: "Shefa und ich sind gut befreundet.",
-        literal: "Ich und Shefa gute Freunde",
+        germanPhonetic: "**ah**-mi **ar** **sche**-fa **tscha** **kha**-bo",
+        bangla: "আমি আর শেফা চা খাবো",
+        german: "Shefa und ich nehmen Tee.",
+        literal: "Ich und Shefa Tee werden essen",
         tip: "Im Bangla darfst du dich selbst zuerst nennen. Das ist nicht unhöflich.",
         register: "neutral",
-        alsoCorrect: ["শেফা আর আমি ভালো বন্ধু"],
+        alsoCorrect: ["শেফা আর আমি চা খাবো", "আমি আর শেফা খাবো চা"],
       },
       {
         id: "l06-s2",
-        germanPhonetic: "**o** **ah**-mar **no**-tun **bon**-dhu",
-        bangla: "ও আমার নতুন বন্ধু",
-        german: "Das ist ein neuer Freund von mir.",
-        literal: "Er/sie mein neuer Freund",
-        tip: "„No-tun“ heißt „neu“. Für eine neue Freundin sagst du genau dasselbe.",
+        germanPhonetic: "**ah**-mi **dha**-ka-i **no**-tun",
+        bangla: "আমি ঢাকায় নতুন",
+        german: "Ich bin neu in Dhaka.",
+        literal: "Ich in Dhaka neu",
+        tip: "„No-tun“ heißt „neu“. Nach diesem Satz bekommst du garantiert drei Restauranttipps.",
         register: "neutral",
+        alsoCorrect: ["ঢাকায় আমি নতুন", "আমি নতুন ঢাকায়"],
       },
       {
         id: "l06-s3",
@@ -137,7 +138,7 @@ export const chapter02: Level[] = [
       },
     ],
     dialogue: {
-      scene: "Im Café in Dhaka, jemand winkt dir fröhlich zu",
+      scene: "Im Café in Dhaka, Fahim rückt einen Stuhl für dich zurecht",
       lines: [
         {
           id: "l06-d1",
@@ -157,16 +158,16 @@ export const chapter02: Level[] = [
         {
           id: "l06-d3",
           speaker: "fahim",
-          germanPhonetic: "**tu**-mi **ar** **sche**-fa **bon**-dhu?",
-          bangla: "তুমি আর শেফা বন্ধু?",
-          german: "Seid ihr befreundet, du und Shefa?",
+          germanPhonetic: "**tu**-mi **dha**-ka-i **tha**-ko?",
+          bangla: "তুমি ঢাকায় থাকো?",
+          german: "Wohnst du in Dhaka?",
         },
         {
           id: "l06-d4",
           speaker: "learner",
-          germanPhonetic: "**hä**, **am**-ra **bha**-lo **bon**-dhu.",
-          bangla: "হ্যাঁ, আমরা ভালো বন্ধু।",
-          german: "Ja, wir sind gut befreundet.",
+          germanPhonetic: "**hä**, **ah**-mi **dha**-ka-i **no**-tun.",
+          bangla: "হ্যাঁ, আমি ঢাকায় নতুন।",
+          german: "Ja, ich bin neu in Dhaka.",
           wrongReplies: ["l06-p1", "l04-p2"],
         },
         {
@@ -538,7 +539,7 @@ export const chapter02: Level[] = [
   {
     kind: "teach",
     number: 9,
-    title: "Ich bin für dich da",
+    title: "Kann ich helfen?",
     situation: "Fahim zieht um und steht zwischen lauter Kisten im Treppenhaus. Du kommst genau im richtigen Moment vorbei.",
     words: [
       {
@@ -635,7 +636,7 @@ export const chapter02: Level[] = [
         germanPhonetic: "**sso**-ri, **ah**-mi **e**-khon **ek**-tu **klan**-to",
         bangla: "সরি, আমি এখন একটু ক্লান্ত",
         german: "Entschuldige, ich bin gerade ein bisschen müde.",
-        tip: "Ehrlich und freundlich. Gute Freunde verstehen das.",
+        tip: "Ehrlich und freundlich. Dafür hat jeder Verständnis.",
         register: "neutral",
         alsoCorrect: ["সরি আমি একটু ক্লান্ত এখন", "সরি এখন আমি একটু ক্লান্ত"],
       },
@@ -650,11 +651,11 @@ export const chapter02: Level[] = [
       },
       {
         id: "l09-s3",
-        germanPhonetic: "**o**-nek **dhon**-no-bad, **tu**-mi **khub** **bha**-lo **bon**-dhu",
-        bangla: "অনেক ধন্যবাদ, তুমি খুব ভালো বন্ধু",
-        german: "Vielen Dank, du bist ein richtig guter Freund.",
-        tip: "Sagst du genauso zu einer Freundin. Das darf man ruhig öfter hören.",
-        register: "tumi",
+        germanPhonetic: "**o**-nek **dhon**-no-bad, **e**-khon **schob** **thik** **ah**-tsche",
+        bangla: "অনেক ধন্যবাদ, এখন সব ঠিক আছে",
+        german: "Vielen Dank, jetzt ist alles in Ordnung.",
+        tip: "„Thik ah-tsche“ allein heißt „okay“. Das hörst du in Dhaka hundertmal am Tag.",
+        register: "neutral",
       },
     ],
     dialogue: {
@@ -718,9 +719,9 @@ export const chapter02: Level[] = [
         {
           id: "l10-d1",
           speaker: "shefa",
-          germanPhonetic: "**ah**-scho, **bo**-scho! **o** **ah**-mar **bon**-dhu **a**-ni-ka.",
-          bangla: "আসো, বসো! ও আমার বন্ধু আনিকা।",
-          german: "Komm, setz dich! Das ist meine Freundin Anika.",
+          germanPhonetic: "**ah**-scho, **bo**-scho! **o** **a**-ni-ka.",
+          bangla: "আসো, বসো! ও আনিকা।",
+          german: "Komm, setz dich! Das ist Anika.",
         },
         {
           id: "l10-d2",
@@ -799,9 +800,9 @@ export const chapter02: Level[] = [
         {
           id: "l10-d12",
           speaker: "shefa",
-          germanPhonetic: "**am**-ra **scho**-ba-i **khub** **bha**-lo **bon**-dhu!",
-          bangla: "আমরা সবাই খুব ভালো বন্ধু!",
-          german: "Wir sind alle richtig gut befreundet!",
+          germanPhonetic: "**ah**-scho, **am**-ra **scho**-ba-i **tscha** **kha**-bo!",
+          bangla: "আসো, আমরা সবাই চা খাবো!",
+          german: "Kommt, wir trinken alle Tee!",
         },
       ],
     },

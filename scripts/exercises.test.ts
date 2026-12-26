@@ -173,9 +173,9 @@ test("names are cleaned before they are used", () => {
 
 test("cards and questions show the person who talks or is named", () => {
   const spoken = (bangla: string, speaker?: string) => ({ id: "x", germanPhonetic: "", bangla, german: "", speaker }) as Spoken;
-  assert.equal(characterOf(spoken("আমি শেফার বন্ধু")), "shefa", "with an ending");
+  assert.equal(characterOf(spoken("শেফার বাড়ি কোথায়?")), "shefa", "with an ending");
   assert.equal(characterOf(spoken("ফাহিম, সাহায্য লাগবে?", "learner")), "fahim", "talked to by the learner");
-  assert.equal(characterOf(spoken("ও আমার বন্ধু আনিকা।", "shefa")), "shefa", "the speaker comes first");
+  assert.equal(characterOf(spoken("ও আনিকা।", "shefa")), "shefa", "the speaker comes first");
   assert.equal(characterOf(spoken("আমার নাম Anika", "learner")), null, "a learner with the same name");
   assert.equal(characterOf(spoken("আমি ভালো আছি")), null);
 });

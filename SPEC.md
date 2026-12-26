@@ -14,10 +14,10 @@ A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla.
 - **Everything learners see is in natural, warm German**: buttons, instructions, feedback, tips, translations. Never assume that they know English.
 - **The app is for everyone.** No couple talk, pet names or private details. Never assume the learner's gender, age, family or reason for learning.
 - **Learners get Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
-- **No grammar drills.** Topics: greetings, visiting a family, friends and feelings, food, everyday reactions, getting around Dhaka, emergencies.
-- **The story:** the learner stays with a friend, Shefa, in Dhaka and meets her family, her friends, neighbours and the city. Avoid "mein Freund" and "Shefas Freund" in the German where it could sound like a couple.
-- **The friends:** Fahim, Sadman, Alvi and Tanvir (men), Shefa, Subah, Shaira, Meem, Afra and Anika (women). Use only these names, and let the same people come back. Each has a pixel character of their own (`cast` in `src/components/pixel-art/people.ts`), as do the older people. Everyone wears normal everyday clothes such as shirts, tops, trousers and jeans: no sarees and no lungis, also not on the map. It appears in dialogues, and on cards and questions when the person talks or is named.
-- **Tumi or apni:** tumi between the learner and Shefa or other friends; apni to her parents, elders and strangers. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
+- **No grammar drills.** Topics: greetings, visiting a family, meeting people and feelings, food, everyday reactions, getting around Dhaka, emergencies.
+- **The story:** the learner is new in Dhaka and learning Bangla, and meets Shefa, her family, other young people and neighbours. The learner is a guest and never presented as anyone's friend, partner or relative: no "Ich bin mit Shefa befreundet".
+- **The young people:** Fahim, Sadman, Alvi and Tanvir (men), Shefa, Subah, Shaira, Meem, Afra and Anika (women). Use only these names, and let the same people come back. Each has a pixel character of their own (`cast` in `src/components/pixel-art/people.ts`), as do the older people. Everyone wears normal everyday clothes such as shirts, tops, trousers and jeans: no sarees and no lungis, also not on the map. It appears in dialogues, and on cards and questions when the person talks or is named.
+- **Tumi or apni:** tumi between the learner and Shefa or other young people; apni to her parents, elders and strangers. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with `needsReview: true`. Never guess silently.
 
 ## 3. German-style phonetics
@@ -101,7 +101,7 @@ A script generates a list of the existing audio files before each build, so the 
 | Biome | Scenery |
 |---|---|
 | 1. Hallo & Familie | family home, waving people, living room, tea table, lanterns |
-| 2. Freunde & Gefühle | cherry blossoms, hearts, cottage, letters |
+| 2. Menschen & Gefühle | cherry blossoms, hearts, cottage, letters |
 | 3. Essen & Chai | steaming cha, samosas, mangoes, spices, food stalls |
 | 4. Alltag & Reaktionen | people with speech bubbles, cat, bird, clock, washing line |
 | 5. In Dhaka unterwegs | rickshaw, CNG, bus, river boat, signposts, lotus pond, palms, fairy lights |
@@ -135,7 +135,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 | Biome | Landmarks |
 |---|---|
 | 1. Hallo & Familie | family home with lanterns · living room · welcome gate |
-| 2. Freunde & Gefühle | cottage with cherry tree · old tree with letters · garden pavilion |
+| 2. Menschen & Gefühle | cottage with cherry tree · old tree with letters · garden pavilion |
 | 3. Essen & Chai | cha stall · fruit market · open-air kitchen |
 | 4. Alltag & Reaktionen | cozy street with clock · café · fountain |
 | 5. In Dhaka unterwegs | rickshaw by a lotus pond · old fort gate · double-decker bus |

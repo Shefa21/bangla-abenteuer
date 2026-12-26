@@ -3,7 +3,7 @@ import type { Level } from "../types.ts";
 /**
  * Chapter 1: Hallo & Familie.
  *
- * The learner stays with a friend, Shefa, in Dhaka and meets her family.
+ * The learner is new in Dhaka, meets Shefa and is invited by her family.
  * All texts fit any learner: "{name}" becomes the name from the start screen.
  *
  * Phonetics: every word has its first syllable marked, because Bangla stresses
@@ -15,7 +15,7 @@ export const chapter01: Level[] = [
     kind: "teach",
     number: 1,
     title: "Guten Morgen!",
-    situation: "Dein erster Morgen in Dhaka! Du wohnst bei Shefa, einer guten Freundin, und der Tee steht schon auf dem Herd.",
+    situation: "Dein erster Morgen in Dhaka! In der Küche deiner Unterkunft triffst du Shefa, und der Tee steht schon auf dem Herd.",
     words: [
       {
         id: "l01-w1",
@@ -38,7 +38,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**tu**-mi",
         bangla: "তুমি",
         german: "du",
-        tip: "Das vertraute „du“ für Freunde. Für Ältere und Fremde lernst du bald das höfliche „Sie“.",
+        tip: "Das vertraute „du“ unter jungen Leuten. Für Ältere und Fremde lernst du bald das höfliche „Sie“.",
         register: "tumi",
       },
       {
@@ -81,7 +81,7 @@ export const chapter01: Level[] = [
         bangla: "কেমন আছো?",
         german: "Wie geht es dir?",
         literal: "Wie bist (du)?",
-        tip: "Die Endung „-tscho“ gehört zum vertrauten „du“. So fragst du deine Freunde.",
+        tip: "Die Endung „-tscho“ gehört zum vertrauten „du“. So fragst du alle, die du duzt.",
         register: "tumi",
         alsoCorrect: ["আছো কেমন"],
       },
@@ -190,7 +190,7 @@ export const chapter01: Level[] = [
     kind: "teach",
     number: 2,
     title: "Zu Besuch bei Shefas Eltern",
-    situation: "Heute besuchst du Shefas Familie. Die Tür geht auf und ihre Mutter steht vor dir. Jetzt zählt der höfliche Gruß.",
+    situation: "Shefas Familie hat dich zum Tee eingeladen. Die Tür geht auf und ihre Mutter steht vor dir. Jetzt zählt der höfliche Gruß.",
     words: [
       {
         id: "l02-w1",
@@ -205,7 +205,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**an**-ti",
         bangla: "আন্টি",
         german: "Tante",
-        tip: "Kommt vom englischen „Auntie“. So nennst du in Bangladesch die Mütter deiner Freunde, auch wenn ihr nicht verwandt seid.",
+        tip: "Kommt vom englischen „Auntie“. So nennst du in Bangladesch Frauen, die so alt wie deine Eltern sind, auch wenn ihr nicht verwandt seid.",
         register: "neutral",
       },
       {
@@ -213,7 +213,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**ap**-ni",
         bangla: "আপনি",
         german: "Sie",
-        tip: "Das höfliche „Sie“ für Ältere, Fremde und die Eltern deiner Freunde.",
+        tip: "Das höfliche „Sie“ für Ältere und Fremde.",
         register: "apni",
       },
       {
@@ -237,7 +237,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**dhon**-no-bad",
         bangla: "ধন্যবাদ",
         german: "danke",
-        tip: "Klingt etwas förmlich. Unter Freunden reicht oft ein Lächeln.",
+        tip: "Klingt etwas förmlich. Im Alltag reicht oft ein Lächeln.",
         register: "neutral",
       },
     ],
@@ -272,7 +272,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**ah**-scho, **bo**-scho",
         bangla: "আসো, বসো",
         german: "Komm, setz dich.",
-        tip: "So reden Ältere mit dir. Du selbst sagst es zu Freunden oder zu Kindern.",
+        tip: "So reden Ältere mit dir. Du selbst sagst es nur zu Kindern und zu allen, die du duzt.",
         register: "tumi",
       },
     ],
@@ -419,7 +419,7 @@ export const chapter01: Level[] = [
         bangla: "আপনার নাম কী?",
         german: "Wie heißen Sie?",
         literal: "Ihr Name was?",
-        tip: "Bei Kindern und Freunden sagst du „to-mar nam ki“.",
+        tip: "Bei Kindern und Gleichaltrigen sagst du „to-mar nam ki“.",
         register: "apni",
         alsoCorrect: ["কী নাম আপনার", "কী আপনার নাম", "নাম কী আপনার"],
       },
@@ -447,10 +447,10 @@ export const chapter01: Level[] = [
     sentences: [
       {
         id: "l03-s1",
-        germanPhonetic: "**ah**-mar **nam** {name}, **ah**-mi **sche**-far **bon**-dhu",
-        bangla: "আমার নাম {name}, আমি শেফার বন্ধু",
-        german: "Ich heiße {name} und bin mit Shefa befreundet.",
-        tip: "„Bon-dhu“ heißt Freund und auch Freundin. Es gibt kein der, die, das. Herrlich, oder?",
+        germanPhonetic: "**ah**-mar **nam** {name}, **ah**-mi **bang**-la **schikh**-tschi",
+        bangla: "আমার নাম {name}, আমি বাংলা শিখছি",
+        german: "Ich heiße {name} und lerne gerade Bangla.",
+        tip: "„Schikh-tschi“ heißt „ich lerne gerade“. Danach freuen sich alle und reden dreimal so schnell.",
         register: "neutral",
       },
       {
@@ -491,9 +491,9 @@ export const chapter01: Level[] = [
         {
           id: "l03-d3",
           speaker: "learner",
-          germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni. **ah**-mi **sche**-far **bon**-dhu.",
-          bangla: "আমার বাড়ি জার্মানি। আমি শেফার বন্ধু।",
-          german: "Ich komme aus Deutschland. Ich bin mit Shefa befreundet.",
+          germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni. **ah**-mi **bang**-la **schikh**-tschi.",
+          bangla: "আমার বাড়ি জার্মানি। আমি বাংলা শিখছি।",
+          german: "Ich komme aus Deutschland. Ich lerne gerade Bangla.",
           wrongReplies: ["l02-p4", "l01-p1"],
         },
         {
@@ -613,7 +613,7 @@ export const chapter01: Level[] = [
         bangla: "ভালো থাকবেন",
         german: "Machen Sie es gut.",
         literal: "Gut werden (Sie) bleiben",
-        tip: "Die höfliche Form. Zu Freunden sagst du „bha-lo the-ko“.",
+        tip: "Die höfliche Form. Beim Du sagst du „bha-lo the-ko“.",
         register: "apni",
         alsoCorrect: ["থাকবেন ভালো"],
       },
@@ -730,9 +730,9 @@ export const chapter01: Level[] = [
         {
           id: "l05-d5",
           speaker: "learner",
-          germanPhonetic: "**ah**-mar **nam** {name}. **ah**-mi **sche**-far **bon**-dhu.",
-          bangla: "আমার নাম {name}। আমি শেফার বন্ধু।",
-          german: "Ich heiße {name}. Ich bin mit Shefa befreundet.",
+          germanPhonetic: "**ah**-mar **nam** {name}. **ah**-mi **bang**-la **schikh**-tschi.",
+          bangla: "আমার নাম {name}। আমি বাংলা শিখছি।",
+          german: "Ich heiße {name}. Ich lerne gerade Bangla.",
           wrongReplies: ["l03-p4", "l04-p3"],
         },
         {

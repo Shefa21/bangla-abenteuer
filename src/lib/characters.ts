@@ -9,8 +9,8 @@ export function speakerOf(item: Spoken): CharacterId | null {
 }
 
 /**
- * The person a card or question shows: whoever says it, or the first friend it names.
- * It looks at the Bangla, so a learner who is called Anika is not mistaken for the friend.
+ * The person a card or question shows: whoever says it, or the first person it names.
+ * It looks at the Bangla, so a learner who is called Anika is not mistaken for the Anika of the story.
  */
 export function characterOf(item: Spoken): CharacterId | null {
   const speaker = speakerOf(item);
