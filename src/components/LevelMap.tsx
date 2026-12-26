@@ -2,12 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { appConfig } from "@/config/app";
 import { chapters } from "@/data/chapters";
 import { TOTAL_LEVELS } from "@/data/course";
 import { useToday } from "@/lib/date";
 import { CHAPTER_HEIGHT, chapterIndex, mapSize, nodeY } from "@/lib/map-layout";
-import { currentDay, getAccess, type Access } from "@/lib/path";
+import { currentLevel, getAccess, type Access } from "@/lib/path";
 import { useProgress, type Progress } from "@/lib/progress";
 import { useNight } from "@/lib/use-night";
 import { AccessDialog } from "./AccessDialog";
@@ -34,11 +33,10 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
   const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
   const { completed } = progress;
-  const limit = appConfig.maxNewLevelsPerDay;
 
   // The map opens at the level that was current when it was mounted.
-  const [startDay] = useState(() => Math.min(currentDay(completed), TOTAL_LEVELS));
-  const [visible, setVisible] = useState(() => ({ from: chapterIndex(startDay) - 1, to: chapterIndex(startDay) + 1 }));
+  const [startLevel] = useState(() => Math.min(currentLevel(completed), TOTAL_LEVELS));
+  const [visible, setVisible] = useState(() => ({ from: chapterIndex(startLevel) - 1, to: chapterIndex(startLevel) + 1 }));
   const [size, setSize] = useState(() => mapSize(expectedWidth()));
   const night = useNight();
   const [blocked, setBlocked] = useState<Access | null>(null);
@@ -61,7 +59,7 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
 
     // One frame later, so it wins over the router's own scroll to the top.
     const frame = requestAnimationFrame(() => {
-      const top = mapTop() + nodeY(startDay) - window.innerHeight / 2;
+      const top = mapTop() + nodeY(startLevel) - window.innerHeight / 2;
       // Close to the start the whole banner stays visible.
       window.scrollTo(0, top < 60 ? 0 : top);
       update();
@@ -74,15 +72,15 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [startDay]);
+  }, [startLevel]);
 
   const select = useCallback(
-    (day: number) => {
-      const access = getAccess(day, completed, today, limit);
-      if (access === "open" || access === "replay") router.push(`/lektion?tag=${day}`);
+    (number: number) => {
+      const access = getAccess(number, completed);
+      if (access === "open" || access === "replay") router.push(`/lektion?level=${number}`);
       else setBlocked(access);
     },
-    [completed, today, limit, router],
+    [completed, router],
   );
 
   return (
@@ -99,11 +97,11 @@ function LoadedMap({ progress, today }: { progress: Progress; today: string }) {
             style={{ height: CHAPTER_HEIGHT }}
           >
             {index >= visible.from && index <= visible.to && (
-              <ChapterSection chapter={chapter} size={size} night={night} completed={completed} today={today} limit={limit} onSelect={select} />
+              <ChapterSection chapter={chapter} size={size} night={night} completed={completed} onSelect={select} />
             )}
           </section>
         ))}
-        <MarvinAvatar day={startDay} size={size} />
+        <MarvinAvatar number={startLevel} size={size} />
       </div>
       {blocked && <AccessDialog access={blocked} completed={completed} onClose={() => setBlocked(null)} />}
     </>

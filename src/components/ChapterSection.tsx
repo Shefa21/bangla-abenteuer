@@ -3,7 +3,7 @@
 import { memo, useMemo } from "react";
 import type { Chapter } from "@/data/chapters";
 import { HEADER_HEIGHT, SIDE_HEADER, nodeOffset, nodeY, trailX, type MapSize } from "@/lib/map-layout";
-import { currentDay, getAccess, levelTitle, type Completed } from "@/lib/path";
+import { currentLevel, getAccess, levelTitle, type Completed } from "@/lib/path";
 import { sceneryFor } from "@/lib/scenery-layout";
 import { LevelNode } from "./LevelNode";
 import { Ambient, CloudShadows } from "./world/Ambient";
@@ -15,15 +15,13 @@ interface Props {
   size: MapSize;
   night: boolean;
   completed: Completed;
-  today: string;
-  limit: number;
-  onSelect: (day: number) => void;
+  onSelect: (number: number) => void;
 }
 
-export const ChapterSection = memo(function ChapterSection({ chapter, size, night, completed, today, limit, onSelect }: Props) {
+export const ChapterSection = memo(function ChapterSection({ chapter, size, night, completed, onSelect }: Props) {
   const { biome } = chapter;
-  const next = currentDay(completed);
-  const days = Array.from({ length: chapter.lastDay - chapter.firstDay + 1 }, (_, i) => chapter.firstDay + i);
+  const next = currentLevel(completed);
+  const numbers = Array.from({ length: chapter.lastLevel - chapter.firstLevel + 1 }, (_, i) => chapter.firstLevel + i);
   const items = useMemo(() => sceneryFor(chapter, size), [chapter, size]);
 
   return (
@@ -33,18 +31,18 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
         <CloudShadows chapter={chapter} size={size} night={night} />
         <Scenery chapter={chapter} items={items} size={size} night={night} />
         <Ambient chapter={chapter} items={items} size={size} night={night} />
-        {days.map((day) => (
+        {numbers.map((number) => (
           <div
-            key={day}
+            key={number}
             className="absolute -translate-1/2"
-            style={{ left: Math.round(trailX(nodeY(day), size)), top: nodeOffset(day) }}
+            style={{ left: Math.round(trailX(nodeY(number), size)), top: nodeOffset(number) }}
           >
             <LevelNode
-              day={day}
-              title={levelTitle(day)}
-              access={getAccess(day, completed, today, limit)}
-              completed={Boolean(completed[day])}
-              current={day === next}
+              number={number}
+              title={levelTitle(number)}
+              access={getAccess(number, completed)}
+              completed={Boolean(completed[number])}
+              current={number === next}
               night={night}
               onSelect={onSelect}
             />
@@ -60,7 +58,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
           style={{ background: night ? "#4a3a6e" : biome.accent }}
         >
           <h2 className="text-lg leading-tight font-black">{biome.title}</h2>
-          <p className="text-sm font-bold">{`Kapitel ${chapter.number} · Tag ${chapter.firstDay}–${chapter.lastDay} · ${biome.subtitle}`}</p>
+          <p className="text-sm font-bold">{`Level ${chapter.firstLevel}–${chapter.lastLevel} · ${biome.subtitle}`}</p>
         </div>
       </header>
     </>

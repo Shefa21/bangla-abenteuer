@@ -6,31 +6,31 @@ import { marvinIdle, marvinWalk } from "../pixel-art/shared";
 import { SheetSprite } from "./SheetSprite";
 
 /** The level he stood at when the map was last open, so he can walk on from there. */
-let lastDay: number | null = null;
+let lastLevel: number | null = null;
 
 const WALK_DELAY = 700;
 /** Milliseconds per pixel of way. */
 const PACE = 9;
 
-export function MarvinAvatar({ day, size }: { day: number; size: MapSize }) {
+export function MarvinAvatar({ number, size }: { number: number; size: MapSize }) {
   const placeRef = useRef<HTMLDivElement>(null);
   const turnRef = useRef<HTMLDivElement>(null);
   const [from] = useState(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return lastDay !== null && lastDay < day && !still ? lastDay : null;
+    return lastLevel !== null && lastLevel < number && !still ? lastLevel : null;
   });
   const [walking, setWalking] = useState(from !== null);
 
   useEffect(() => {
-    lastDay = day;
-  }, [day]);
+    lastLevel = number;
+  }, [number]);
 
   useEffect(() => {
     const place = placeRef.current;
     const turn = turnRef.current;
     if (!walking || from === null || !place || !turn) return;
 
-    const way = avatarWalk(from, day, size);
+    const way = avatarWalk(from, number, size);
     const lengths = way.map((point, i) => (i ? Math.hypot(point.x - way[i - 1]!.x, point.y - way[i - 1]!.y) : 0));
     const total = lengths.reduce((sum, length) => sum + length, 0);
     const end = way[way.length - 1]!;
@@ -61,10 +61,10 @@ export function MarvinAvatar({ day, size }: { day: number; size: MapSize }) {
       move.cancel();
       face.cancel();
     };
-  }, [walking, from, day, size]);
+  }, [walking, from, number, size]);
 
   const { scale } = size;
-  const spot = avatarSpot(day, size);
+  const spot = avatarSpot(number, size);
   return (
     <div
       ref={placeRef}

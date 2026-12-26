@@ -12,7 +12,7 @@ A mobile-first PWA for Vercel, made as a 1-year anniversary gift from Shefa to h
 ## 2. Language
 
 - **Everything Marvin sees is in natural, warm German**: buttons, instructions, feedback, tips, translations. He does not speak English well.
-- **He learns standard spoken Bangla as used in Dhaka.** No literary Bangla, no heavy dialect. Use "pani", not "jol".
+- **He learns Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
 - **No grammar drills.** Topics: affection, food, greeting Shefa's family, getting around Dhaka, playful couple banter.
 - **Tumi or apni:** tumi between Marvin and Shefa; apni to her parents, elders and strangers. Shefa's mother may say tumi to Marvin, but he answers with apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with `needsReview: true`. Never guess silently.
@@ -72,18 +72,18 @@ A script generates a list of the existing audio files before each build, so the 
 - By day: creamy parchment. By night: twilight navy and plum. The map follows the local time, see section 8.
 - Accents: terracotta, emerald, marigold, rose pink.
 - Bottom navigation: `Pfad`, `Üben`, `Spielen`, `Notizen`.
-- Top bar: streak, XP, sound toggle, settings.
+- Top bar: levels done, streak, XP, sound toggle, settings.
 - Cozy banner above the map: "Für Marvin — Dein tägliches Stück Bangla".
 
 ## 7. Personal text: `src/config/app.ts`
 
-Keep all personal text here: names, anniversary date, banner, welcome note, a special anniversary-day message, and `maxNewLevelsPerDay`. Use clearly marked placeholders for anything not given. Do not invent personal memories.
+Keep all personal text here: names, anniversary date, banner, welcome note, and a special anniversary-day message. Use clearly marked placeholders for anything not given. Do not invent personal memories.
 
 ## 8. The path (`Pfad`)
 
 **Structure**
-- 365 levels, `Tag 1` to `Tag 365`, on a vertically scrolling S-curve trail.
-- Chapters of 5 levels cycle through the 6 biomes, so days 1-30 cover every theme and the cycle repeats every 30 days. The path starts with greetings: days 1-5 teach hello, how are you, thank you, my name is, and goodbye. Chapters are defined in data and have a sticky header card.
+- 365 levels, `Level 1` to `Level 365`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: Marvin can do as many as he likes in one day.
+- Chapters of 5 levels cycle through the 6 biomes, so levels 1-30 cover every theme and the cycle repeats every 30 levels. The path starts with greetings: levels 1-5 teach hello, how are you, thank you, my name is, and goodbye. Chapters are defined in data and have a sticky header card.
 
 | Biome | Scenery |
 |---|---|
@@ -96,9 +96,9 @@ Keep all personal text here: names, anniversary date, banner, welcome note, a sp
 
 **Unlocking**
 - Level 1 starts unlocked. Each later level unlocks only when the previous one is completed.
-- `maxNewLevelsPerDay` defaults to 1; 0 means no limit. When today's limit is reached, show a warm message and send him to Üben.
-- Days 1-30 all have real content. From day 31, every 7th day (35, 42, ...) is a review level built from items he has already learned.
-- Other levels without content are placeholders. They cannot be opened or completed. When Marvin reaches one, show "Neue Level kommen bald" and send him to Üben.
+- There is no daily limit. After a level, a button leads straight to the next one.
+- Levels 1-30 all have real content. From level 31, every 7th level (35, 42, ...) is a review level built from items he has already learned.
+- Other levels without content are placeholders. They cannot be opened or completed. When Marvin reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
 - When content is added later, the path continues without losing progress.
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
@@ -106,7 +106,7 @@ Keep all personal text here: names, anniversary date, banner, welcome note, a sp
 - Current: glowing ring, "START!" bubble, Marvin's avatar standing beside it
 - Locked: muted stone with a padlock
 
-Completing a level triggers pixel confetti, a floating `+10 XP`, the next node popping open, and an updated counter such as `Tag 12 / 365`.
+Completing a level triggers pixel confetti, a floating `+10 XP`, the next node popping open, and an updated counter such as `12/365 Level`.
 
 **The world:** a lively, cozy 16-bit game world, never an empty or static background.
 
@@ -148,7 +148,7 @@ A wrong answer gets kind feedback and another try. Marvin can never fail a level
 
 ## 10. Streak and practice (`Üben`)
 
-**Streak:** counts days with at least 1 completed level or 1 finished review session. Show `🔥 4` and a `Mo-So` dot tracker. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so he can always keep his streak.
+**Streak:** counts calendar days in a row with at least 1 finished lesson, new or repeated, or 1 finished review session. Several levels on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every lesson shows them too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so he can always keep his streak.
 
 **Spaced repetition:** store `ease`, `intervalDays`, `repetitions` and `nextReviewDate` per item. After each card, show:
 - **Nochmal:** appears again in this session, interval 0
@@ -190,7 +190,7 @@ interface Item {
 }
 
 interface Level {
-  day: number;
+  number: number;          // position on the path, 1-365
   title: string;           // German
   words: Item[];           // 2-3
   phrases: Item[];         // 1-2
@@ -208,7 +208,7 @@ interface Level {
 
 1. **Working core:** setup, config, data types, levels 1-10, path with unlocking, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
 2. **Content:** levels 11-30. No app code changes.
-3. **Practice:** Üben, Spielen, Notizen, streaks, export and import. Test the review and streak date logic.
+3. **Practice:** Üben, Spielen, Notizen, export and import. Test the review date logic. (The streak is already done.)
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 
 After phase 4, write a short README covering the file structure, where to edit personal text, how to add levels, and how to add voice recordings.

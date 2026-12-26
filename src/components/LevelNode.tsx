@@ -7,19 +7,19 @@ import { PixelSprite } from "./pixel-art/PixelSprite";
 import { star } from "./pixel-art/sprites";
 
 interface Props {
-  day: number;
+  number: number;
   title: string | null;
   access: Access;
   completed: boolean;
   current: boolean;
   night: boolean;
-  onSelect: (day: number) => void;
+  onSelect: (number: number) => void;
 }
 
-const bubbles: Partial<Record<Access, string>> = { open: "START!", limit: "MORGEN", placeholder: "BALD" };
+const bubbles: Partial<Record<Access, string>> = { open: "START!", placeholder: "BALD" };
 
-export function LevelNode({ day, title, access, completed, current, night, onSelect }: Props) {
-  const status = completed ? "geschafft" : access === "open" ? "bereit" : access === "limit" ? "ab morgen" : access === "placeholder" ? "kommt bald" : "gesperrt";
+export function LevelNode({ number, title, access, completed, current, night, onSelect }: Props) {
+  const status = completed ? "geschafft" : access === "open" ? "bereit" : access === "placeholder" ? "kommt bald" : "gesperrt";
   const color = completed ? "bg-marigold" : current ? "bg-emerald text-white" : "bg-stone text-muted";
   return (
     <div className="relative flex w-24 flex-col items-center">
@@ -41,8 +41,8 @@ export function LevelNode({ day, title, access, completed, current, night, onSel
       >
         <button
           type="button"
-          onClick={() => onSelect(day)}
-          aria-label={`Tag ${day}${title ? `: ${title}` : ""}, ${status}`}
+          onClick={() => onSelect(number)}
+          aria-label={`Level ${number}${title ? `: ${title}` : ""}, ${status}`}
           className={`grid size-15 place-items-center border-[3px] border-ink shadow-[0_6px_0_#2b211e] active:translate-y-1.5 active:shadow-none ${color}`}
         >
           {completed ? (
@@ -54,7 +54,7 @@ export function LevelNode({ day, title, access, completed, current, night, onSel
           )}
         </button>
       </motion.div>
-      <span aria-hidden className={`mt-1.5 px-1.5 text-sm font-extrabold ${night ? "bg-[#2d2850] text-parchment" : "bg-paper"}`}>{`Tag ${day}`}</span>
+      <span aria-hidden className={`mt-1.5 px-1.5 text-sm font-extrabold ${night ? "bg-[#2d2850] text-parchment" : "bg-paper"}`}>{`Level ${number}`}</span>
     </div>
   );
 }

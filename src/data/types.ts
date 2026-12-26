@@ -15,7 +15,8 @@ export interface Item {
 }
 
 export interface Level {
-  day: number;
+  /** Position on the path, 1-365. */
+  number: number;
   /** German */
   title: string;
   /** 2-3 */

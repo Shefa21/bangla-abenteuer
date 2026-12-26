@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from "react";
-import { appConfig } from "@/config/app";
 import { TOTAL_LEVELS } from "@/data/course";
 import { isDateKey, toDateKey } from "./date";
 import { getAccess } from "./path";
@@ -11,12 +10,18 @@ const VERSION = 1;
 
 export interface Progress {
   version: typeof VERSION;
-  /** Level day -> local date (YYYY-MM-DD) of the first completion. */
+  /** Level number -> local date (YYYY-MM-DD) of the first completion. */
   completed: Readonly<Record<number, string>>;
+  /** Local dates with at least one finished lesson, new or repeated. Sorted, each one once. */
+  activeDays: readonly string[];
   showBangla: boolean;
 }
 
-const emptyProgress: Progress = { version: VERSION, completed: {}, showBangla: true };
+const emptyProgress: Progress = { version: VERSION, completed: {}, activeDays: [], showBangla: true };
+
+function sortedDays(days: readonly string[]): string[] {
+  return [...new Set(days)].sort();
+}
 
 /** Keeps everything valid and reports whether something had to be dropped. */
 export function parseProgress(raw: string): { progress: Progress; damaged: boolean } {
@@ -30,20 +35,29 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { completed, showBangla } = data as Record<string, unknown>;
+  const { completed, activeDays, showBangla } = data as Record<string, unknown>;
   const isRecord = typeof completed === "object" && completed !== null && !Array.isArray(completed);
   const entries = isRecord ? Object.entries(completed) : [];
   const valid = entries.filter(([key, date]) => {
-    const day = Number(key);
-    return Number.isInteger(day) && day >= 1 && day <= TOTAL_LEVELS && isDateKey(date);
+    const number = Number(key);
+    return Number.isInteger(number) && number >= 1 && number <= TOTAL_LEVELS && isDateKey(date);
   });
+  const validCompleted = Object.fromEntries(valid) as Record<number, string>;
+  // Progress saved before the streak existed has no activeDays yet.
+  const days = Array.isArray(activeDays) ? activeDays : [];
+  const validDays = days.filter(isDateKey);
   return {
     progress: {
       version: VERSION,
-      completed: Object.fromEntries(valid) as Record<number, string>,
+      completed: validCompleted,
+      activeDays: sortedDays([...validDays, ...Object.values(validCompleted)]),
       showBangla: typeof showBangla === "boolean" ? showBangla : true,
     },
-    damaged: !isRecord || valid.length !== entries.length,
+    damaged:
+      !isRecord ||
+      valid.length !== entries.length ||
+      (activeDays !== undefined && !Array.isArray(activeDays)) ||
+      validDays.length !== days.length,
   };
 }
 
@@ -103,11 +117,19 @@ export function setShowBangla(showBangla: boolean) {
   write({ ...read(), showBangla });
 }
 
-/** Returns true if this was the first completion, so XP was earned. */
-export function completeLevel(day: number): boolean {
+/**
+ * Call when a lesson is finished. A repeated level also counts for the streak.
+ * Returns true if this was the first completion, so XP was earned.
+ */
+export function finishLevel(number: number): boolean {
   const progress = read();
   const today = toDateKey(new Date());
-  if (getAccess(day, progress.completed, today, appConfig.maxNewLevelsPerDay) !== "open") return false;
-  write({ ...progress, completed: { ...progress.completed, [day]: today } });
-  return true;
+  const access = getAccess(number, progress.completed);
+  if (access !== "open" && access !== "replay") return false;
+  write({
+    ...progress,
+    completed: access === "open" ? { ...progress.completed, [number]: today } : progress.completed,
+    activeDays: sortedDays([...progress.activeDays, today]),
+  });
+  return access === "open";
 }

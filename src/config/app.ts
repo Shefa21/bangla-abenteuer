@@ -21,9 +21,6 @@ export const appConfig = {
 
   /** Replaces the welcome note every year on the anniversary. */
   anniversaryMessage: "[PLATZHALTER: Nachricht zum Hochzeitstag von Shefa]",
-
-  /** How many new levels can be completed per day. 0 = no limit. */
-  maxNewLevelsPerDay: 1,
 };
 
 /** Returns the text, or null while it is still a placeholder. */

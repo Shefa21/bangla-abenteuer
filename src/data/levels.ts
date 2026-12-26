@@ -10,7 +10,7 @@ import type { Level } from "./types";
  */
 export const levels: Level[] = [
   {
-    day: 1,
+    number: 1,
     title: "Hallo!",
     words: [
       {
@@ -67,7 +67,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 2,
+    number: 2,
     title: "Wie geht's?",
     words: [
       {
@@ -125,7 +125,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 3,
+    number: 3,
     title: "Mir geht's gut",
     words: [
       {
@@ -182,7 +182,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 4,
+    number: 4,
     title: "Ich heiße Marvin",
     words: [
       {
@@ -245,7 +245,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 5,
+    number: 5,
     title: "Bis bald!",
     words: [
       {
@@ -304,7 +304,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 6,
+    number: 6,
     title: "Ich liebe dich",
     words: [
       {
@@ -354,7 +354,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 7,
+    number: 7,
     title: "Mein Schatz",
     words: [
       {
@@ -362,7 +362,7 @@ export const levels: Level[] = [
         germanPhonetic: "**tu**-mi",
         bangla: "তুমি",
         german: "du",
-        tip: "Das vertraute „du“ für euch beide. Bei Shefas Eltern und bei Fremden bleibt es beim „ap-ni“ von Tag 2.",
+        tip: "Das vertraute „du“ für euch beide. Bei Shefas Eltern und bei Fremden bleibt es beim „ap-ni“ von Level 2.",
         register: "tumi",
       },
       {
@@ -405,7 +405,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 8,
+    number: 8,
     title: "Ich vermisse dich",
     words: [
       {
@@ -455,7 +455,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 9,
+    number: 9,
     title: "Dein Lächeln",
     words: [
       {
@@ -471,7 +471,7 @@ export const levels: Level[] = [
         germanPhonetic: "**o**-nek",
         bangla: "অনেক",
         german: "viel / sehr",
-        tip: "Kennst du schon von Tag 3. Das O ist offen wie in „Sonne“.",
+        tip: "Kennst du schon von Level 3. Das O ist offen wie in „Sonne“.",
         register: "neutral",
       },
       {
@@ -512,7 +512,7 @@ export const levels: Level[] = [
     },
   },
   {
-    day: 10,
+    number: 10,
     title: "Gute Nacht",
     words: [
       {

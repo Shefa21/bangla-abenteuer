@@ -5,28 +5,28 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { appConfig } from "@/config/app";
 import { TOTAL_LEVELS } from "@/data/course";
 import type { Level } from "@/data/types";
 import { useToday } from "@/lib/date";
 import { XP_PER_LEVEL, countCompleted, getAccess, getLevel, learnedLevels } from "@/lib/path";
-import { completeLevel, useProgress, type Progress } from "@/lib/progress";
+import { finishLevel, useProgress, type Progress } from "@/lib/progress";
 import { createQuiz } from "@/lib/quiz";
+import { getStreak } from "@/lib/streak";
 import { accessMessage } from "./access-message";
 import { ItemCard } from "./ItemCard";
 import { Loading } from "./Loading";
 import { PixelSprite } from "./pixel-art/PixelSprite";
 import { heart } from "./pixel-art/sprites";
 import { Quiz } from "./Quiz";
+import { Flame, StreakWeek, dayCount } from "./Streak";
 
 export function Lesson() {
-  const day = Number(useSearchParams().get("tag"));
+  const number = Number(useSearchParams().get("level"));
   const progress = useProgress();
-  const today = useToday();
-  if (!progress || !today) return <Loading />;
+  if (!progress) return <Loading />;
 
-  const access = getAccess(day, progress.completed, today, appConfig.maxNewLevelsPerDay);
-  const level = getLevel(day, progress.completed);
+  const access = getAccess(number, progress.completed);
+  const level = getLevel(number, progress.completed);
   if (!level || (access !== "open" && access !== "replay")) {
     const message = accessMessage(access, progress.completed);
     return (
@@ -41,13 +41,13 @@ export function Lesson() {
       </main>
     );
   }
-  return <LessonSteps key={day} level={level} progress={progress} />;
+  return <LessonSteps key={number} level={level} progress={progress} />;
 }
 
 function LessonSteps({ level, progress }: { level: Level; progress: Progress }) {
   const [step, setStep] = useState(0);
   const [options] = useState(() =>
-    createQuiz(level, learnedLevels(progress.completed, level.day), Math.random),
+    createQuiz(level, learnedLevels(progress.completed, level.number), Math.random),
   );
   const [result, setResult] = useState<{ earnedXp: boolean } | null>(null);
 
@@ -64,7 +64,7 @@ function LessonSteps({ level, progress }: { level: Level; progress: Progress }) 
   }, [step, result]);
 
   if (result) {
-    return <Celebration level={level} earnedXp={result.earnedXp} done={countCompleted(progress.completed)} />;
+    return <Celebration level={level} earnedXp={result.earnedXp} progress={progress} />;
   }
 
   return (
@@ -88,7 +88,7 @@ function LessonSteps({ level, progress }: { level: Level; progress: Progress }) 
       </header>
 
       <div>
-        <p className="text-base font-bold text-muted">{`Tag ${level.day} · ${level.title}`}</p>
+        <p className="text-base font-bold text-muted">{`Level ${level.number} · ${level.title}`}</p>
         <h1 className="mt-1 font-pixel text-base leading-relaxed">{card?.heading ?? "Mini-Quiz"}</h1>
       </div>
 
@@ -100,7 +100,7 @@ function LessonSteps({ level, progress }: { level: Level; progress: Progress }) 
             <Quiz
               item={level.sentence}
               options={options}
-              onSolved={() => setResult({ earnedXp: completeLevel(level.day) })}
+              onSolved={() => setResult({ earnedXp: finishLevel(level.number) })}
             />
           )}
         </motion.div>
@@ -122,7 +122,12 @@ function LessonSteps({ level, progress }: { level: Level; progress: Progress }) 
   );
 }
 
-function Celebration({ level, earnedXp, done }: { level: Level; earnedXp: boolean; done: number }) {
+function Celebration({ level, earnedXp, progress }: { level: Level; earnedXp: boolean; progress: Progress }) {
+  const today = useToday();
+  const done = countCompleted(progress.completed);
+  const next = level.number + 1;
+  const access = getAccess(next, progress.completed);
+  const hasNext = access === "open" || access === "replay";
   return (
     <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col justify-center px-5 py-8">
       <section className="pixel-box flex flex-col items-center gap-5 bg-paper px-5 py-8 text-center">
@@ -143,8 +148,20 @@ function Celebration({ level, earnedXp, done }: { level: Level; earnedXp: boolea
         ) : (
           <p className="text-lg">Schön, dass du das noch einmal geübt hast.</p>
         )}
-        <p className="font-pixel text-xs">{`Tag ${done} / ${TOTAL_LEVELS}`}</p>
-        <Link href="/" className="pixel-button w-full bg-emerald text-white">
+        <p className="font-pixel text-xs">{`${done}/${TOTAL_LEVELS} Level`}</p>
+        <div className="flex w-full flex-col items-center gap-3 border-y-[3px] border-dashed border-stone py-4">
+          <p className="flex items-center gap-2 text-lg font-bold">
+            <Flame lit size={22} />
+            {`${dayCount(getStreak(progress.activeDays, today).current)} in Folge`}
+          </p>
+          <StreakWeek activeDays={progress.activeDays} today={today} />
+        </div>
+        {hasNext && (
+          <Link href={`/lektion?level=${next}`} className="pixel-button w-full bg-emerald text-white">
+            Nächstes Level
+          </Link>
+        )}
+        <Link href="/" className={`pixel-button w-full ${hasNext ? "bg-paper" : "bg-emerald text-white"}`}>
           Zum Pfad
         </Link>
       </section>

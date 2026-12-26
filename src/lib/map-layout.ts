@@ -48,25 +48,25 @@ export function trailHalf(size: MapSize): number {
 }
 
 /** Height of a node inside its own chapter. */
-export function nodeOffset(day: number): number {
-  return HEADER_HEIGHT + FIRST_GAP + (((day - 1) % LEVELS_PER_CHAPTER) + 0.5) * ROW_HEIGHT;
+export function nodeOffset(number: number): number {
+  return HEADER_HEIGHT + FIRST_GAP + (((number - 1) % LEVELS_PER_CHAPTER) + 0.5) * ROW_HEIGHT;
 }
 
-export function chapterIndex(day: number): number {
-  return Math.floor((day - 1) / LEVELS_PER_CHAPTER);
+export function chapterIndex(number: number): number {
+  return Math.floor((number - 1) / LEVELS_PER_CHAPTER);
 }
 
 /** Height of a node measured from the top of the map. */
-export function nodeY(day: number): number {
-  return chapterIndex(day) * CHAPTER_HEIGHT + nodeOffset(day);
+export function nodeY(number: number): number {
+  return chapterIndex(number) * CHAPTER_HEIGHT + nodeOffset(number);
 }
 
 /** Where the avatar's feet are when he stands next to a level. */
-export function avatarSpot(day: number, size: MapSize): { x: number; y: number } {
-  const x = trailX(nodeY(day), size);
+export function avatarSpot(number: number, size: MapSize): { x: number; y: number } {
+  const x = trailX(nodeY(number), size);
   // Phones: on the outer side, so the scenery keeps the wider one. Desktop: on the inner side.
   const side = x >= size.width / 2 === size.wide ? -1 : 1;
-  return { x: x + side * avatarGap(size), y: nodeY(day) + 30 };
+  return { x: x + side * avatarGap(size), y: nodeY(number) + 30 };
 }
 
 /** The way from one level to the next: from his spot onto the trail and to his next spot. */
@@ -103,12 +103,12 @@ export function overlaps(a: Box, b: Box, gap = 0): boolean {
 export function keepClear(chapter: number, size: MapSize): (box: Box) => boolean {
   const top = chapter * CHAPTER_HEIGHT;
   const boxes: Box[] = [];
-  const firstDay = chapter * LEVELS_PER_CHAPTER + 1;
-  for (let day = firstDay; day < firstDay + LEVELS_PER_CHAPTER && day <= TOTAL_LEVELS; day++) {
-    const x = trailX(nodeY(day), size);
-    const y = nodeOffset(day);
+  const firstLevel = chapter * LEVELS_PER_CHAPTER + 1;
+  for (let number = firstLevel; number < firstLevel + LEVELS_PER_CHAPTER && number <= TOTAL_LEVELS; number++) {
+    const x = trailX(nodeY(number), size);
+    const y = nodeOffset(number);
     boxes.push({ left: x - NODE.half, right: x + NODE.half, top: y - NODE.above, bottom: y + NODE.below });
-    const spot = avatarSpot(day, size);
+    const spot = avatarSpot(number, size);
     const half = (AVATAR.w * size.scale) / 2 + 3;
     boxes.push({ left: spot.x - half, right: spot.x + half, top: y + 30 - AVATAR.h * size.scale, bottom: y + 36 });
   }

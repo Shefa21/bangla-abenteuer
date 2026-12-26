@@ -15,6 +15,23 @@ export function isDateKey(value: unknown): value is string {
   return toDateKey(new Date(year, month - 1, day)) === value;
 }
 
+function fromDateKey(key: string): Date {
+  const [year, month, day] = key.split("-").map(Number) as [number, number, number];
+  return new Date(year, month - 1, day);
+}
+
+/** Moves a date key by whole calendar days, also across clock changes. */
+export function addDays(key: string, days: number): string {
+  const date = fromDateKey(key);
+  date.setDate(date.getDate() + days);
+  return toDateKey(date);
+}
+
+/** Monday is 0, Sunday is 6. */
+export function weekdayIndex(key: string): number {
+  return (fromDateKey(key).getDay() + 6) % 7;
+}
+
 /** Same day and month, in a later year than `start`. */
 export function isAnniversary(start: string, today: string): boolean {
   return isDateKey(start) && today.slice(5) === start.slice(5) && today.slice(0, 4) > start.slice(0, 4);

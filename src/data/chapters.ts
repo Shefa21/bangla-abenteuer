@@ -10,8 +10,8 @@ export interface Biome {
 
 export interface Chapter {
   number: number;
-  firstDay: number;
-  lastDay: number;
+  firstLevel: number;
+  lastLevel: number;
   biome: Biome;
   /** How often the biomes have been through before; scenes and colours change with it. */
   round: number;
@@ -31,8 +31,8 @@ export const chapters: Chapter[] = Array.from(
   { length: Math.ceil(TOTAL_LEVELS / LEVELS_PER_CHAPTER) },
   (_, index) => ({
     number: index + 1,
-    firstDay: index * LEVELS_PER_CHAPTER + 1,
-    lastDay: Math.min((index + 1) * LEVELS_PER_CHAPTER, TOTAL_LEVELS),
+    firstLevel: index * LEVELS_PER_CHAPTER + 1,
+    lastLevel: Math.min((index + 1) * LEVELS_PER_CHAPTER, TOTAL_LEVELS),
     biome: biomes[index % biomes.length]!,
     round: Math.floor(index / biomes.length),
   }),

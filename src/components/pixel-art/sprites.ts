@@ -35,3 +35,23 @@ export const star: Sprite = {
   ],
   palette: { o: ink, a: "#ffd85c", w: "#fff3b8", b: "#e79c2d" },
 };
+
+/** The streak. */
+export const flame: Sprite = {
+  rows: [
+    ".....o.....",
+    "....oao....",
+    "....oaao...",
+    "..o.oaaao..",
+    ".oaooaaao..",
+    ".oaaaabaao.",
+    "oaaabbbaao.",
+    "oaabbbbbaao",
+    "oaabbwbbaao",
+    "oaabwwwbaao",
+    ".oabwwwbao.",
+    "..oobwboo..",
+    "....ooo....",
+  ],
+  palette: { o: ink, a: "#e2562f", b: "#f7a531", w: "#ffe38a" },
+};

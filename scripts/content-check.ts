@@ -1,11 +1,32 @@
-import { TOTAL_LEVELS, isReviewDay } from "../src/data/course.ts";
+import { TOTAL_LEVELS, isReviewLevel } from "../src/data/course.ts";
 import { levels } from "../src/data/levels.ts";
 import type { Item } from "../src/data/types.ts";
 import { itemsOf } from "./lib.ts";
 
 const errors: string[] = [];
-const days = new Set<number>();
+const numbers = new Set<number>();
 const ids = new Set<string>();
+
+/** Words from West Bengal, and what people say in Bangladesh instead. See section 2 of SPEC.md. */
+const notBangladeshi: Record<string, string> = {
+  জল: "পানি",
+  জলখাবার: "নাস্তা",
+  স্নান: "গোসল",
+  নুন: "লবণ",
+  লঙ্কা: "মরিচ",
+  নেমন্তন্ন: "দাওয়াত",
+  নমস্কার: "আসসালামু আলাইকুম",
+  মাসি: "খালা",
+  পিসি: "ফুপু",
+  দিদি: "আপু",
+};
+
+function checkBangla(item: Item) {
+  for (const word of item.bangla.split(/[^\u0980-\u09ff]+/)) {
+    const better = notBangladeshi[word];
+    if (better) errors.push(`${item.id}: "${word}" is not Bangladeshi Bangla, use "${better}"`);
+  }
+}
 
 function checkPhonetic(item: Item) {
   const text = item.germanPhonetic;
@@ -26,21 +47,22 @@ function checkItem(item: Item, expectedId: string) {
   }
   if (!["tumi", "apni", "neutral"].includes(item.register)) errors.push(`${item.id}: "register" is missing`);
   if (item.germanPhonetic) checkPhonetic(item);
+  if (item.bangla) checkBangla(item);
 }
 
 for (const level of levels) {
-  const name = `Level ${level.day}`;
-  if (!Number.isInteger(level.day) || level.day < 1 || level.day > TOTAL_LEVELS) {
-    errors.push(`${name}: day must be between 1 and ${TOTAL_LEVELS}`);
+  const name = `Level ${level.number}`;
+  if (!Number.isInteger(level.number) || level.number < 1 || level.number > TOTAL_LEVELS) {
+    errors.push(`${name}: number must be between 1 and ${TOTAL_LEVELS}`);
   }
-  if (days.has(level.day)) errors.push(`${name}: this day exists twice`);
-  days.add(level.day);
-  if (isReviewDay(level.day)) errors.push(`${name}: this is a generated review day and needs no content`);
+  if (numbers.has(level.number)) errors.push(`${name}: this number exists twice`);
+  numbers.add(level.number);
+  if (isReviewLevel(level.number)) errors.push(`${name}: this is a generated review level and needs no content`);
   if (!level.title?.trim()) errors.push(`${name}: "title" is missing`);
   if (level.words.length < 2 || level.words.length > 3) errors.push(`${name}: needs 2-3 words`);
   if (level.phrases.length < 1 || level.phrases.length > 2) errors.push(`${name}: needs 1-2 phrases`);
 
-  const prefix = `l${String(level.day).padStart(2, "0")}`;
+  const prefix = `l${String(level.number).padStart(2, "0")}`;
   level.words.forEach((item, i) => checkItem(item, `${prefix}-w${i + 1}`));
   level.phrases.forEach((item, i) => checkItem(item, `${prefix}-p${i + 1}`));
   checkItem(level.sentence, `${prefix}-s1`);

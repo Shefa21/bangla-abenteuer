@@ -100,8 +100,8 @@ function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, midd
   /** A round paved place under every level. */
   const place = 47 / scale;
   const places: [number, number][] = [];
-  for (let day = chapter * 5; day <= chapter * 5 + 6; day++) {
-    if (day >= 1 && day <= TOTAL_LEVELS) places.push([trailX(nodeY(day), size) / scale, nodeY(day) / scale]);
+  for (let number = chapter * 5; number <= chapter * 5 + 6; number++) {
+    if (number >= 1 && number <= TOTAL_LEVELS) places.push([trailX(nodeY(number), size) / scale, nodeY(number) / scale]);
   }
 
   for (let y = 0; y < grid.h; y++) {
