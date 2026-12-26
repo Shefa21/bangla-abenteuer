@@ -3,6 +3,7 @@ import { ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../data/course.ts";
 import { isDateKey, toDateKey } from "./date.ts";
 import { getRoundAccess, type Stars } from "./path.ts";
 import { cleanName } from "./personal.ts";
+import { isReview, reviewed, type Reviews } from "./review.ts";
 
 const STORAGE_KEY = "bangla-abenteuer";
 /** Where progress was saved before the app was for everyone. */
@@ -11,6 +12,14 @@ const OLD_STORAGE_KEY = "marvins-bangla-abenteuer";
 const BACKUP_KEY = `${STORAGE_KEY}-backup`;
 /** Version 1 was the test version with 365 small levels. */
 const VERSION = 2;
+
+export interface Note {
+  id: string;
+  text: string;
+}
+
+const dayTimes = ["auto", "day", "night"] as const;
+export type DayTime = (typeof dayTimes)[number];
 
 export interface Progress {
   version: typeof VERSION;
@@ -21,9 +30,32 @@ export interface Progress {
   /** Local dates with at least one finished round, new or repeated. Sorted, each one once. */
   activeDays: readonly string[];
   showBangla: boolean;
+  /** Item ID -> when to practise this word again. */
+  reviews: Reviews;
+  /** IDs of the items the learner has saved, the newest first. */
+  favorites: readonly string[];
+  /** The newest first. */
+  notes: readonly Note[];
+  /** "auto" follows the sun. */
+  dayTime: DayTime;
+  slowSpeech: boolean;
 }
 
-const emptyProgress: Progress = { version: VERSION, name: "", stars: {}, activeDays: [], showBangla: true };
+const emptyProgress: Progress = {
+  version: VERSION,
+  name: "",
+  stars: {},
+  activeDays: [],
+  showBangla: true,
+  reviews: {},
+  favorites: [],
+  notes: [],
+  dayTime: "auto",
+  slowSpeech: false,
+};
+
+const isNote = (value: unknown): value is Note =>
+  typeof value === "object" && value !== null && "id" in value && typeof value.id === "string" && "text" in value && typeof value.text === "string";
 
 function sortedDays(days: readonly string[]): string[] {
   return [...new Set(days)].sort();
@@ -41,7 +73,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { name, stars, activeDays, showBangla } = data as Record<string, unknown>;
+  const { name, stars, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech } = data as Record<string, unknown>;
   const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
   const entries = isRecord ? Object.entries(stars) : [];
   const valid = entries.filter((entry): entry is [string, string[]] => {
@@ -59,6 +91,15 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
   });
   const days = Array.isArray(activeDays) ? activeDays : [];
   const validDays = days.filter(isDateKey);
+  let dropped = false;
+  /** Data from before a field existed is fine without it. */
+  const listOf = <T>(value: unknown, isValid: (entry: unknown) => entry is T): T[] => {
+    const list: unknown[] = Array.isArray(value) ? value : [];
+    const kept = list.filter(isValid);
+    if ((value !== undefined && !Array.isArray(value)) || kept.length !== list.length) dropped = true;
+    return kept;
+  };
+  const reviewEntries = typeof reviews === "object" && reviews !== null ? Object.entries(reviews) : [];
   return {
     progress: {
       version: VERSION,
@@ -66,8 +107,13 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
       stars: Object.fromEntries(valid) as Record<number, string[]>,
       activeDays: sortedDays([...validDays, ...valid.flatMap(([, dates]) => dates)]),
       showBangla: typeof showBangla === "boolean" ? showBangla : true,
+      reviews: Object.fromEntries(listOf(reviewEntries, (entry): entry is [string, Reviews[string]] => Array.isArray(entry) && isReview(entry[1]))),
+      favorites: [...new Set(listOf(favorites, (id): id is string => typeof id === "string"))],
+      notes: listOf(notes, isNote).map(({ id, text }) => ({ id, text })),
+      dayTime: dayTimes.find((option) => option === dayTime) ?? "auto",
+      slowSpeech: slowSpeech === true,
     },
-    damaged: !isRecord || valid.length !== entries.length || !Array.isArray(activeDays) || validDays.length !== days.length,
+    damaged: dropped || !isRecord || valid.length !== entries.length || !Array.isArray(activeDays) || validDays.length !== days.length,
   };
 }
 
@@ -127,8 +173,66 @@ export function setName(name: string) {
   write({ ...read(), name: cleanName(name) });
 }
 
-export function setShowBangla(showBangla: boolean) {
-  write({ ...read(), showBangla });
+/** Settings that are simply switched. */
+export function changeSettings(settings: Partial<Pick<Progress, "showBangla" | "dayTime" | "slowSpeech">>) {
+  write({ ...read(), ...settings });
+}
+
+export function isSlowSpeech(): boolean {
+  return read().slowSpeech;
+}
+
+export function toggleFavorite(id: string) {
+  const progress = read();
+  const others = progress.favorites.filter((other) => other !== id);
+  write({ ...progress, favorites: others.length < progress.favorites.length ? others : [id, ...others] });
+}
+
+/** Saves a new note, or changes the one with this ID. An empty text deletes it. */
+export function saveNote(text: string, id?: string) {
+  const progress = read();
+  const clean = text.trim();
+  const notes = id
+    ? progress.notes.flatMap((note) => (note.id !== id ? [note] : clean ? [{ id, text: clean }] : []))
+    : clean
+      ? [{ id: Date.now().toString(36), text: clean }, ...progress.notes]
+      : progress.notes;
+  write({ ...progress, notes });
+}
+
+/** Keeps a copy of what is about to be replaced. */
+function backUp() {
+  try {
+    window.localStorage.setItem(BACKUP_KEY, JSON.stringify(read()));
+  } catch {
+    // Without storage there is nothing to lose.
+  }
+}
+
+/** The file for "Fortschritt sichern". */
+export function exportProgress(): string {
+  return JSON.stringify(read(), null, 2);
+}
+
+/** Replaces everything with progress from a file. */
+export function restoreProgress(progress: Progress) {
+  backUp();
+  write(progress);
+}
+
+/** Starts from level 1 again. The name, the settings and the learner's own notes stay. */
+export function resetProgress() {
+  backUp();
+  write({ ...read(), stars: {}, activeDays: [], reviews: {}, favorites: [] });
+}
+
+/** Call when a practice session is finished: item ID -> whether it was right at the first try. Counts for the streak. */
+export function finishPractice(results: ReadonlyMap<string, boolean>) {
+  const progress = read();
+  const today = toDateKey(new Date());
+  const reviews = { ...progress.reviews };
+  for (const [id, right] of results) reviews[id] = reviewed(reviews[id], right, today);
+  write({ ...progress, reviews, activeDays: sortedDays([...progress.activeDays, today]) });
 }
 
 /**

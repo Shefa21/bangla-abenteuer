@@ -7,7 +7,7 @@ export function accessMessage(access: Access, stars: Stars) {
   if (access === "placeholder") {
     return {
       title: "Neue Level kommen bald",
-      text: "Du bist schneller als wir! Hier wird noch gebastelt. Tippe solange auf ein goldenes Level und wiederhole es. Auch das zählt für deine Serie.",
+      text: "Du bist schneller als wir! Hier wird noch gebastelt. Übe solange deine Wörter oder wiederhole ein Level mit Laterne. Auch das zählt für deine Serie.",
     };
   }
   return {

@@ -13,6 +13,14 @@ interface Props {
   onUnavailable?: () => void;
 }
 
+export function NoVoiceTip() {
+  return (
+    <p className="border-[3px] border-dashed border-ink bg-parchment px-3 py-2 text-base">
+      Dein Gerät hat gerade keine Bangla-Stimme. Lies es einfach laut vor, die Lautschrift hilft dir dabei!
+    </p>
+  );
+}
+
 export function AudioButton({ item, compact = false, onUnavailable }: Props) {
   const [state, setState] = useState<"idle" | "loading" | "unavailable">("idle");
   const taps = useRef(0);
@@ -48,9 +56,7 @@ export function AudioButton({ item, compact = false, onUnavailable }: Props) {
       </button>
       <div role="status" className={state === "unavailable" ? "" : "hidden"}>
         {state === "unavailable" && !onUnavailable && (
-          <p className="border-[3px] border-dashed border-ink bg-parchment px-3 py-2 text-base">
-            Dein Gerät hat gerade keine Bangla-Stimme. Lies es einfach laut vor, die Lautschrift hilft dir dabei!
-          </p>
+          <NoVoiceTip />
         )}
       </div>
     </div>

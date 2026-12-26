@@ -2,8 +2,9 @@
 
 import type { Item } from "@/data/types";
 import { characterOf } from "@/lib/characters";
-import { setShowBangla } from "@/lib/progress";
+import { changeSettings, type Progress } from "@/lib/progress";
 import { AudioButton } from "../AudioButton";
+import { FavoriteButton } from "../FavoriteButton";
 import { Phonetic } from "../Phonetic";
 import { Character } from "./Character";
 
@@ -13,7 +14,8 @@ const registerLabels = {
   neutral: null,
 };
 
-export function ItemCard({ item, showBangla }: { item: Item; showBangla: boolean }) {
+export function ItemCard({ item, progress }: { item: Item; progress: Progress }) {
+  const { showBangla } = progress;
   const register = registerLabels[item.register];
   const person = characterOf(item);
   return (
@@ -28,7 +30,12 @@ export function ItemCard({ item, showBangla }: { item: Item; showBangla: boolean
           {item.bangla}
         </p>
       )}
-      <AudioButton item={item} />
+      <div className="flex items-start justify-center gap-4">
+        <AudioButton item={item} />
+        <div className="py-1">
+          <FavoriteButton item={item} progress={progress} />
+        </div>
+      </div>
       <div className="w-full border-t-[3px] border-dashed border-stone pt-4">
         <p className="text-2xl font-extrabold">{item.german}</p>
         {item.literal && <p className="mt-1 text-base text-muted">{`Wörtlich: „${item.literal}“`}</p>}
@@ -38,7 +45,7 @@ export function ItemCard({ item, showBangla }: { item: Item; showBangla: boolean
         <input
           type="checkbox"
           checked={showBangla}
-          onChange={(event) => setShowBangla(event.target.checked)}
+          onChange={(event) => changeSettings({ showBangla: event.target.checked })}
           className="size-5 accent-emerald"
         />
         Bangla-Schrift anzeigen

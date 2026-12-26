@@ -13,16 +13,16 @@ interface Props {
 
 const cold = { a: "#b9ac9c", b: "#cfc4b4", w: "#e9e0d2" };
 
-export function Flame({ lit, size }: { lit: boolean; size: number }) {
+function Flame({ lit, size }: { lit: boolean; size: number }) {
   return <PixelSprite sprite={flame} size={size} colors={lit ? undefined : cold} />;
 }
 
-export function dayCount(count: number): string {
+function dayCount(count: number): string {
   return count === 1 ? "1 Tag" : `${count} Tage`;
 }
 
 /** Monday to Sunday, with a flame on every learning day. */
-export function StreakWeek({ activeDays, today }: Props) {
+function StreakWeek({ activeDays, today }: Props) {
   return (
     <ol className="grid w-full grid-cols-7 gap-1">
       {getWeek(activeDays, today).map(({ label, date, active, state }) => (
@@ -40,6 +40,19 @@ export function StreakWeek({ activeDays, today }: Props) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** The streak at the end of a round. */
+export function StreakSummary({ activeDays, today }: Props) {
+  return (
+    <div className="flex w-full flex-col items-center gap-3 border-y-[3px] border-dashed border-stone py-4">
+      <p className="flex items-center gap-2 text-lg font-bold">
+        <Flame lit size={22} />
+        {`${dayCount(getStreak(activeDays, today).current)} in Folge`}
+      </p>
+      <StreakWeek activeDays={activeDays} today={today} />
+    </div>
   );
 }
 

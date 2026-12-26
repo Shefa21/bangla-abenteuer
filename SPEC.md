@@ -76,8 +76,8 @@ A script generates a list of the existing audio files before each build, so the 
 - `image-rendering: pixelated` on pixel art.
 - By day: creamy parchment. By night: twilight navy and plum. The map, both bars and the levels follow the local time, see section 8.
 - Accents: terracotta, emerald, marigold, rose pink.
-- Bottom navigation: `Pfad`, `Üben`, `Spielen`, `Notizen`.
-- Top bar: levels done, streak, XP, sound toggle, settings.
+- Bottom navigation: `Pfad`, `Wörter`, `Notizen`, `Optionen`.
+- Top bar: levels done, streak, XP.
 - Cozy banner above the map: "Hallo, {name}! Dein tägliches Stück Bangla", with a button to change the name.
 
 ## 7. The learner's name
@@ -111,7 +111,7 @@ A script generates a list of the existing audio files before each build, so the 
 - Level 1 starts unlocked. Each later level unlocks only when the previous one has all 3 stars. Inside a level, each round unlocks the next one.
 - There is no daily limit. After a round, a button leads straight to the next round or level.
 - Finished rounds can be repeated at any time.
-- Levels without content are placeholders. They cannot be opened or completed. When a learner reaches one, show "Neue Level kommen bald" and suggest repeating a completed level (and Üben, once it exists).
+- Levels without content are placeholders. They cannot be opened or completed. When a learner reaches one, show "Neue Level kommen bald" and suggest word practice or repeating a completed level.
 - When content is added later, the path continues without losing progress.
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
@@ -183,32 +183,28 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 - Each exercise has exactly one clearly correct answer. Items with the same or a similar meaning are never offered against each other (`similar`). Wrong replies are chosen by hand (`wrongReplies`), and other correct word orders are accepted (`alsoCorrect`).
 - A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Nobody can ever fail a round.
 
-## 10. Streak and practice (`Üben`)
+## 10. Streak and words (`Wörter`)
 
 **Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, or 1 finished review session. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so a streak can always be kept.
 
-**Spaced repetition:** store `ease`, `intervalDays`, `repetitions` and `nextReviewDate` per item. After each card, show:
-- **Nochmal:** appears again in this session, interval 0
-- **Unsicher:** comes back tomorrow, interval 1
-- **Sitzt!:** 3, then 7, 14 and 30 days
+**Words (`Wörter`):** one page with word practice on top and the dictionary below.
 
-"Heute fällig" shows due items from completed levels. Badges: *Neu* (never reviewed), *Am Üben*, *Gemeistert* (interval of 14 days or more).
+- **Word practice (`/ueben`):** 10 learned words, one exercise each, from the same exercises as the lessons. Wrong ones come back until they are right. Words that are due come first, then words that were never practised.
+- **Spaced repetition:** each word has a step and a due date (`src/lib/review.ts`). Right at the first try moves it on: 3, 7, 14, then 30 days. Wrong brings it back tomorrow. Badges: *Neu*, *Am Üben*, *Sitzt* (14 days or more).
+- **Dictionary:** everything learned so far. Each finished round adds its words, phrases or sentences. Search in German, phonetics or Bangla script; sort by alphabet or chapter. A tap shows the tip and the level.
 
-## 11. Games (`Spielen`)
+## 11. Settings (`Optionen`)
 
-- **Karteikarten:** flip cards with phonetics and audio on the front, German meaning and a fun tip on the back
-- **Schnell-Quiz:** 5 multiple-choice questions in either direction, with instant feedback
-- **Alltags-Szenario:** choose the right reply. Example: Shefas Mutter fragt "Ke-mon ah-tscho?" and the learner should answer politely with apni. Scenarios live in `src/data/scenarios.ts`.
+- Name, day and night (automatic, day, night), Bangla script, speech speed
+- Save progress to a file, load it from a file, start again. Files are checked, and nothing is replaced without asking.
 
-Games use only items from completed levels. If there are too few, show a friendly message.
-
-**Sounds:** 8-bit effects through the Web Audio API: a blip on tap, a happy arpeggio when correct, a soft low boop on retry. The sound toggle mutes these effects, not the pronunciation audio.
+There are no games.
 
 ## 12. Notes (`Notizen`)
 
-- All favorited items
-- "Aussprache-Guide für Deutsche": a 1-minute guide
-- Export and import progress as JSON. Check the file before importing and ask before overwriting.
+- The learner's own notes
+- Everything saved with the bookmark
+- "Aussprache": the pronunciation guide
 
 ## 13. Content data: `src/data/levels/`
 
@@ -275,7 +271,7 @@ interface BossLevel {
 
 1. **Working core:** setup, config, data types, chapter 1 (levels 1-5), path with unlocking and rounds, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
 2. **Content:** chapters 2-12 (levels 6-60), chapter by chapter with a review after each. No app code changes.
-3. **Practice:** Üben, Spielen, Notizen, export and import. Test the review date logic. (The streak is already done.)
+3. **Practice:** words and dictionary, notes, settings, export and import. (Done.)
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 
 After phase 4, write a short README covering the file structure, how the learner's name works, how to add levels, and how to add voice recordings.

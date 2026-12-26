@@ -1,5 +1,5 @@
-import { ComingSoon } from "@/components/ComingSoon";
+import { NotesPage } from "@/components/notes/NotesPage";
 
 export default function Page() {
-  return <ComingSoon title="Notizen" text="Hier findest du bald deine Lieblingssätze und Tipps zur Aussprache." />;
+  return <NotesPage />;
 }

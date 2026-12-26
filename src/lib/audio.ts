@@ -1,5 +1,6 @@
 import manifest from "@/generated/audio-manifest.json";
 import type { Spoken } from "@/data/types";
+import { isSlowSpeech } from "./progress";
 
 const recordings: Record<string, string> = manifest;
 
@@ -59,7 +60,7 @@ function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: strin
     utterance = next;
     next.voice = voice;
     next.lang = voice.lang;
-    next.rate = 0.85;
+    next.rate = isSlowSpeech() ? 0.6 : 0.85;
     // Some devices list a voice but never start speaking.
     const timer = window.setTimeout(() => resolve(false), 5000);
     const finish = (spoken: boolean) => {
@@ -86,6 +87,7 @@ export async function playItem(item: Spoken): Promise<boolean> {
   if (url) {
     try {
       recording = new Audio(url);
+      recording.playbackRate = isSlowSpeech() ? 0.75 : 1;
       await recording.play();
       return true;
     } catch {

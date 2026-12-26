@@ -7,9 +7,8 @@ import type { Level } from "@/data/types";
 import { useToday } from "@/lib/date";
 import { getAccess, getRounds, starCount } from "@/lib/path";
 import type { Progress } from "@/lib/progress";
-import { getStreak } from "@/lib/streak";
 import { Star } from "../Stars";
-import { Flame, StreakWeek, dayCount } from "../Streak";
+import { StreakSummary } from "../Streak";
 
 interface Props {
   level: Level;
@@ -62,13 +61,7 @@ export function RoundResult({ level, round, earned, progress }: Props) {
         ) : (
           <p className="text-lg">Schön, dass du das noch einmal geübt hast.</p>
         )}
-        <div className="flex w-full flex-col items-center gap-3 border-y-[3px] border-dashed border-stone py-4">
-          <p className="flex items-center gap-2 text-lg font-bold">
-            <Flame lit size={22} />
-            {`${dayCount(getStreak(progress.activeDays, today).current)} in Folge`}
-          </p>
-          <StreakWeek activeDays={progress.activeDays} today={today} />
-        </div>
+        <StreakSummary activeDays={progress.activeDays} today={today} />
         {next && (
           <Link href={next.href} className="pixel-button w-full bg-emerald text-white">
             {next.label}

@@ -1,14 +1,14 @@
 "use client";
 
-import { Dumbbell, Gamepad2, Map, NotebookPen } from "lucide-react";
+import { BookOpen, Map, NotebookPen, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/", label: "Pfad", Icon: Map },
-  { href: "/ueben", label: "Üben", Icon: Dumbbell },
-  { href: "/spielen", label: "Spielen", Icon: Gamepad2 },
+  { href: "/woerter", label: "Wörter", Icon: BookOpen },
   { href: "/notizen", label: "Notizen", Icon: NotebookPen },
+  { href: "/optionen", label: "Optionen", Icon: Settings },
 ];
 
 export function BottomNav() {
