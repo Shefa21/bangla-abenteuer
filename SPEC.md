@@ -211,6 +211,12 @@ There are no games.
 - Signing out takes the progress off the device, but only once it is safe in the account. Deleting the account keeps the progress on the device.
 - Only the publishable key belongs in the code, never a secret one.
 
+### Privacy page and Impressum
+
+- `/datenschutz` and `/impressum`, linked in Optionen, on the welcome screen and in the account card. Both open without a name.
+- Name and address of the person who runs the app are in `src/config/legal.ts`. Whatever is missing there is marked on the pages.
+- The privacy page describes what the app really does. Whoever changes what is stored or sent also changes that page and its date.
+
 ## 12. Notes (`Notizen`)
 
 - The learner's own notes

@@ -5,11 +5,16 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useProgress } from "@/lib/progress";
 import { CloudIntro } from "./CloudIntro";
 
+/** Everybody can read these without telling a name first. */
+const OPEN_PAGES = ["/datenschutz", "/impressum"];
+
 /** Asks for the learner's name before anything else, in front of the map. The lessons use it. */
 export function Welcome({ children }: { children: ReactNode }) {
   const progress = useProgress();
   const router = useRouter();
-  const onMap = usePathname() === "/";
+  const path = usePathname();
+  const onMap = path === "/";
+  const open = OPEN_PAGES.includes(path);
   const [leaving, setLeaving] = useState(false);
   const asking = progress !== null && !progress.name;
   // The name is there, typed or from the account: the clouds open.
@@ -22,9 +27,10 @@ export function Welcome({ children }: { children: ReactNode }) {
 
   // The adventure always starts on the map.
   useEffect(() => {
-    if (asking && !onMap) router.replace("/");
-  }, [asking, onMap, router]);
+    if (asking && !onMap && !open) router.replace("/");
+  }, [asking, onMap, open, router]);
 
+  if (open) return children;
   return (
     <>
       <div inert={asking}>{(!asking || onMap) && children}</div>

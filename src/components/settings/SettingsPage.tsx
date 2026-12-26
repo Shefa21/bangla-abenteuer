@@ -7,6 +7,7 @@ import { changeSettings, exportProgress, parseProgress, resetProgress, restorePr
 import { useAccount } from "@/lib/account";
 import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
+import { LegalLinks } from "../legal/LegalLinks";
 import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
 import { PixelDialog } from "../PixelDialog";
@@ -66,6 +67,8 @@ export function SettingsPage() {
           Von vorne anfangen
         </button>
       </Card>
+
+      <LegalLinks />
 
       {dialog && <SettingsDialog key={dialog.kind} dialog={dialog} signedIn={signedIn} onChange={setDialog} />}
     </div>

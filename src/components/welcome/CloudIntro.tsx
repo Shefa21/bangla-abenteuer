@@ -8,6 +8,7 @@ import { useAccount } from "@/lib/account";
 import { playStartChime } from "@/lib/chime";
 import { useNight } from "@/lib/use-night";
 import { AccountForm } from "../account/AccountForm";
+import { LegalLinks } from "../legal/LegalLinks";
 import { NameForm } from "../NameForm";
 import { PixelDialog } from "../PixelDialog";
 import { Clouds, PARTING, TwinklingStars } from "./Clouds";
@@ -89,12 +90,13 @@ export function CloudIntro({ leaving, onGone }: Props) {
                     if (!muted) playStartChime();
                   }}
                 />
-                <p className="text-base text-muted">Dein Name wird nur auf diesem Gerät gespeichert.</p>
+                <p className="text-base text-muted">Ohne Konto bleibt dein Name auf diesem Gerät.</p>
                 {account.status === "off" && (
                   <button type="button" onClick={() => setSigningIn(true)} className="min-h-11 px-3 text-base font-bold underline underline-offset-4">
                     Ich habe schon ein Konto
                   </button>
                 )}
+                <LegalLinks />
               </>
             )}
           </motion.section>
