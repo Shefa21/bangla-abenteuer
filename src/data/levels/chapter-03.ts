@@ -1,7 +1,7 @@
 import type { Level } from "../types.ts";
 
 /**
- * Chapter 3: Essen & Chai.
+ * Chapter 3: Essen & Cha.
  *
  * Sellers and the aunty are addressed with "apni", Meem and Sadman with "tumi".
  * Sellers are called "mama" (uncle), as everybody in Dhaka does.

@@ -30,7 +30,7 @@ export const chapter01: Level[] = [
         germanPhonetic: "**tscha**",
         bangla: "চা",
         german: "Tee",
-        tip: "Kennst du als „Chai“. In Bangladesch heißt er „tscha“ und passt zu jeder Tageszeit.",
+        tip: "Nicht „Chai“: In Bangladesch heißt er „Cha“, gesprochen „tscha“, und passt zu jeder Tageszeit.",
         register: "neutral",
       },
       {

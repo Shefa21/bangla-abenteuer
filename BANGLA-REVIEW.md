@@ -25,7 +25,7 @@ Dein erster Morgen in Dhaka! In der Küche deiner Unterkunft triffst du Shefa, u
 | ID | Bangla | How Germans read it | German | Tip in the app | Correction |
 | --- | --- | --- | --- | --- | --- |
 | l01-w1 | সকাল | scho-kal | Morgen (die Tageszeit) | „sch“ wie in „schön“, auch wenn es noch viel zu früh ist. |  |
-| l01-w2 | চা | tscha | Tee | Kennst du als „Chai“. In Bangladesch heißt er „tscha“ und passt zu jeder Tageszeit. |  |
+| l01-w2 | চা | tscha | Tee | Nicht „Chai“: In Bangladesch heißt er „Cha“, gesprochen „tscha“, und passt zu jeder Tageszeit. |  |
 | l01-w3 | তুমি | tu-mi | du | Das vertraute „du“ unter jungen Leuten. Für Ältere und Fremde lernst du bald das höfliche „Sie“. |  |
 | l01-w4 | আমি | ah-mi | ich | Vorne lang und entspannt: Aaah-mi. |  |
 | l01-w5 | কেমন | ke-mon | wie | Das E klingt hier fast wie ein Ä. |  |
@@ -402,7 +402,7 @@ Lichterketten, Musik und ganz Dhaka unter euch: Shefa hat alle eingeladen, auch 
 | l10-d11 | Fahim | অনেক ধন্যবাদ! এখন আমি খুব খুশি। | o-nek dhon-no-bad! e-khon ah-mi khub khu-schi. | Vielen Dank! Jetzt bin ich sehr froh. |  |
 | l10-d12 | Shefa | আসো, আমরা সবাই চা খাবো! | ah-scho, am-ra scho-ba-i tscha kha-bo! | Kommt, wir trinken alle Tee! |  |
 
-## Chapter 3: Essen & Chai
+## Chapter 3: Essen & Cha
 
 ### Level 11: Am Teestand
 
@@ -1142,7 +1142,7 @@ Eben stand sie noch neben dir, jetzt ist sie weg. Tief durchatmen und zurück zu
 | --- | --- | --- | --- | --- | --- |
 | l29-p1 | আমার ব্যাগ কোথায়? | ah-mar beg ko-tha-i? | Wo ist meine Tasche? | Erst unter den Tisch schauen, dann fragen. Meistens reicht der erste Schritt. |  |
 | l29-p2 | আমি চাবি খুঁজছি | ah-mi tscha-bi khudsch-tschi | Ich suche den Schlüssel. | Mit „khudsch-tschi“ suchst du alles: Schlüssel, Läden und das richtige Wort. |  |
-| l29-p3 | ভিতরে কী আছে? | bhi-to-re ki ah-tsche? | Was ist drin? | Fragt der Finder, und auch du vor dem ersten Samosa. |  |
+| l29-p3 | ভিতরে কী আছে? | bhi-to-re ki ah-tsche? | Was ist drin? | Fragt der Finder. Und du vor deinem ersten Shingara, einer gefüllten Teigtasche. |  |
 | l29-p4 | ব্যাগ পেয়েছি! | beg pe-je-tschi! | Ich habe die Tasche gefunden! | „Pe-je-tschi“ kennst du von Alvi. Er hat so von seinem neuen Job erzählt. |  |
 
 **Sentences**

@@ -15,8 +15,8 @@ function glass(grid: Grid, x: number, y: number) {
   grid.rect(x, y, 3, 4, (px, py) => (py === y ? white : px === x ? sun[2]! : sun[3]!));
 }
 
-const samosa = [".a.", "aab", "bbc"];
-const samosaTones = { a: sun[1]!, b: sun[2]!, c: sun[3]! };
+const shingara = [".a.", "aab", "bbc"];
+const shingaraTones = { a: sun[1]!, b: sun[2]!, c: sun[3]! };
 
 function kettle(grid: Grid, x: number, y: number) {
   grid.ellipse(x + 6, y + 7, 6.4, 5, (px, py) => steel[px + py < x + y + 9 ? 0 : px > x + 9 ? 3 : px > x + 6 ? 2 : 1]!);
@@ -48,9 +48,9 @@ export const chaStall = still(
     grid.rect(9, 36, 14, 5, (x, y) => (y > 37 && x > 11 && x < 20 ? fire[(x + y) % 2]! : iron[y === 36 ? 1 : 3]!));
     kettle(grid, 9, 25);
     for (const x of [28, 33, 38, 43]) glass(grid, x, 36);
-    // Samosas on a plate
+    // Shingaras on a plate
     grid.rect(48, 39, 14, 1, white);
-    for (const [x, y] of [[49, 36], [53, 36], [57, 36], [51, 33], [55, 33]] as const) grid.rows(x, y, samosa, samosaTones);
+    for (const [x, y] of [[49, 36], [53, 36], [57, 36], [51, 33], [55, 33]] as const) grid.rows(x, y, shingara, shingaraTones);
     awning(grid, 2, 7, 66, 9, cloth);
     grid.rect(3, 5, 64, 2, (_x, y) => wood[y === 5 ? 0 : 2]!);
     lampString(grid, 4, 17, 65, 17, 2, night, 8);
@@ -180,7 +180,7 @@ const spices = still(40, 24, (grid) => {
   grid.outline().shadow(20, 20, 18, 2);
 });
 
-/** A low table with tea, samosas and stools. */
+/** A low table with tea, shingaras and stools. */
 const snackTable = still(
   46,
   30,
@@ -191,7 +191,7 @@ const snackTable = still(
     glass(grid, 13, 8);
     glass(grid, 30, 8);
     grid.rect(18, 11, 11, 1, white);
-    for (const [x, y] of [[18, 8], [22, 8], [26, 8], [20, 5], [24, 5]] as const) grid.rows(x, y, samosa, samosaTones);
+    for (const [x, y] of [[18, 8], [22, 8], [26, 8], [20, 5], [24, 5]] as const) grid.rows(x, y, shingara, shingaraTones);
     grid.outline().shadow(23, 26.5, 20, 2.2);
   },
   { steam: [14, 7] },

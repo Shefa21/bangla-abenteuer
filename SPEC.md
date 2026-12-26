@@ -102,7 +102,7 @@ A script generates a list of the existing audio files before each build, so the 
 |---|---|
 | 1. Hallo & Familie | family home, waving people, living room, tea table, lanterns |
 | 2. Menschen & Gefühle | cherry blossoms, hearts, cottage, letters |
-| 3. Essen & Chai | steaming cha, samosas, mangoes, spices, food stalls |
+| 3. Essen & Cha | steaming cha, shingaras, mangoes, spices, food stalls |
 | 4. Alltag & Reaktionen | people with speech bubbles, cat, bird, clock, washing line |
 | 5. In Dhaka unterwegs | rickshaw, CNG, bus, river boat, signposts, lotus pond, palms, fairy lights |
 | 6. Notfall-Sätze | shield, megaphone, flag, SOS heart badge, ambulance, phone box with 999 |
@@ -136,7 +136,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 |---|---|
 | 1. Hallo & Familie | family home with lanterns · living room · welcome gate |
 | 2. Menschen & Gefühle | cottage with cherry tree · old tree with letters · garden pavilion |
-| 3. Essen & Chai | cha stall · fruit market · open-air kitchen |
+| 3. Essen & Cha | cha stall · fruit market · open-air kitchen |
 | 4. Alltag & Reaktionen | cozy street with clock · café · fountain |
 | 5. In Dhaka unterwegs | rickshaw by a lotus pond · old fort gate · double-decker bus |
 | 6. Notfall-Sätze | help post with flag · pharmacy with ambulance · fire station |

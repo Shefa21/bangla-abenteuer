@@ -23,7 +23,7 @@ export interface Chapter {
 export const biomes: Biome[] = [
   { id: "familie", title: "Hallo & Familie", subtitle: "Willkommen bei uns", accent: "#f2bd62" },
   { id: "freunde", title: "Menschen & Gefühle", subtitle: "Worte, die verbinden", accent: "#f4a3b5" },
-  { id: "essen", title: "Essen & Chai", subtitle: "Bitte noch ein Samosa", accent: "#eb9d6c" },
+  { id: "essen", title: "Essen & Cha", subtitle: "Bitte noch ein Shingara", accent: "#eb9d6c" },
   { id: "alltag", title: "Alltag & Reaktionen", subtitle: "Kleine Worte, große Wirkung", accent: "#9fd1a0" },
   { id: "dhaka", title: "In Dhaka unterwegs", subtitle: "Rikscha, rechts, links, los", accent: "#7fcabb" },
   { id: "notfall", title: "Notfall-Sätze", subtitle: "Gut, wenn man sie kennt", accent: "#bcaede" },

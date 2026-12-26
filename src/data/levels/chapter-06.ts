@@ -614,7 +614,7 @@ export const chapter06: Level[] = [
         germanPhonetic: "**bhi**-to-re **ki** **ah**-tsche?",
         bangla: "ভিতরে কী আছে?",
         german: "Was ist drin?",
-        tip: "Fragt der Finder, und auch du vor dem ersten Samosa.",
+        tip: "Fragt der Finder. Und du vor deinem ersten Shingara, einer gefüllten Teigtasche.",
         register: "neutral",
         alsoCorrect: ["কী আছে ভিতরে"],
       },
