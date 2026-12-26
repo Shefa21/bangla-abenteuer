@@ -22,6 +22,19 @@ export function LegalLink({ href, children }: { href: string; children: ReactNod
   );
 }
 
+/** Whom learners and authorities in the EU can turn to. */
+export function Representative() {
+  const { representative } = legalConfig;
+  if (representative.length === 0) {
+    return (
+      <p>
+        <Missing>Vertretung in der EU</Missing>
+      </p>
+    );
+  }
+  return <address className="whitespace-pre-line not-italic">{representative.join("\n")}</address>;
+}
+
 /** Name and address of the person who runs the app. Whatever is still missing stands out. */
 export function Operator() {
   const { name, street, city, country, email } = legalConfig;

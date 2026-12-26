@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalLink, LegalList, LegalSection, Operator } from "@/components/legal/LegalText";
+import { LegalLink, LegalList, LegalSection, Operator, Representative } from "@/components/legal/LegalText";
 import { appConfig } from "@/config/app";
 import { legalConfig } from "@/config/legal";
 
@@ -21,6 +21,11 @@ export default function DatenschutzPage() {
 
       <LegalSection title="Verantwortlich">
         <Operator />
+      </LegalSection>
+
+      <LegalSection title="Vertretung in der EU">
+        <p>Ich lebe außerhalb der EU. An diese Stelle kannst du dich in der EU auch wenden (Art. 27 DSGVO):</p>
+        <Representative />
       </LegalSection>
 
       <LegalSection title="Wenn du die App öffnest">
@@ -73,6 +78,10 @@ export default function DatenschutzPage() {
         <p>
           Andere Lernende können deine Daten nicht sehen. Schreib trotzdem nichts in deine Notizen, was geheim bleiben muss, zum Beispiel Passwörter: Weil ich die Datenbank verwalte, könnte ich
           technisch darauf zugreifen.
+        </p>
+        <p>
+          Das mache ich nur, wenn es nötig ist, zum Beispiel um einen Fehler zu beheben, und dann von Bangladesch aus. Für Bangladesch hat die EU-Kommission kein angemessenes Schutzniveau
+          festgestellt. Für mich gilt bei deinen Daten trotzdem die DSGVO, mit allen Rechten, die unten stehen.
         </p>
       </LegalSection>
 

@@ -8,7 +8,7 @@ export default function ImpressumPage() {
   return (
     <>
       <h1 className="font-pixel text-lg leading-relaxed">Impressum</h1>
-      <LegalSection title="Angaben gemäß §&nbsp;5 DDG">
+      <LegalSection title="Wer diese App macht">
         <Operator />
       </LegalSection>
       <LegalSection title="Über diese App">
