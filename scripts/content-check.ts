@@ -72,7 +72,7 @@ function checkItem(item: Item, expectedId: string) {
   for (const other of taught.values()) {
     if (wordsOf(other.bangla).join(" ") === text) errors.push(`${item.id}: "${text}" was already taught as ${other.id}`);
   }
-  const sorted = (words: string[]) => [...words].sort().join(" ");
+  const sorted = (words: readonly string[]) => [...words].sort().join(" ");
   for (const order of item.alsoCorrect ?? []) {
     if (sorted(wordsOf(order)) !== sorted(wordsOf(item.bangla))) errors.push(`${item.id}: "${order}" in alsoCorrect has other words`);
     if (wordsOf(order).join(" ") === text) errors.push(`${item.id}: "${order}" in alsoCorrect is the normal order`);

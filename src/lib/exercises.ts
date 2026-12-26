@@ -24,7 +24,7 @@ export interface ChoiceExercise extends Base {
 export interface GapExercise extends Base {
   type: "gap";
   /** The phonetic words of the phrase; the one at `gap` is hidden. */
-  words: string[];
+  words: readonly string[];
   gap: number;
   options: Option[];
 }
