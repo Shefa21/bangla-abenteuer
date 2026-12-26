@@ -1,0 +1,108 @@
+import { biomeArt, findSheet } from "@/components/pixel-art/biomes";
+import type { BiomeArt, Cluster } from "@/components/pixel-art/biomes/types";
+import type { Chapter } from "@/data/chapters";
+import { CHAPTER_HEIGHT, keepClear, overlaps, type Box, type MapSize } from "./map-layout";
+import { seededRandom, shuffle } from "./random";
+
+export interface PlacedSprite extends Box {
+  sprite: string;
+  flip: boolean;
+}
+
+/** Room between two groups. */
+const GROUP_GAP = 10;
+
+/** Seeded scenery for one chapter: one landmark, then smaller groups wherever there is room. */
+export function sceneryFor(chapter: Chapter, size: MapSize): PlacedSprite[] {
+  const index = chapter.number - 1;
+  const art = biomeArt(chapter.biome);
+  const random = seededRandom(index);
+  const isClear = keepClear(index, size);
+  const placed: PlacedSprite[] = [];
+
+  const inside = (box: Box) => {
+    // Wide screens may cut off trees at the sides, so the world seems to go on.
+    const over = size.wide ? (box.right - box.left) * 0.4 : 0;
+    return box.left >= -over && box.right <= size.width + over && box.top >= 0 && box.bottom <= CHAPTER_HEIGHT;
+  };
+  const isFree = (box: Box) => inside(box) && isClear(box) && !placed.some((other) => overlaps(box, other, GROUP_GAP));
+
+  /** The sprites of a group that fit here, or null if a required one does not. */
+  const tryAt = (cluster: Cluster, x: number, y: number, mirror: boolean, onlyFirst = false): PlacedSprite[] | null => {
+    const group: PlacedSprite[] = [];
+    for (const [i, prop] of cluster.props.entries()) {
+      const sprite = toSprite(art, prop.sprite, x + (mirror ? -prop.x : prop.x) * size.scale, y + prop.y * size.scale, mirror, size);
+      if (isFree(sprite)) group.push(sprite);
+      else if (!prop.optional && !(onlyFirst && i > 0)) return null;
+    }
+    return group;
+  };
+
+  if (art.landmark) {
+    // Every spot is tried; the best one is near the wanted height and keeps most of the group.
+    const wanted = index === 0 ? CHAPTER_HEIGHT * 0.35 : CHAPTER_HEIGHT * (0.3 + random() * 0.5);
+    const mirrorFirst = random() < 0.5;
+    const step = size.wide ? 24 : 12;
+    let best: { score: number; group: PlacedSprite[] } | null = null;
+    // On very narrow phones only the main building fits.
+    for (const onlyFirst of [false, true]) {
+      if (best) break;
+      for (const mirror of [mirrorFirst, !mirrorFirst]) {
+        for (let y = 0; y < CHAPTER_HEIGHT; y += step) {
+          for (let x = 0; x < size.width; x += step) {
+            const group = tryAt(art.landmark, x, y, mirror, onlyFirst);
+            if (!group) continue;
+            const offCentre = Math.abs(x - size.width / 2) / size.width;
+            const score = group.length * 60 - Math.abs(y - wanted) - offCentre * 200;
+            if (!best || score > best.score) best = { score, group };
+          }
+        }
+      }
+    }
+    if (best) placed.push(...best.group);
+  }
+
+  // Large groups first, then small ones in what is left.
+  const again = art.clusters.filter((cluster) => !cluster.once);
+  const rounds = [art.clusters, ...Array.from({ length: size.wide ? 3 : 1 }, () => again), art.fillers];
+  for (const clusters of rounds) {
+    for (const cluster of shuffle(clusters, random)) {
+      let best: PlacedSprite[] | null = null;
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const group = tryAt(cluster, random() * size.width, random() * CHAPTER_HEIGHT, random() < 0.5);
+        if (group && group.length > (best?.length ?? 0)) best = group;
+      }
+      if (best) placed.push(...best);
+    }
+  }
+  return placed.sort((a, b) => a.bottom - b.bottom);
+}
+
+function toSprite(art: BiomeArt, name: string, x: number, bottom: number, flip: boolean, { scale }: MapSize): PlacedSprite {
+  const sheet = findSheet(art, name);
+  const snap = (value: number) => Math.round(value / scale) * scale;
+  const left = snap(x - (sheet.w * scale) / 2);
+  const top = snap(bottom - sheet.h * scale);
+  return { sprite: name, flip, left, top, right: left + sheet.w * scale, bottom: top + sheet.h * scale };
+}
+
+export interface AirSpot {
+  x: number;
+  y: number;
+  /** For delays and variants. */
+  random: number;
+}
+
+/** Free spots for things in the air, such as clouds and stars. */
+export function airSpots(chapter: number, size: MapSize, count: number, w: number, h: number, avoid: Box[] = []): AirSpot[] {
+  const random = seededRandom(chapter + 5000);
+  const isClear = keepClear(chapter, size);
+  const spots: AirSpot[] = [];
+  for (let attempt = 0; attempt < count * 12 && spots.length < count; attempt++) {
+    const x = random() * (size.width - w);
+    const y = random() * (CHAPTER_HEIGHT - h);
+    const box = { left: x, right: x + w, top: y, bottom: y + h };
+    if (isClear(box) && !avoid.some((other) => overlaps(box, other))) spots.push({ x, y, random: random() });
+  }
+  return spots;
+}

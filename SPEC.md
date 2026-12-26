@@ -103,16 +103,37 @@ Keep all personal text here: names, anniversary date, banner, welcome note, a sp
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
 - Completed: gold or emerald coin with a checkmark or crown
-- Current: glowing ring, "START!" bubble, small idle avatar
+- Current: glowing ring, "START!" bubble, Marvin's avatar standing beside it
 - Locked: muted stone with a padlock
 
 Completing a level triggers pixel confetti, a floating `+10 XP`, the next node popping open, and an updated counter such as `Tag 12 / 365`.
 
-**Scenery and performance**
-- Calculate the curve and scenery in code. Never hardcode positions.
-- Use a seeded layout: identical on every refresh, on both sides, never overlapping the path or nodes.
-- About 12 reusable inline SVG sprites in `src/components/pixel-art/`, varied through palette swaps, flips and scale.
-- Gentle animations: clouds, palms, steam, twinkling stars in dark mode.
+**The world:** a lively, cozy 16-bit game world, never an empty or static background.
+
+- **Width:** from 1024px the world fills the full browser width, with no blank side areas. The trail stays central but swings wider, and scenery fills both sides. Below that, the phone layout.
+- **Start:** the trail begins cleanly at the first level, under a sky that holds the banner. The sticky chapter header never covers the "START!" bubble of a level at rest.
+- **Ground:** a pixel texture for each biome (grass tufts, petals, wooden floor, market paving, water edges), never a flat color. The trail is dirt and cobblestone with pixel edges.
+- **Borders:** neighbouring biomes blend into each other at chapter borders.
+- **Sprites:** 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
+- **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items.
+
+| Biome | Landmark |
+|---|---|
+| 1. Süße Sachen & Liebe | cottage with cherry tree |
+| 2. Hallo & Familie | family home with lanterns |
+| 3. Essen & Chai | cha stall |
+| 4. Alltag & Reaktionen | cozy street with clock |
+| 5. In Dhaka unterwegs | rickshaw by a lotus pond |
+| 6. Notfall-Sätze | help post with flag |
+
+- **Movement:** drifting clouds, falling petals, swaying trees, rising steam, flickering lanterns, a flying bird, a cat that blinks and flicks its tail, rippling water, and a rickshaw that drives across its scene. Use frame-by-frame sprite steps where that looks more authentic.
+- **Marvin's avatar:** stands beside the current node with an idle bounce and blink, and walks along the trail to the next node after a level.
+- **Dark mode:** a night version with stars, fireflies and glowing windows.
+
+**Layout and performance**
+- Calculate the curve and scenery in code. Never hardcode positions on the map.
+- Use a seeded layout: identical on every refresh, and never overlapping the trail, nodes or labels.
+- Sprites are drawn in code in `src/components/pixel-art/`, turned into an image once and reused. Vary them through palette swaps and flips. All art on one screen uses the same pixel size.
 - Render only what is near the viewport. Animate only `transform` and `opacity`. Respect `prefers-reduced-motion`.
 - Open the map at the current level.
 

@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { AVATAR, avatarSpot, avatarWalk, type MapSize } from "@/lib/map-layout";
+import { marvinIdle, marvinWalk } from "../pixel-art/shared";
+import { SheetSprite } from "./SheetSprite";
+
+/** The level he stood at when the map was last open, so he can walk on from there. */
+let lastDay: number | null = null;
+
+const WALK_DELAY = 700;
+/** Milliseconds per pixel of way. */
+const PACE = 9;
+
+export function MarvinAvatar({ day, size }: { day: number; size: MapSize }) {
+  const placeRef = useRef<HTMLDivElement>(null);
+  const turnRef = useRef<HTMLDivElement>(null);
+  const [from] = useState(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return lastDay !== null && lastDay < day && !still ? lastDay : null;
+  });
+  const [walking, setWalking] = useState(from !== null);
+
+  useEffect(() => {
+    lastDay = day;
+  }, [day]);
+
+  useEffect(() => {
+    const place = placeRef.current;
+    const turn = turnRef.current;
+    if (!walking || from === null || !place || !turn) return;
+
+    const way = avatarWalk(from, day, size);
+    const lengths = way.map((point, i) => (i ? Math.hypot(point.x - way[i - 1]!.x, point.y - way[i - 1]!.y) : 0));
+    const total = lengths.reduce((sum, length) => sum + length, 0);
+    const end = way[way.length - 1]!;
+    let done = 0;
+    const offsets = lengths.map((length) => Math.min(1, (done += length) / total));
+
+    const timing: KeyframeAnimationOptions = { duration: total * PACE, delay: WALK_DELAY, fill: "both" };
+    const move = place.animate(
+      way.map((point, i) => ({ transform: `translate(${point.x - end.x}px, ${point.y - end.y}px)`, offset: offsets[i] })),
+      timing,
+    );
+    const face = turn.animate(
+      way.map((point, i) => {
+        const next = way[i + 1] ?? point;
+        const before = way[i - 1] ?? point;
+        const direction = i + 1 < way.length ? next.x - point.x : point.x - before.x;
+        return { transform: `scaleX(${direction < 0 ? -1 : 1})`, offset: offsets[i], easing: "step-end" };
+      }),
+      timing,
+    );
+    move.onfinish = () => {
+      setWalking(false);
+      move.cancel();
+      face.cancel();
+    };
+    return () => {
+      move.onfinish = null;
+      move.cancel();
+      face.cancel();
+    };
+  }, [walking, from, day, size]);
+
+  const { scale } = size;
+  const spot = avatarSpot(day, size);
+  return (
+    <div
+      ref={placeRef}
+      aria-hidden
+      className="pointer-events-none absolute z-10"
+      style={{ left: Math.round(spot.x - (AVATAR.w * scale) / 2), top: Math.round(spot.y - AVATAR.h * scale) }}
+    >
+      <div ref={turnRef}>
+        {/* The glowing level lights him up at night, so he always keeps his day colours. */}
+        <SheetSprite key={String(walking)} sheet={walking ? marvinWalk : marvinIdle} scale={scale} night={false} />
+      </div>
+    </div>
+  );
+}

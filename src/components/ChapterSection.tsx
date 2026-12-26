@@ -1,60 +1,43 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import type { Chapter } from "@/data/chapters";
-import { CHAPTER_HEIGHT, HEADER_HEIGHT, nodeOffset, nodeY, sceneryFor, trailPoints, trailX } from "@/lib/map-layout";
+import { HEADER_HEIGHT, SIDE_HEADER, nodeOffset, nodeY, trailX, type MapSize } from "@/lib/map-layout";
 import { currentDay, getAccess, levelTitle, type Completed } from "@/lib/path";
+import { sceneryFor } from "@/lib/scenery-layout";
 import { LevelNode } from "./LevelNode";
-import { PixelSprite } from "./pixel-art/PixelSprite";
-import { placeholderScenery } from "./pixel-art/sprites";
+import { Ambient, CloudShadows } from "./world/Ambient";
+import { Ground } from "./world/Ground";
+import { Scenery } from "./world/Scenery";
 
 interface Props {
   chapter: Chapter;
+  size: MapSize;
+  night: boolean;
   completed: Completed;
   today: string;
   limit: number;
   onSelect: (day: number) => void;
 }
 
-export const ChapterSection = memo(function ChapterSection({ chapter, completed, today, limit, onSelect }: Props) {
-  const index = chapter.number - 1;
+export const ChapterSection = memo(function ChapterSection({ chapter, size, night, completed, today, limit, onSelect }: Props) {
   const { biome } = chapter;
   const next = currentDay(completed);
   const days = Array.from({ length: chapter.lastDay - chapter.firstDay + 1 }, (_, i) => chapter.firstDay + i);
-  const points = trailPoints(index);
+  const items = useMemo(() => sceneryFor(chapter, size), [chapter, size]);
 
   return (
     <>
-      <div className="absolute inset-0" style={{ background: biome.ground }}>
-        <svg
-          aria-hidden
-          className="absolute inset-0 size-full"
-          viewBox={`0 0 100 ${CHAPTER_HEIGHT}`}
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <polyline points={points} stroke="#2b211e" strokeWidth={30} vectorEffect="non-scaling-stroke" />
-          <polyline points={points} stroke="#ecd6a8" strokeWidth={23} vectorEffect="non-scaling-stroke" />
-        </svg>
-        {sceneryFor(index).map((item) => (
-          <div
-            key={item.key}
-            className="absolute -translate-1/2"
-            style={{ left: `${item.x}%`, top: item.y }}
-          >
-            <PixelSprite
-              sprite={placeholderScenery[item.variant]!}
-              size={item.size}
-              flip={item.flip}
-              colors={{ a: biome.plant }}
-            />
-          </div>
-        ))}
+      <div className="absolute inset-0">
+        <Ground chapter={chapter.number - 1} size={size} night={night} />
+        <CloudShadows chapter={chapter} size={size} night={night} />
+        <Scenery chapter={chapter} items={items} size={size} night={night} />
+        <Ambient chapter={chapter} items={items} size={size} night={night} />
         {days.map((day) => (
           <div
             key={day}
             className="absolute -translate-1/2"
-            style={{ left: `${trailX(nodeY(day))}%`, top: nodeOffset(day) }}
+            style={{ left: Math.round(trailX(nodeY(day), size)), top: nodeOffset(day) }}
           >
             <LevelNode
               day={day}
@@ -67,8 +50,14 @@ export const ChapterSection = memo(function ChapterSection({ chapter, completed,
           </div>
         ))}
       </div>
-      <header className="sticky top-(--topbar) z-20 px-3 pt-3" style={{ height: HEADER_HEIGHT }}>
-        <div className="pixel-box px-3 py-1.5" style={{ background: biome.accent }}>
+      <header
+        className="sticky top-(--topbar) z-20 px-3 pt-3"
+        style={{ height: HEADER_HEIGHT, width: size.wide ? SIDE_HEADER : undefined }}
+      >
+        <div
+          className={`pixel-box px-3 py-1.5 ${night ? "text-parchment" : ""}`}
+          style={{ background: night ? "#4a3a6e" : biome.accent }}
+        >
           <h2 className="text-lg leading-tight font-black">{biome.title}</h2>
           <p className="text-sm font-bold">{`Kapitel ${chapter.number} · Tag ${chapter.firstDay}–${chapter.lastDay} · ${biome.subtitle}`}</p>
         </div>

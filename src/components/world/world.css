@@ -1,0 +1,167 @@
+/* Movement in the map. Only transform and opacity are animated. */
+
+.sheet {
+  display: block;
+  overflow: hidden;
+}
+
+.sheet-strip {
+  display: block;
+  height: 100%;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  animation-iteration-count: infinite;
+}
+
+.pixel-canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* Sheets that show their frames one after the other */
+.sheet-sway {
+  animation-name: sheet-loop;
+  animation-duration: 3.6s;
+}
+.sheet-ripple {
+  animation-name: sheet-loop;
+  animation-duration: 2s;
+}
+.sheet-flap {
+  animation-name: sheet-loop;
+  animation-duration: 0.48s;
+}
+.sheet-walk {
+  animation-name: sheet-loop;
+  animation-duration: 0.56s;
+}
+@keyframes sheet-loop {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Frames: resting, blinking, tail up, tail down */
+.sheet-cat {
+  animation: cat-life 7s step-end infinite;
+}
+@keyframes cat-life {
+  0%, 24%, 58%, 62%, 74%, 82%, 90% { transform: translateX(0); }
+  22%, 60% { transform: translateX(-25%); }
+  70%, 78%, 86% { transform: translateX(-50%); }
+  72%, 80%, 88% { transform: translateX(-75%); }
+}
+
+/* Frames: standing, breathing in, blinking */
+.sheet-marvin {
+  animation: marvin-idle 4s step-end infinite;
+}
+@keyframes marvin-idle {
+  0%, 25%, 50%, 78%, 100% { transform: translateX(0); }
+  12.5%, 37.5%, 62.5%, 87.5% { transform: translateX(-33.3333%); }
+  75% { transform: translateX(-66.6667%); }
+}
+
+.drift-across {
+  animation: drift-across linear infinite;
+}
+@keyframes drift-across {
+  from { transform: translateX(var(--from)); }
+  to { transform: translateX(var(--to)); }
+}
+
+.hover-cloud {
+  animation: hover-cloud 26s ease-in-out infinite alternate;
+}
+@keyframes hover-cloud {
+  to { transform: translateX(var(--to)); }
+}
+
+/* Things that come and go are invisible until their animation shows them. */
+.petal,
+.steam,
+.bird {
+  opacity: 0;
+}
+.petal {
+  animation: petal-fall linear infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10%, 80% { opacity: 1; }
+  100% { transform: translate(var(--drift), var(--fall)); opacity: 0; }
+}
+.petal-sway {
+  animation: petal-sway 1.8s ease-in-out infinite alternate;
+}
+@keyframes petal-sway {
+  from { transform: translateX(-9px); }
+  to { transform: translateX(9px); }
+}
+
+.steam {
+  animation: steam-rise 4.2s linear infinite;
+}
+@keyframes steam-rise {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  15% { opacity: 0.9; }
+  60% { transform: translate(var(--drift), calc(var(--rise) * 0.6)) scale(1); opacity: 0.6; }
+  100% { transform: translate(calc(var(--drift) * 2.2), var(--rise)) scale(1.3); opacity: 0; }
+}
+
+.bird {
+  animation: bird-flight 26s linear infinite;
+}
+@keyframes bird-flight {
+  0% { transform: translate(var(--from), 0); opacity: 1; }
+  12% { transform: translate(calc(var(--to) * 0.25), -26px); }
+  25% { transform: translate(calc(var(--to) * 0.5), 6px); }
+  38% { transform: translate(calc(var(--to) * 0.75), -18px); }
+  50% { transform: translate(var(--to), -40px); opacity: 1; }
+  50.1%, 100% { transform: translate(var(--to), -40px); opacity: 0; }
+}
+
+.flutter {
+  animation: flutter 9s ease-in-out infinite;
+}
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(22px, -14px); }
+  40% { transform: translate(38px, 4px); }
+  60% { transform: translate(18px, 12px); }
+  80% { transform: translate(-8px, -6px); }
+}
+
+.flicker {
+  animation: flicker 2.6s step-end infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  18% { opacity: 0.78; }
+  24% { opacity: 0.95; }
+  52% { opacity: 0.7; }
+  58% { opacity: 1; }
+  81% { opacity: 0.85; }
+}
+
+.twinkle {
+  animation: twinkle 3.2s steps(4) infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+
+.firefly {
+  animation: flutter 11s ease-in-out infinite;
+}
+.firefly-light {
+  animation: twinkle 1.7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world *,
+  .world *::before {
+    animation: none !important;
+  }
+}

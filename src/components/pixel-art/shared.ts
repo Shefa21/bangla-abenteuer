@@ -1,0 +1,242 @@
+import { Grid, color, glow, ramp } from "./grid";
+import { animated, still, type Sheet } from "./sheet";
+
+const cloudTones = ramp("#ffffff #f7f4fb #dcdcf0 #b9bfe0");
+
+export const cloud: Sheet = still(46, 20, (grid) => {
+  grid.puff(11, 13, 7, cloudTones, 1, 0.8);
+  grid.puff(35, 13, 7, cloudTones, 2, 0.75);
+  grid.puff(28, 9, 8.5, cloudTones, 3, 0.9);
+  grid.puff(18, 9, 8, cloudTones, 4, 0.9);
+  grid.puff(24, 13, 8, cloudTones, 5, 0.7);
+  grid.rect(7, 16, 32, 2, cloudTones[2]!);
+  grid.rect(10, 18, 26, 1, cloudTones[3]!);
+});
+
+const bird = { o: color("#2f3c5c"), b: color("#5f86c4"), l: color("#8fb4e6"), w: color("#fff4e0"), y: color("#f2a634"), e: color("#1d2233") };
+const birdBody = [
+  "..........ooo...",
+  ".........oblbo..",
+  "oo......obbebyy.",
+  "obbooooobbbwbo..",
+  ".obbblbbbbwwo...",
+  "..oobbbwwwwo....",
+  "....ooooooo.....",
+];
+const birdWings: [number, string[]][] = [
+  [0, ["...oo......", "...olo.....", "...ollo....", "....obllo..", "....obbllo.", ".....obbbo.", "......obbo."]],
+  [5, ["..ooooo....", "...obllloo.", "....obbbbo."]],
+  [8, ["....obbbbo.", "...obbbbo..", "..obbllo...", "..ollo.....", "..oo......."]],
+  [5, ["..ooooo....", "...obllloo.", "....obbbbo."]],
+];
+
+export const flyingBird: Sheet = animated(
+  16,
+  15,
+  4,
+  (grid, _night, frame) => {
+    const [y, wing] = birdWings[frame]!;
+    grid.rows(0, 5, birdBody, bird).rows(1, y, wing, bird);
+  },
+  { motion: "flap" },
+);
+
+const butterfly = { o: color("#5a3350"), a: color("#ffd166"), b: color("#f59e3f") };
+
+export const flyingButterfly: Sheet = animated(
+  9,
+  7,
+  2,
+  (grid, _night, frame) => {
+    if (frame === 0) grid.rows(0, 0, ["aa.o.o.aa", "aba.o.aba", "aabaoabaa", ".aabobaa.", "..aaoaa..", ".abaoaba.", ".aa...aa."], butterfly);
+    else grid.rows(2, 0, ["a.o.o", "aa.oa", "abaoa", ".aboa", ".aaoa", ".abo.", ".a..."], butterfly);
+  },
+  { motion: "flap" },
+);
+
+const cat = {
+  o: color("#4a2618"),
+  l: color("#ffc27a"),
+  a: color("#f29b4b"),
+  b: color("#cf7430"),
+  w: color("#fff1dc"),
+  p: color("#ef8d92"),
+  e: color("#2f5d3a"),
+};
+const catBody = [
+  "..o......o..........",
+  ".olo....olo.........",
+  ".opao..oapo.........",
+  ".olaaooaaao.........",
+  "olabaabaaaao........",
+  "olaaaaaaaaao........",
+  "oleeaaaeeaao........",
+  "olaeappaeaao........",
+  "owwwwpwwwwao........",
+  ".owwwwwwwwo.........",
+  "..ooaaaaaoooo.......",
+  "...olwwwaaaaabo.....",
+  "...olwwwaabaaabo....",
+  "...olwwaaabaaaabo...",
+  "...olwwaaaabaaabo...",
+  "...olaoaaaaaaaabo...",
+  "...olaolaoaaaaabo...",
+  "..owwowwoowwwabo....",
+  "..oooooooooooooo....",
+];
+const catTails: [number, number, string[]][] = [
+  [14, 9, ["...oo.", "..olao", "...oao", "...oao", "...oao", "..obo.", "ooabo.", "aabo..", "ooo..."]],
+  [14, 7, ["..oo..", ".olao.", ".olao.", "..oao.", "..oao.", "...oao", "...oao", "..obo.", "ooabo.", "aabo..", "ooo..."]],
+  [14, 11, ["......", "...ooo", "..olao", "..obo.", "ooabo.", "aabo..", "ooo..."]],
+];
+
+/** Frames: resting, blinking, tail up, tail down. */
+export const sittingCat: Sheet = animated(
+  21,
+  21,
+  4,
+  (grid, _night, frame) => {
+    const [x, y, tail] = catTails[frame === 2 ? 1 : frame === 3 ? 2 : 0]!;
+    grid.rows(x, y, tail, cat).rows(0, 1, catBody, cat);
+    if (frame === 1) grid.rows(2, 7, ["aa...aa", "oo...oo"], cat).rows(1, 7, ["la", "lo"], cat);
+    grid.shadow(9, 19, 9, 1.8);
+  },
+  { motion: "cat" },
+);
+
+const marvinColors = {
+  o: color("#3a2420"),
+  H: color("#a86a3c"),
+  h: color("#7d4828"),
+  d: color("#5a3120"),
+  s: color("#fbd0a6"),
+  S: color("#e0a378"),
+  r: color("#f0987c"),
+  e: color("#2c2530"),
+  w: color("#ffffff"),
+  T: color("#4fae72"),
+  t: color("#2f8656"),
+  u: color("#1f5f40"),
+  B: color("#5a76b8"),
+  b: color("#3f5590"),
+  k: color("#6b3f2a"),
+};
+const marvinHead = [
+  "....oooooooo....",
+  "..oohHHHHhhhoo..",
+  ".ohHHHHhhhhhhdo.",
+  ".ohHHhhhhhhhhdo.",
+  "ohHhhhhhhhhhhhdo",
+  "ohhhhshhhshhhddo",
+  "ohhsssshssssshdo",
+  "odhssssssssssddo",
+  ".odseesssseesdo.",
+  ".oSseesssseesSo.",
+  ".oSrsssssssrsSo.",
+  "..ossssSSssssSo.",
+  "...oSssssssSoo..",
+];
+const marvinBody = [
+  "...ooSSSSSSoo...",
+  "..oTTTtssttuuo..",
+  ".oTTTTttttttuuo.",
+  ".oTottttttttouo.",
+  ".osottttttttoso.",
+  ".oSouttttttuoSo.",
+  "..oobbbbbbbboo..",
+  "...oBbbbbbbbo...",
+  "...oBbbooBbbo...",
+  "...okkko.okkko..",
+  "...ooooo.ooooo..",
+];
+/** Seen from the right, walking to the right. */
+const marvinSideHead = [
+  "....oooooooo....",
+  "..oohHHHHHhhoo..",
+  ".ohhHHHHhhhhhho.",
+  ".ohhHHhhhhhhhho.",
+  "odhhhhhhhhhhhhho",
+  "odhhhhhhhhshhhho",
+  "oddhhhhhhsssshho",
+  "oddhhhSshssssso.",
+  ".oddhhSSsssseeso",
+  ".odddhsssssseeso",
+  "..oddSssssssrsso",
+  "...oSsssssssSSo.",
+  "....oSSsssssoo..",
+];
+const marvinSideBody = [
+  "....ooSSSSooo...",
+  "...oTTttttttuo..",
+  "...oTTttttttuo..",
+];
+const marvinSteps: string[][] = [
+  ["...oTtoTtttttuo.", "..osottttttotso.", "..oSoutttttuoSo.", "...obbbbbbbbo...", "..oBbbbbobbbbo..", ".oBbbbo..obbbbo.", "okkko.....okkko.", ".oooo.....ooooo."],
+  ["...oTtTtttttuo..", "...ottTttttuuo..", "...ouossttuuo...", "...obooobbbbo...", "....oBbbbbbo....", "....oBbbbbbo....", "....okkkokko....", "....oooooooo...."],
+  ["...oTttttTtttuo.", "..osotttttottso.", "..oSouttttuoSo..", "...oBbbbbbbbo...", "..obbbbobBbbbo..", ".obbbbo..oBbbbo.", "okkko.....okkko.", ".oooo.....ooooo."],
+  ["...oTttttTttuo..", "...ottttttTuuo..", "...outtttossuo..", "...obbbbbooobo..", "....obbbbBbo....", "....obbbbBbo....", "....okkokkko....", "....oooooooo...."],
+];
+
+/** Frames: standing, breathing in, blinking. */
+export const marvinIdle: Sheet = animated(
+  16,
+  26,
+  3,
+  (grid, _night, frame) => {
+    const lift = frame === 1 ? 0 : 1;
+    grid.rows(0, 13, [marvinBody[0]!, ...marvinBody], marvinColors).rows(0, lift, marvinHead, marvinColors);
+    if (frame === 2) grid.rows(4, lift + 8, ["ss....ss", "oo....oo"], marvinColors);
+    grid.shadow(8, 24.4, 8, 1.6);
+  },
+  { motion: "marvin" },
+);
+
+export const marvinWalk: Sheet = animated(
+  16,
+  26,
+  4,
+  (grid, _night, frame) => {
+    const lift = frame % 2 ? 0 : 1;
+    grid.rows(0, 17, marvinSteps[frame]!, marvinColors).rows(0, 13, [marvinSideBody[0]!, ...marvinSideBody], marvinColors).rows(0, lift, marvinSideHead, marvinColors);
+    grid.shadow(8, 24.4, 8, 1.6);
+  },
+  { motion: "walk" },
+);
+
+export const smoke: Sheet = still(9, 9, (grid) => {
+  grid.ellipse(4, 4, 4, 4, color("#ffffff", 9)).ellipse(5, 5, 2.6, 2.6, color("#e4e0ee", 9)).ellipse(3, 3, 2, 2, color("#ffffff", 13));
+});
+
+export const petals: Sheet[] = [
+  still(4, 4, (grid) => grid.rows(0, 0, [".aa.", "aabb", "abbc", ".bc."], { a: color("#ffe3ea"), b: color("#ffb3c9"), c: color("#ea7fa3") })),
+  still(3, 3, (grid) => grid.rows(0, 0, ["ab.", "bbc", ".c."], { a: color("#fff0f3"), b: color("#ffc4d4"), c: color("#f295b2") })),
+];
+
+const starRows = [["..a..", "..b..", "abbba", "..b..", "..a.."], [".a.", "aba", ".a."], ["b"]];
+export const stars: Sheet[] = starRows.map((rows) =>
+  still(rows[0]!.length, rows.length, (grid) => grid.rows(0, 0, rows, { a: glow("#fff1b8", 9), b: glow("#fffbe6") })),
+);
+
+export const firefly: Sheet = still(9, 9, (grid) => {
+  grid.ellipse(4, 4, 4, 4, glow("#d8f06a", 3)).ellipse(4, 4, 2.3, 2.3, glow("#e8f77c", 6)).rect(4, 4, 1, 1, glow("#ffffd0")).set(3, 4, glow("#f6ff9a")).set(4, 3, glow("#f6ff9a"));
+});
+
+/** Light around a lamp or window: rings instead of a soft gradient. */
+export function lightHalo(r: number): Sheet {
+  return still(r * 2 + 1, r * 2 + 1, (grid) => {
+    [1, 0.72, 0.45].forEach((part, i) => {
+      grid.ellipse(r, r, r * part, r * part, (x, y) => ((x + y) % 2 && Math.hypot(x - r, y - r) > r * (part - 0.12) ? 0 : glow("#ffd36b", 2 + i)));
+    });
+  });
+}
+
+/** The shadow of a cloud that passes over the ground. */
+export const cloudShadow: Sheet = still(64, 26, (grid) => {
+  const tone = color("#25304a", 2);
+  grid.ellipse(20, 15, 19, 8, tone).ellipse(42, 14, 20, 9, tone).ellipse(31, 9, 15, 8, tone);
+});
+
+export const moon: Sheet = still(20, 20, (grid) => {
+  grid.ellipse(10, 10, 9, 9, (x, y) => (x + y > 24 ? glow("#e6d29a") : glow("#fff3c4")));
+  grid.ellipse(7, 8, 1.5, 1.5, glow("#e6d29a")).ellipse(12, 13, 2, 1.5, glow("#d6bd85")).ellipse(13, 6, 1, 1, glow("#e6d29a"));
+});

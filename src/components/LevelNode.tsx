@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Lock } from "lucide-react";
 import type { Access } from "@/lib/path";
 import { PixelSprite } from "./pixel-art/PixelSprite";
-import { avatar } from "./pixel-art/sprites";
+import { star } from "./pixel-art/sprites";
 
 interface Props {
   day: number;
@@ -47,13 +47,13 @@ export function LevelNode({ day, title, access, completed, current, onSelect }: 
           {completed ? (
             <Check size={30} strokeWidth={4} aria-hidden />
           ) : current ? (
-            <PixelSprite sprite={avatar} size={36} />
+            <PixelSprite sprite={star} size={36} />
           ) : (
             <Lock size={24} strokeWidth={3} aria-hidden />
           )}
         </button>
       </motion.div>
-      <span aria-hidden className="mt-1.5 bg-paper px-1.5 text-sm font-extrabold">{`Tag ${day}`}</span>
+      <span aria-hidden className="mt-1.5 bg-paper px-1.5 text-sm font-extrabold dark:bg-[#2d2850] dark:text-parchment">{`Tag ${day}`}</span>
     </div>
   );
 }
