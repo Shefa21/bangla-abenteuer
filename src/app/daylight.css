@@ -17,6 +17,12 @@
   /* How strongly finished levels shine */
   --lantern-glow: 0.35;
 
+  --sky-title: #5a3318;
+  --sky-title-soft: #6d4326;
+  --sky-title-edge: #fff8e8;
+  --sky-title-drop: #fff8e8;
+  --sky-title-haze: #fff6e266;
+
   /* The clouds of the welcome screen; see pixel-art/clouds.ts */
   --cloud-rim: #f0dcc3;
   --cloud-edge: #e6bf98;
@@ -46,6 +52,12 @@
   --node-edge: #141019;
   --node-glow: #ffc655;
   --lantern-glow: 0.8;
+
+  --sky-title: #ffd784;
+  --sky-title-soft: #f5e6c8;
+  --sky-title-edge: #17132f;
+  --sky-title-drop: #0d0a1e;
+  --sky-title-haze: #14122e59;
 
   --cloud-rim: #d3d6fb;
   --cloud-edge: #34305c;
@@ -99,6 +111,19 @@
   --tile-dark: #2d2836;
   --tile-side: #211c29;
   --padlock: #857c96;
+}
+
+/* The greeting: hard pixel edges around the letters, and a haze that fades out above and below. */
+.sky-title {
+  background: linear-gradient(transparent, var(--sky-title-haze) 35% 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 18% 82%, transparent);
+  color: var(--sky-title);
+  text-shadow: 2px 0 var(--sky-title-edge), -2px 0 var(--sky-title-edge), 0 2px var(--sky-title-edge), 0 -2px var(--sky-title-edge), 2px 2px var(--sky-title-edge),
+    -2px 2px var(--sky-title-edge), 2px -2px var(--sky-title-edge), -2px -2px var(--sky-title-edge), 0 4px var(--sky-title-drop);
+}
+.sky-title p {
+  color: var(--sky-title-soft);
+  text-shadow: 1px 0 var(--sky-title-edge), -1px 0 var(--sky-title-edge), 0 1px var(--sky-title-edge), 0 -1px var(--sky-title-edge), 0 2px var(--sky-title-drop);
 }
 
 /* Clouds further away */

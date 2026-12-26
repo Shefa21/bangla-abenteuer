@@ -7,7 +7,7 @@ import { cloud, moon, stars } from "../pixel-art/shared";
 import { SKY_HEIGHT, drawSky, skyTop } from "../pixel-art/sky";
 import { SheetSprite, paintCanvas } from "./SheetSprite";
 
-/** The sky above the first chapter; the banner sits in it. */
+/** The sky above the first chapter; the greeting floats in it. */
 export function Sky({ size, night, children }: { size: MapSize; night: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const { width, scale, wide } = size;
@@ -60,7 +60,8 @@ export function Sky({ size, night, children }: { size: MapSize; night: boolean; 
           );
         })}
       </div>
-      <div className="relative mx-auto max-w-[480px]" style={{ paddingBottom: 30 * scale }}>
+      {/* Leaves the mountains free */}
+      <div className="relative mx-auto max-w-[640px]" style={{ paddingBottom: 52 * scale }}>
         {children}
       </div>
     </div>

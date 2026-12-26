@@ -9,17 +9,18 @@ import { currentLevel, getAccess, type Access } from "@/lib/path";
 import { useProgress, type Progress } from "@/lib/progress";
 import { useNight } from "@/lib/use-night";
 import { AccessDialog } from "./AccessDialog";
-import { Banner } from "./Banner";
 import { ChapterSection } from "./ChapterSection";
 import { Loading } from "./Loading";
 import { groundColor } from "./pixel-art/ground";
+import { Greeting } from "./world/Greeting";
 import { LearnerAvatar } from "./world/LearnerAvatar";
 import { Sky } from "./world/Sky";
 
 export function LevelMap() {
   const progress = useProgress();
   if (!progress) return <Loading />;
-  return <LoadedMap progress={progress} />;
+  // Progress from another device can arrive while the map is open. Then it opens again at the right level.
+  return <LoadedMap key={currentLevel(progress.stars)} progress={progress} />;
 }
 
 /** The width before the first measurement: the whole page on desktop, a phone column below. A tab in the background can be 0 wide. */
@@ -37,11 +38,14 @@ function chaptersAround(level: number): { from: number; to: number } {
   };
 }
 
-/** Puts the level in the middle of the screen. */
+/** Room for a level with its name and for the navigation at the bottom. */
+const BELOW_LEVEL = 150;
+
+/** Puts the level in the middle of the screen. Close to the start, the sky with the greeting stays visible instead. */
 function scrollToLevel(map: HTMLElement, level: number) {
-  const top = map.getBoundingClientRect().top + window.scrollY + nodeY(level) - window.innerHeight / 2;
-  // Close to the start the whole banner stays visible.
-  window.scrollTo(0, top < 60 ? 0 : top);
+  const place = map.getBoundingClientRect().top + window.scrollY + nodeY(level);
+  const top = place - window.innerHeight / 2;
+  window.scrollTo(0, top < 60 || place + BELOW_LEVEL < window.innerHeight ? 0 : top);
 }
 
 function LoadedMap({ progress }: { progress: Progress }) {
@@ -108,7 +112,7 @@ function LoadedMap({ progress }: { progress: Progress }) {
   return (
     <>
       <Sky size={size} night={night}>
-        <Banner name={progress.name} />
+        <Greeting name={progress.name} />
       </Sky>
       <div ref={mapRef} data-world className="world relative">
         {chapters.map((chapter, index) => (
