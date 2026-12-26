@@ -83,6 +83,7 @@ A script generates a list of the existing audio files before each build, so the 
 ## 7. The learner's name
 
 - On the first visit a welcome screen asks for the name, before anything else. It is saved with the progress on the device and can be changed above the map.
+- The welcome screen lies in front of the map, between pixel clouds: cream and peach by day, lavender with stars at night. After "Los geht’s!" a short chime plays, the clouds part and the map is free. The chime can be muted there. With reduced motion everything only fades. It never comes back once a name is saved.
 - Level data writes `{name}` wherever the name belongs, in the phonetics, the Bangla and the German. The app fills it in (`src/lib/personal.ts`). It appears in Latin letters everywhere, because a name cannot be put into Bangla script reliably.
 - Names keep only letters, spaces, hyphens and apostrophes, up to 20 characters. A name of several words counts as one word in exercises.
 - In dialogues the learner's own lines are labelled "Du".

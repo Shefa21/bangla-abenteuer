@@ -16,6 +16,22 @@
   --node-glow: #ffd97a;
   /* How strongly finished levels shine */
   --lantern-glow: 0.35;
+
+  /* The clouds of the welcome screen; see pixel-art/clouds.ts */
+  --cloud-rim: #f0dcc3;
+  --cloud-edge: #e6bf98;
+  --cloud-light: #ffffff;
+  --cloud: #fffaf0;
+  --cloud-shade: #fdeedd;
+  --cloud-belly: #ffe2c6;
+  --cloud-belly-dark: #fbcda4;
+  --cloud-pixel: 4px;
+  --veil: #fbf1dc59;
+}
+@media (min-width: 64rem) {
+  :root {
+    --cloud-pixel: 7px;
+  }
 }
 
 [data-time="night"] {
@@ -30,6 +46,15 @@
   --node-edge: #141019;
   --node-glow: #ffc655;
   --lantern-glow: 0.8;
+
+  --cloud-rim: #d3d6fb;
+  --cloud-edge: #34305c;
+  --cloud-light: #a9a6d6;
+  --cloud: #837fb8;
+  --cloud-shade: #67639c;
+  --cloud-belly: #534f86;
+  --cloud-belly-dark: #413d6e;
+  --veil: #15132f80;
 }
 
 /* The tiles under the levels; see pixel-art/tiles.ts. */
@@ -74,6 +99,49 @@
   --tile-dark: #2d2836;
   --tile-side: #211c29;
   --padlock: #857c96;
+}
+
+/* Clouds further away */
+.cloud-back {
+  --cloud-rim: #f3d9c4;
+  --cloud-edge: #e3b795;
+  --cloud-light: #fff3e4;
+  --cloud: #ffe9d6;
+  --cloud-shade: #fbdcc6;
+  --cloud-belly: #f9cfb2;
+  --cloud-belly-dark: #f2bb97;
+}
+[data-time="night"] .cloud-back {
+  --cloud-rim: #8f8dbd;
+  --cloud-edge: #262247;
+  --cloud-light: #6f6ca3;
+  --cloud: #5a5689;
+  --cloud-shade: #494576;
+  --cloud-belly: #3b3763;
+  --cloud-belly-dark: #302c53;
+}
+
+/* A thick green button that hops once when the name is there. */
+.start-button:enabled {
+  background: var(--color-emerald);
+  color: white;
+  box-shadow: inset 0 4px #6cc48c, inset 0 -5px #1f5737, 4px 4px 0 var(--color-ink);
+  animation: ready 0.45s ease-out;
+}
+.start-button:enabled:hover {
+  background: #37935d;
+}
+.start-button:enabled:active {
+  box-shadow: inset 0 4px #1f5737;
+}
+@keyframes ready {
+  40% { transform: translateY(-7px); }
+  75% { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-button:enabled {
+    animation: none;
+  }
 }
 
 .glow {

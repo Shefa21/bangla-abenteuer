@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Nunito, Press_Start_2P } from "next/font/google";
 import { Daylight } from "@/components/Daylight";
 import { Motion } from "@/components/Motion";
-import { Welcome } from "@/components/Welcome";
+import { Welcome } from "@/components/welcome/Welcome";
 import { appConfig } from "@/config/app";
 import "./globals.css";
 
