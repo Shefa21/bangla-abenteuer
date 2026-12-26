@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 import { appConfig } from "@/config/app";
 import { useAccount } from "@/lib/account";
 import { playStartChime } from "@/lib/chime";
+import { isOfferDue } from "@/lib/install";
 import { useNight } from "@/lib/use-night";
 import { AccountForm } from "../account/AccountForm";
+import { InstallStep } from "../install/InstallOffer";
 import { LegalLinks } from "../legal/LegalLinks";
 import { NameForm } from "../NameForm";
 import { PixelDialog } from "../PixelDialog";
@@ -28,6 +30,7 @@ export function CloudIntro({ leaving, onGone }: Props) {
   const [muted, setMuted] = useState(false);
   const account = useAccount();
   const [signingIn, setSigningIn] = useState(false);
+  const [offering, setOffering] = useState(isOfferDue);
   // Just signed in: the name arrives with the progress.
   const waiting = !leaving && account.status === "on" && account.saving === "saving";
 
@@ -80,6 +83,8 @@ export function CloudIntro({ leaving, onGone }: Props) {
               <p role="status" className="py-10 text-lg">
                 Einen Moment, dein Konto wird geöffnet …
               </p>
+            ) : offering ? (
+              <InstallStep onDone={() => setOffering(false)} />
             ) : (
               <>
                 <p className="text-lg text-balance">Wie heißt du? Mit deinem Namen stellst du dich hier bald auf Bangla vor.</p>

@@ -45,7 +45,7 @@ export function SettingsPage() {
 
       {installState && (
         <Card title="App installieren">
-          <InstallPanel state={installState} signedIn={signedIn} />
+          <InstallPanel state={installState} progress={signedIn ? "account" : "device"} />
         </Card>
       )}
 

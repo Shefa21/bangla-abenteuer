@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { addDays, isDateKey, toDateKey } from "./date";
 
 /**
  * installed: runs as an app. ready: the browser can install it with one tap.
@@ -59,6 +60,34 @@ export function useInstallState(): InstallState | null {
     readState,
     () => null,
   );
+}
+
+/** Only for this device, so it is not part of the progress that an account copies to other devices. */
+const ANSWER_KEY = "bangla-abenteuer-installieren";
+const ASK_AGAIN_AFTER = 3;
+
+/** Whether to ask now. Never where it is not possible, like in Firefox on a computer. */
+export function isOfferDue(): boolean {
+  const state = readState();
+  if (state === "installed") return false;
+  if (state === "manual" && !("onbeforeinstallprompt" in window) && !/Android/.test(navigator.userAgent)) return false;
+  try {
+    const answer = window.localStorage.getItem(ANSWER_KEY);
+    if (answer === "never") return false;
+    return !answer || !isDateKey(answer) || toDateKey(new Date()) >= addDays(answer, ASK_AGAIN_AFTER);
+  } catch {
+    // Without storage the question would come back every time.
+    return false;
+  }
+}
+
+/** "later" asks again in a few days. */
+export function answerOffer(answer: "later" | "never") {
+  try {
+    window.localStorage.setItem(ANSWER_KEY, answer === "never" ? answer : toDateKey(new Date()));
+  } catch {
+    // isOfferDue() does not ask without storage.
+  }
 }
 
 /** Shows the browser's own question. It can only be asked once per offer. */

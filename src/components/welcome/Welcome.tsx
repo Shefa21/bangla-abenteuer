@@ -2,7 +2,9 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
+import { InstallReminder } from "../install/InstallOffer";
 import { CloudIntro } from "./CloudIntro";
 
 /** Everybody can read these without telling a name first. */
@@ -12,6 +14,7 @@ const OPEN_PAGES = ["/datenschutz", "/impressum"];
 export function Welcome({ children }: { children: ReactNode }) {
   const progress = useProgress();
   const router = useRouter();
+  const signedIn = useAccount().status === "on";
   const path = usePathname();
   const onMap = path === "/";
   const open = OPEN_PAGES.includes(path);
@@ -35,6 +38,7 @@ export function Welcome({ children }: { children: ReactNode }) {
     <>
       <div inert={asking}>{(!asking || onMap) && children}</div>
       {(asking || leaving) && <CloudIntro leaving={leaving} onGone={finish} />}
+      {progress?.name && !leaving && onMap && <InstallReminder signedIn={signedIn} />}
     </>
   );
 }

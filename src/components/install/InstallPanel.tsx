@@ -3,8 +3,20 @@
 import { Download, Share } from "lucide-react";
 import { install, type InstallState } from "@/lib/install";
 
+interface Props {
+  state: InstallState;
+  /** Where the progress is. An installed app on an iPhone starts empty. */
+  progress: "none" | "device" | "account";
+}
+
+const iosHints: Record<Props["progress"], string> = {
+  none: "Öffne danach die neue App und fang dort an.",
+  account: "Melde dich danach in der neuen App mit deinem Konto an, dann ist dein Fortschritt auch dort.",
+  device: "Die neue App fängt leer an. Leg vorher in den Optionen ein Konto an und melde dich dann dort an, damit dein Fortschritt mitkommt.",
+};
+
 /** How to put the app on this device. */
-export function InstallPanel({ state, signedIn }: { state: InstallState; signedIn: boolean }) {
+export function InstallPanel({ state, progress }: Props) {
   if (state === "installed") return <p className="text-base">Die App ist auf diesem Gerät. Sie funktioniert auch ohne Internet.</p>;
   return (
     <>
@@ -29,9 +41,7 @@ export function InstallPanel({ state, signedIn }: { state: InstallState; signedI
             </li>
           </ol>
           <p className="border-[3px] border-dashed border-ink bg-parchment px-3 py-2 text-base">
-            {signedIn
-              ? "Melde dich danach in der neuen App mit deinem Konto an, dann ist dein Fortschritt auch dort."
-              : "Die neue App fängt leer an. Leg vorher ein Konto an und melde dich dann dort an, damit dein Fortschritt mitkommt."}
+            {iosHints[progress]}
           </p>
         </>
       )}
