@@ -11,7 +11,7 @@ import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
 import { PixelDialog } from "../PixelDialog";
 
-const dayTimes = { auto: "Automatisch", day: "Tag", night: "Nacht" };
+const dayTimes = { auto: "Auto", day: "Tag", night: "Nacht" };
 const speeds = { normal: "Normal", slow: "Langsam" };
 const scripts = { on: "Anzeigen", off: "Verstecken" };
 
@@ -41,7 +41,7 @@ export function SettingsPage() {
 
       <Card title="Tag und Nacht">
         <Choices label="Tag und Nacht" options={dayTimes} value={progress.dayTime} onChange={(dayTime) => changeSettings({ dayTime })} />
-        <p className="text-base">Automatisch heißt: Die Karte wird dunkel, wenn bei dir die Sonne untergeht.</p>
+        <p className="text-base">Auto heißt: Die Karte wird dunkel, wenn bei dir die Sonne untergeht.</p>
       </Card>
 
       <Card title="Bangla-Schrift">

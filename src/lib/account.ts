@@ -2,14 +2,12 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import { supabaseConfig } from "@/config/supabase";
 import { same } from "./merge";
-import { cleanName } from "./personal";
-import { forgetProgress, onProgressChange, parseProgress, readProgress, replaceProgress, setName, type Progress } from "./progress";
+import { forgetProgress, onProgressChange, parseProgress, readProgress, replaceProgress, type Progress } from "./progress";
 import { sync, type Local, type Remote } from "./sync";
 
 export type AccountState =
-  | { status: "off"; problem?: "cancelled" | "failed" | "expired" }
-  /** Coming back from Google, until the progress is here. */
-  | { status: "connecting" }
+  /** Expired: this device belongs to an account, but nobody is signed in any more. */
+  | { status: "off"; expired?: boolean }
   | { status: "on"; email: string; saving: "saving" | "saved" | "offline" | "failed" };
 
 const LINK_KEY = "bangla-abenteuer-konto";
@@ -69,25 +67,39 @@ let client: Promise<SupabaseClient> | null = null;
 /** Only loaded for learners who use an account. Nobody else ever contacts Supabase. */
 function getClient(): Promise<SupabaseClient> {
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
-    createClient(supabaseConfig.url, supabaseConfig.key, { auth: { flowType: "pkce", detectSessionInUrl: false } }),
+    createClient(supabaseConfig.url, supabaseConfig.key, { auth: { detectSessionInUrl: false } }),
   );
   // After a failed download the next try starts again.
   client.catch(() => (client = null));
   return client;
 }
 
-/** Leaves the page for Google and comes back to `path`. */
-export async function signIn(path: "/" | "/optionen") {
-  setState({ status: "connecting" });
+export type SignInProblem = "invalid" | "exists" | "weak" | "email" | "tooMany" | "offline" | "failed";
+
+const problems: Record<string, SignInProblem> = {
+  invalid_credentials: "invalid",
+  user_already_exists: "exists",
+  email_exists: "exists",
+  weak_password: "weak",
+  email_address_invalid: "email",
+  validation_failed: "email",
+  over_request_rate_limit: "tooMany",
+  AuthRetryableFetchError: "offline",
+};
+
+/** Opens an account, or creates a new one. Resolves to what went wrong, or null once the progress is here. */
+export async function signIn(kind: "existing" | "new", email: string, password: string): Promise<SignInProblem | null> {
   try {
     const { auth } = await getClient();
-    const { error } = await auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + path, queryParams: { prompt: "select_account" } },
-    });
-    if (error) throw error;
+    const credentials = { email: email.trim(), password };
+    const { data, error } = await (kind === "new" ? auth.signUp(credentials) : auth.signInWithPassword(credentials));
+    if (error) return problems[error.code ?? ""] ?? problems[error.name] ?? "failed";
+    // Without a session, Supabase still waits for a confirmed email address.
+    if (!data.session) return "failed";
+    await connect(data.session.user, kind === "new");
+    return null;
   } catch {
-    setState({ status: "off", problem: "failed" });
+    return navigator.onLine ? "failed" : "offline";
   }
 }
 
@@ -97,30 +109,7 @@ let started = false;
 export function startAccount() {
   if (started) return;
   started = true;
-  // Going back from Google restores the page as it was, still waiting.
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted && state.status === "connecting") setState(off);
-  });
-
-  const params = new URLSearchParams(window.location.search);
-  const code = params.get("code");
-  const refused = params.get("error");
-  if (code || refused) window.history.replaceState(window.history.state, "", window.location.pathname);
-  if (refused) setState({ status: "off", problem: refused === "access_denied" ? "cancelled" : "failed" });
-  if (code) void finishSignIn(code);
-  else if (readLink()) void resume();
-}
-
-async function finishSignIn(code: string) {
-  setState({ status: "connecting" });
-  try {
-    const { auth } = await getClient();
-    const { data, error } = await auth.exchangeCodeForSession(code);
-    if (error) throw error;
-    await connect(data.user);
-  } catch {
-    setState({ status: "off", problem: "failed" });
-  }
+  if (readLink()) void resume();
 }
 
 async function resume() {
@@ -133,7 +122,7 @@ async function resume() {
     if (data.session) return await connect(data.session.user);
     // Without internet the session is still there, it just cannot be renewed yet.
     if (error?.name === "AuthRetryableFetchError") throw error;
-    setState({ status: "off", problem: "expired" });
+    setState({ status: "off", expired: true });
   } catch {
     setState({ status: "on", email: link.email, saving: navigator.onLine ? "failed" : "offline" });
     window.addEventListener("online", () => void resume(), { once: true });
@@ -142,24 +131,19 @@ async function resume() {
 
 let userId: string | null = null;
 
-async function connect(user: User) {
+async function connect(user: User, isNewAccount = false) {
   const email = user.email ?? "";
   const link = readLink();
   if (link?.userId !== user.id) {
     // Somebody else has used this device: their progress must not end up in this account.
-    if (link && link.email !== email) forgetProgress({ backup: true });
+    // A new account is empty, so it always starts with what is here.
+    if (link && link.email !== email && !isNewAccount) forgetProgress({ backup: true });
     writeLink({ userId: user.id, email, base: null });
   }
   const isNew = userId === null;
   userId = user.id;
   if (isNew) watch();
   await save();
-  // The very first visit started with Google: the name comes from there.
-  if (!readProgress().name) {
-    const { given_name, full_name, name } = user.user_metadata as Record<string, unknown>;
-    const known = [given_name, full_name, name].find((value) => typeof value === "string") as string | undefined;
-    setName(known?.trim().split(/\s+/)[0] ?? "");
-  }
 }
 
 /** One quick try each: the learner should not have to wait, and save() comes back later by itself. */
@@ -247,7 +231,7 @@ function watch() {
       if (event !== "SIGNED_OUT" || !userId) return;
       userId = null;
       // Without a link another tab has signed out on purpose.
-      setState(readLink() ? { status: "off", problem: "expired" } : off);
+      setState(readLink() ? { status: "off", expired: true } : off);
     }),
   );
 }

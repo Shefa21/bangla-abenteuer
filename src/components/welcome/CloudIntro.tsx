@@ -4,11 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { appConfig } from "@/config/app";
-import { signIn, useAccount } from "@/lib/account";
+import { useAccount } from "@/lib/account";
 import { playStartChime } from "@/lib/chime";
 import { useNight } from "@/lib/use-night";
-import { SignInProblem } from "../account/SignInProblem";
+import { AccountForm } from "../account/AccountForm";
 import { NameForm } from "../NameForm";
+import { PixelDialog } from "../PixelDialog";
 import { Clouds, PARTING, TwinklingStars } from "./Clouds";
 
 const FADE = 0.35;
@@ -25,8 +26,9 @@ export function CloudIntro({ leaving, onGone }: Props) {
   const still = useReducedMotion() ?? false;
   const [muted, setMuted] = useState(false);
   const account = useAccount();
-  // Coming back from Google: the name arrives with the progress.
-  const waiting = !leaving && (account.status === "connecting" || (account.status === "on" && account.saving === "saving"));
+  const [signingIn, setSigningIn] = useState(false);
+  // Just signed in: the name arrives with the progress.
+  const waiting = !leaving && account.status === "on" && account.saving === "saving";
 
   useEffect(() => {
     if (!leaving) return;
@@ -88,15 +90,19 @@ export function CloudIntro({ leaving, onGone }: Props) {
                   }}
                 />
                 <p className="text-base text-muted">Dein Name wird nur auf diesem Gerät gespeichert.</p>
-                <div>
-                  <button type="button" onClick={() => void signIn("/")} className="min-h-11 px-3 text-base font-bold underline underline-offset-4">
+                {account.status === "off" && (
+                  <button type="button" onClick={() => setSigningIn(true)} className="min-h-11 px-3 text-base font-bold underline underline-offset-4">
                     Ich habe schon ein Konto
                   </button>
-                  {account.status === "off" && account.problem && <SignInProblem problem={account.problem} />}
-                </div>
+                )}
               </>
             )}
           </motion.section>
+          {signingIn && account.status === "off" && (
+            <PixelDialog title="Willkommen zurück!" closeLabel="Abbrechen" onClose={() => setSigningIn(false)}>
+              <AccountForm kind="existing" />
+            </PixelDialog>
+          )}
         </div>
       </div>
     </motion.div>

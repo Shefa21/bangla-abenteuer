@@ -87,7 +87,7 @@ A script generates a list of the existing audio files before each build, so the 
 - Level data writes `{name}` wherever the name belongs, in the phonetics, the Bangla and the German. The app fills it in (`src/lib/personal.ts`). It appears in Latin letters everywhere, because a name cannot be put into Bangla script reliably.
 - Names keep only letters, spaces, hyphens and apostrophes, up to 20 characters. A name of several words counts as one word in exercises.
 - In dialogues the learner's own lines are labelled "Du".
-- Whoever starts with "Ich habe schon ein Konto" gets the name from the account, or on the first visit from Google.
+- Whoever starts with "Ich habe schon ein Konto" gets the name from the account.
 - The app name and tagline are in `src/config/app.ts`.
 
 ## 8. The path (`Pfad`)
@@ -196,7 +196,7 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 
 ## 11. Settings (`Optionen`)
 
-- Account: sign in with Google, sign out, delete the account
+- Account: email and password, sign in, sign out, delete the account
 - Name, day and night (automatic, day, night), Bangla script, speech speed
 - Save progress to a file, load it from a file, start again. Files are checked, and nothing is replaced without asking.
 
@@ -205,6 +205,7 @@ There are no games.
 ### Accounts (Supabase)
 
 - An account is optional. Without one, everything stays on the device and Supabase is never contacted.
+- Email and password, without a confirmation email. A forgotten password cannot be reset yet, because the app cannot send emails. Whoever is still signed in somewhere can delete the account there, keep the progress on the device, and create a new account.
 - `supabase/setup.sql` sets up the database. Its rules let everyone reach only their own row.
 - `src/lib/account.ts` handles signing in and when to sync, `src/lib/sync.ts` the steps, `src/lib/merge.ts` how two devices come together. Nothing learned on either device is lost; what was removed on one stays removed.
 - Signing out takes the progress off the device, but only once it is safe in the account. Deleting the account keeps the progress on the device.

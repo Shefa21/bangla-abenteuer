@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { deleteAccount, signIn, signOut, useAccount } from "@/lib/account";
+import { deleteAccount, signOut, useAccount } from "@/lib/account";
+import { Choices } from "../Choices";
 import { PixelDialog } from "../PixelDialog";
-import { SignInProblem } from "./SignInProblem";
+import { AccountForm } from "./AccountForm";
 
 const savingTexts = {
   saving: "Wird gesichert …",
@@ -12,29 +13,27 @@ const savingTexts = {
   failed: "Das Sichern klappt gerade nicht. Auf diesem Gerät ist alles da, wir versuchen es wieder.",
 };
 
+const kinds = { new: "Neues Konto", existing: "Anmelden" };
+
 const underlined = "min-h-11 text-base font-bold underline underline-offset-4";
 
 export function AccountPanel() {
   const account = useAccount();
+  const [kind, setKind] = useState<keyof typeof kinds | null>(null);
   const [asking, setAsking] = useState<"signOut" | "delete" | null>(null);
 
   if (account.status !== "on") {
-    const connecting = account.status === "connecting";
     return (
       <>
-        <p className="text-base">Mit einem Konto geht dein Fortschritt nicht verloren und ist auf allen deinen Geräten gleich.</p>
-        {account.status === "off" && account.problem && <SignInProblem problem={account.problem} />}
-        <button
-          type="button"
-          disabled={connecting}
-          onClick={() => void signIn("/optionen")}
-          className="pixel-button bg-emerald text-white disabled:bg-stone disabled:text-muted"
-        >
-          {connecting ? "Einen Moment …" : "Mit Google anmelden"}
-        </button>
+        <p className="text-base">
+          {account.expired
+            ? "Du bist nicht mehr angemeldet. Melde dich wieder an, damit alles gesichert wird."
+            : "Mit einem Konto geht dein Fortschritt nicht verloren und ist auf allen deinen Geräten gleich."}
+        </p>
+        <Choices label="Konto" options={kinds} value={kind ?? (account.expired ? "existing" : "new")} onChange={setKind} />
+        <AccountForm kind={kind ?? (account.expired ? "existing" : "new")} />
         <p className="text-sm text-muted">
-          Wir speichern dann deinen Namen, deine E-Mail-Adresse, dein Google-Profilbild und alles, was du in der App lernst und notierst. Unser Anbieter dafür ist Supabase. Du kannst
-          dein Konto jederzeit hier löschen.
+          Wir speichern dann deine E-Mail-Adresse und alles, was du in der App einträgst und lernst, bei unserem Anbieter Supabase. Du kannst dein Konto jederzeit hier löschen.
         </p>
       </>
     );
