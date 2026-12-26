@@ -20,7 +20,8 @@ export function isAnniversary(start: string, today: string): boolean {
   return isDateKey(start) && today.slice(5) === start.slice(5) && today.slice(0, 4) > start.slice(0, 4);
 }
 
-function subscribe(onChange: () => void) {
+/** Reports every half minute, and when the app comes back to the front. */
+export function subscribeToClock(onChange: () => void) {
   const timer = window.setInterval(onChange, 30_000);
   window.addEventListener("focus", onChange);
   document.addEventListener("visibilitychange", onChange);
@@ -33,5 +34,5 @@ function subscribe(onChange: () => void) {
 
 /** Today's date key. Updates at midnight, even while the app stays open. */
 export function useToday(): string {
-  return useSyncExternalStore(subscribe, () => toDateKey(new Date()), () => "");
+  return useSyncExternalStore(subscribeToClock, () => toDateKey(new Date()), () => "");
 }

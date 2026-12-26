@@ -2,6 +2,7 @@ import type { Chapter } from "@/data/chapters";
 import type { MapSize } from "@/lib/map-layout";
 import type { PlacedSprite } from "@/lib/scenery-layout";
 import { biomeArt, findSheet } from "../pixel-art/biomes";
+import { lookOf } from "../pixel-art/looks";
 import { lightHalo, smoke } from "../pixel-art/shared";
 import type { Sheet } from "../pixel-art/sheet";
 import { SheetSprite } from "./SheetSprite";
@@ -26,20 +27,31 @@ interface Props {
 
 export function Scenery({ chapter, items, size: { scale }, night }: Props) {
   const art = biomeArt(chapter.biome);
+  const look = lookOf(chapter);
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      {items.map(({ sprite, flip, left, top }, i) => {
+      {items.map(({ sprite, flip, drive, left, top }, i) => {
         const sheet = findSheet(art, sprite);
         const offset = (left % 37) / 10;
         const mirrored = (x: number) => (flip ? sheet.w - 1 - x : x);
         const shines = night || sheet.litByDay;
+        if (drive) {
+          const trip = { animationDuration: `${drive / (13 * scale) + 3}s`, animationDelay: `${-offset * 2}s` };
+          return (
+            <div key={i} className="drive absolute" style={{ left, top, ...trip, ["--to" as string]: `${drive}px` }}>
+              <div className="drive-turn" style={trip}>
+                <SheetSprite sheet={sheet} scale={scale} night={night} look={look} />
+              </div>
+            </div>
+          );
+        }
         return (
           <div key={i} className="absolute" style={{ left, top }}>
-            <SheetSprite sheet={sheet} scale={scale} night={night} flip={flip} offset={offset} />
+            <SheetSprite sheet={sheet} scale={scale} night={night} look={look} flip={flip} offset={offset} />
             {shines &&
               sheet.lights?.map(([x, y, r]) => (
                 <div
-                  key={x}
+                  key={`${x}-${y}`}
                   className="absolute"
                   style={{ left: (mirrored(x) - r) * scale, top: (y - r) * scale, opacity: night ? 1 : 0.55 }}
                 >

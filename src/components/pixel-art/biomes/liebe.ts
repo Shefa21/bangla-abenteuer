@@ -1,59 +1,8 @@
-import { Grid, color, darker, glow, hash, ramp, type Color } from "../grid";
+import { color, darker, hash } from "../grid";
+import { bark, flower, gold, grass, green, isHeart, lampString, pane, pink, plaster, roof, rose, smallHeart, sparkle, stone, sun, tiles, trunk, water, white, wood } from "../palette";
 import { animated, still, swaying } from "../sheet";
+import { bench, fence, flowerBed, lantern, leafTree, roseBush, stones } from "./common";
 import type { BiomeArt } from "./types";
-
-const pink = ramp("#ffe9ee #ffbfd1 #f38fb0 #c95f8b");
-const green = ramp("#cdea86 #8ecb60 #539f51 #337048");
-const rose = ramp("#ffa9b4 #ec5f7c #bf3659 #862543");
-const bark = ramp("#b98058 #925c3f #6d402f #4c2b25");
-const wood = ramp("#e8b67c #c98d54 #a0683c #744629");
-const plaster = ramp("#fff6df #fae3b8 #e3bf8c #bd9164");
-const stone = ramp("#e6e0d6 #c2bab4 #948d92 #696472");
-const roof = ramp("#ffa898 #e56f6d #bd4a57 #873345");
-const water = ramp("#d5f5f4 #8fd9e8 #5ab4d8 #3c86ba");
-const white = color("#fffaf0");
-const gold = color("#f7c548");
-
-/** Windows shine by themselves at night. */
-function pane(night: boolean): Color[] {
-  return night ? [glow("#fff2b0"), glow("#ffcf5c"), glow("#f2a03c")] : [color("#e4fbff"), color("#9adbea"), color("#64aecb")];
-}
-
-function isHeart(x: number, y: number): boolean {
-  const a = x * x + y * y - 1;
-  return a * a * a - x * x * y * y * y < 0;
-}
-
-function smallHeart(grid: Grid, x: number, y: number, tones: Color[]) {
-  grid.rows(x, y, ["ab.bc", "abbbc", ".bbc.", "..c.."], { a: tones[0]!, b: tones[1]!, c: tones[2]! });
-}
-
-function flower(grid: Grid, x: number, y: number, petal: Color, middle: Color = gold) {
-  grid.set(x, y - 1, petal).set(x - 1, y, petal).set(x + 1, y, petal).set(x, y + 1, petal).set(x, y, middle);
-}
-
-function trunk(grid: Grid, x: number, top: number, bottom: number, width: number) {
-  for (let y = top; y <= bottom; y++) {
-    const flare = Math.max(0, y - bottom + 3);
-    const half = width / 2 + flare * 0.7;
-    for (let px = Math.round(x - half); px < Math.round(x + half); px++) {
-      const across = (px - x + half) / (2 * half);
-      const groove = hash(px, y >> 2, 5) > 0.78 ? 1 : 0;
-      grid.set(px, y, bark[Math.min(3, (across < 0.25 ? 0 : across < 0.6 ? 1 : 2) + groove)]!);
-    }
-  }
-}
-
-/** Loose blossoms or leaves that catch the light or fall into shade. */
-function sparkle(grid: Grid, tones: Color[], bright: Color, seed: number) {
-  for (let y = 1; y < grid.h - 1; y++) {
-    for (let x = 1; x < grid.w - 1; x++) {
-      const here = grid.get(x, y);
-      if (here === tones[1] && hash(x, y, seed) > 0.94) grid.set(x, y, bright).set(x + 1, y, bright);
-      if (here === tones[2] && hash(x, y, seed) > 0.95) grid.set(x, y, tones[0]!);
-    }
-  }
-}
 
 const cherryTree = swaying(48, 50, 33, (grid) => {
   trunk(grid, 24, 28, 46, 7);
@@ -74,14 +23,6 @@ const youngCherry = swaying(30, 36, 23, (grid) => {
   balls.forEach(([x, y, r], i) => grid.puff(x, y, r, pink, i + 20, 0.85));
   sparkle(grid, pink, white, 8);
   grid.outline().shadow(15, 33, 11, 2.4);
-});
-
-const leafTree = swaying(36, 42, 28, (grid) => {
-  trunk(grid, 18, 24, 38, 5);
-  const balls: [number, number, number][] = [[18, 25, 7], [9, 23, 7], [27, 23, 7], [7, 15, 6.5], [29, 15, 6.5], [18, 17, 9], [13, 9, 7], [23, 8, 7]];
-  balls.forEach(([x, y, r], i) => grid.puff(x, y, r, green, i + 40, 0.86));
-  sparkle(grid, green, green[0]!, 5);
-  grid.outline().shadow(18, 38, 14, 3);
 });
 
 const cottage = still(
@@ -207,33 +148,6 @@ const mailbox = still(24, 34, (grid) => {
   grid.outline().shadow(12, 31.5, 10, 2);
 });
 
-const lantern = still(
-  18,
-  40,
-  (grid, night) => {
-    const glass = night ? pane(true) : [color("#fff6cf"), color("#ffe08a"), color("#f2bd5a")];
-    const iron = ramp("#7a7f9a #565a78 #3d3f5a");
-    grid.rect(8, 16, 3, 20, (x) => iron[x - 8]!).rect(6, 34, 7, 3, (_x, y) => iron[y === 34 ? 0 : 1]!).rect(7, 22, 5, 1, iron[0]!);
-    grid.rect(5, 6, 9, 9, (x, y) => (x === 5 || x === 13 ? iron[1]! : glass[x < 8 && y < 11 ? 0 : y > 12 ? 2 : 1]!)).rect(9, 6, 1, 9, iron[1]!);
-    grid.polygon([[9, 1], [10, 1], [16, 6], [3, 6]], (x) => iron[x < 9 ? 0 : 1]!).rect(4, 15, 11, 1, iron[2]!);
-    grid.line(4, 29, 13, 25, green[2]!, 2).line(5, 33, 13, 31, green[1]!, 2);
-    for (const [x, y] of [[4, 28], [11, 25], [7, 32], [12, 30]] as const) grid.rect(x, y, 2, 2, (px) => pink[px === x ? 1 : 2]!);
-    grid.outline().shadow(9.5, 36.5, 8, 2);
-  },
-  { lights: [[9, 10, 15]], litByDay: true },
-);
-
-const bench = still(38, 28, (grid) => {
-  for (const x of [5, 30]) grid.rect(x, 5, 3, 20, (px) => wood[px === x ? 2 : 3]!);
-  for (const y of [5, 10]) grid.rect(3, y, 32, 4, (x, py) => wood[py === y ? 0 : hash(x >> 2, py, 4) > 0.7 || py === y + 3 ? 2 : 1]!);
-  grid.rect(2, 16, 34, 5, (x, y) => wood[y === 16 ? 0 : y === 20 ? 3 : hash(x >> 2, y, 7) > 0.7 ? 2 : 1]!);
-  // Cushion, and a book left open
-  grid.rect(6, 9, 9, 8, (x, y) => rose[x + y < 17 ? 0 : y > 14 ? 2 : 1]!);
-  smallHeart(grid, 8, 11, [white, white, pink[1]!]);
-  grid.rows(21, 13, [".www.www.", "wllwwllww", "wwwwcwwww", "cccc.cccc"], { w: white, l: plaster[2]!, c: water[3]! });
-  grid.outline().shadow(19, 25, 17, 2.4);
-});
-
 const picnic = still(
   46,
   32,
@@ -258,38 +172,6 @@ const picnic = still(
   { steam: [30, 18] },
 );
 
-const roseBush = still(26, 20, (grid) => {
-  grid.puff(7, 12, 6, green, 1).puff(19, 12, 6, green, 2).puff(13, 9, 7.5, green, 3);
-  for (const [x, y] of [[6, 9], [12, 5], [18, 9], [9, 13], [15, 11], [21, 13], [3, 13]] as const) {
-    grid.rows(x - 1, y - 1, [".ab", "abb", "bc."], { a: rose[0]!, b: rose[1]!, c: rose[2]! });
-  }
-  grid.outline().shadow(13, 17, 12, 2);
-});
-
-const flowerBed = still(28, 16, (grid) => {
-  const petal = [rose, pink, [white, white, plaster[2]!, plaster[3]!], ramp("#fff0a0 #ffd24d #e59f2c #b5701f")];
-  for (let i = 0; i < 11; i++) {
-    const x = 3 + ((i * 7) % 23);
-    const y = 5 + Math.floor(hash(i, 2) * 5) + (i > 5 ? 2 : 0);
-    const tones = petal[i % petal.length]!;
-    grid.line(x, y, x, y + 4, green[2]!).set(x - 1, y + 3, green[1]!).set(x + 1, y + 2, green[1]!);
-    grid.rows(x - 1, y - 3, ["a.b", "abb", "bbc", ".c."], { a: tones[0]!, b: tones[1]!, c: tones[2]! });
-  }
-  grid.outline().shadow(14, 13, 13, 2);
-});
-
-const fence = still(32, 18, (grid) => {
-  grid.rect(0, 6, 32, 2, (_x, y) => plaster[y === 6 ? 0 : 2]!).rect(0, 11, 32, 2, (_x, y) => plaster[y === 11 ? 0 : 2]!);
-  for (let x = 2; x < 32; x += 6) grid.rect(x, 3, 3, 12, (px) => (px === x ? white : plaster[px === x + 1 ? 1 : 2]!)).set(x + 1, 2, white);
-  grid.outline().shadow(16, 15, 15, 1.4);
-});
-
-const stones = still(16, 11, (grid) => {
-  grid.puff(5, 6, 4.4, stone, 2, 0.75).puff(11, 7, 3.4, stone, 3, 0.7);
-  grid.set(4, 3, green[1]!).set(5, 3, green[2]!).set(6, 3, green[1]!);
-  grid.outline().shadow(8, 9, 7.5, 1.4);
-});
-
 const mushrooms = still(14, 14, (grid) => {
   grid.rect(5, 7, 3, 5, (x) => plaster[x - 5]!).rect(10, 9, 2, 3, plaster[1]!);
   grid.ellipse(6, 5, 4.5, 3, (x, y) => rose[x + y < 9 ? 0 : y > 5 ? 2 : 1]!).ellipse(10.5, 8, 2.4, 1.6, rose[1]!);
@@ -297,39 +179,119 @@ const mushrooms = still(14, 14, (grid) => {
   grid.outline().shadow(7, 12, 6, 1.3);
 });
 
-const grassGreen = ramp("#bfe07c #a5d06b #90c05f #76a854 #5b8f4a");
+/** An old cherry tree full of love letters, with a swing. */
+const letterTree = still(
+  66,
+  62,
+  (grid, night) => {
+    trunk(grid, 30, 32, 58, 11);
+    grid.line(29, 38, 13, 26, bark[1]!, 4).line(33, 37, 52, 25, bark[2]!, 4);
+    const balls: [number, number, number][] = [
+      [33, 33, 9], [17, 32, 9], [48, 31, 9], [9, 24, 8.5], [57, 24, 8.5], [22, 24, 11], [44, 23, 11],
+      [14, 15, 9], [52, 15, 9], [33, 20, 12], [24, 9, 8.5], [42, 9, 8.5], [33, 8, 8],
+    ];
+    balls.forEach(([x, y, r], i) => grid.puff(x, y, r, pink, i + 90, 0.84));
+    sparkle(grid, pink, white, 13);
+    // Swing
+    grid.line(46, 38, 46, 53, wood[0]!).line(57, 34, 57, 53, wood[0]!).rect(44, 53, 16, 3, (_x, y) => wood[y === 53 ? 0 : 2]!);
+    grid.rect(48, 49, 6, 4, (x) => rose[x < 51 ? 0 : 1]!);
+    // Letters and small lamps on strings
+    for (const [x, y] of [[8, 36], [18, 43], [38, 45]] as const) {
+      grid.line(x + 3, y - 6, x + 3, y, wood[1]!).rect(x, y, 8, 6, (px, py) => (px - x === py - y || x + 7 - px === py - y ? plaster[2]! : white)).rect(x + 3, y + 2, 2, 2, rose[1]!);
+    }
+    lampString(grid, 5, 28, 60, 27, 5, night, 8);
+    // Heart carved into the bark
+    smallHeart(grid, 27, 48, [rose[0]!, rose[1]!, rose[2]!]);
+    grid.outline().shadow(32, 58, 27, 3.4);
+    for (let i = 0; i < 22; i++) grid.set(6 + hash(i, 1) * 52, 55 + hash(i, 2) * 6, pink[1 + (i % 2)]!);
+  },
+  { lights: [[17, 32, 11], [33, 34, 12], [50, 31, 11]] },
+);
+
+/** A garden pavilion for two. */
+const pavilion = still(
+  62,
+  60,
+  (grid, night) => {
+    grid.rect(7, 50, 48, 6, (x, y) => stone[y === 50 ? 0 : (x + (y > 52 ? 4 : 0)) % 8 === 0 ? 3 : y === 55 ? 2 : 1]!);
+    grid.rect(24, 54, 14, 3, (_x, y) => stone[y === 54 ? 0 : 2]!);
+    // Bench with two cushions
+    grid.rect(17, 40, 28, 3, (_x, y) => wood[y === 40 ? 0 : 2]!).rect(19, 43, 2, 7, wood[2]!).rect(41, 43, 2, 7, wood[3]!).rect(17, 34, 28, 2, wood[1]!).rect(17, 37, 28, 1, wood[2]!);
+    grid.rect(21, 35, 8, 6, (x, y) => rose[x + y < 60 ? 0 : 1]!).rect(33, 35, 8, 6, (x, y) => sun[x + y < 72 ? 0 : 1]!);
+    for (const x of [9, 50]) grid.rect(x, 24, 4, 26, (px) => (px === x ? white : plaster[px === x + 3 ? 2 : 1]!)).rect(x - 1, 48, 6, 2, plaster[2]!);
+    grid.rect(9, 44, 8, 1, white).rect(45, 44, 8, 1, white);
+    for (const x of [14, 47]) grid.rect(x, 44, 1, 6, white);
+    // Round roof with a heart on top
+    tiles(grid, [[28, 8], [34, 8], [47, 15], [58, 26], [4, 26], [15, 15]], roof, 9);
+    for (let x = 4; x < 58; x++) grid.set(x, 26, plaster[1]!).set(x, 27, x % 6 < 3 ? plaster[1]! : 0).set(x, 28, x % 6 === 1 ? plaster[2]! : 0);
+    smallHeart(grid, 29, 3, rose);
+    lampString(grid, 11, 29, 51, 29, 4, night, 6);
+    for (const [x, y, r] of [[8, 47, 4], [11, 40, 3.5], [8, 33, 3], [54, 47, 4], [51, 41, 3], [54, 35, 3]] as const) grid.puff(x, y, r, green, x + y);
+    for (const [x, y] of [[7, 46], [11, 39], [8, 33], [54, 46], [51, 40], [55, 35]] as const) grid.rect(x, y, 2, 2, (px) => rose[px === x ? 0 : 1]!);
+    grid.outline().shadow(31, 56, 28, 3.2);
+  },
+  { lights: [[18, 33, 11], [31, 35, 13], [44, 33, 11]] },
+);
 
 export const liebe: BiomeArt = {
-  sprites: { cherryTree, youngCherry, leafTree, cottage, heartPond, heartBush, mailbox, lantern, bench, picnic, roseBush, flowerBed, fence, stones, mushrooms },
+  sprites: { cherryTree, youngCherry, leafTree, cottage, heartPond, heartBush, mailbox, letterTree, pavilion, lantern, bench, picnic, roseBush, flowerBed, fence, stones, mushrooms },
   ground: {
-    tones: grassGreen,
+    tones: grass,
     motifs: [
-      { weight: 9, rows: ["a..a", ".bab", ".bb."], colors: { a: grassGreen[0]!, b: grassGreen[4]! } },
-      { weight: 7, rows: ["b.b", ".b."], colors: { b: grassGreen[3]! } },
+      { weight: 9, rows: ["a..a", ".bab", ".bb."], colors: { a: grass[0]!, b: grass[4]! } },
+      { weight: 7, rows: ["b.b", ".b."], colors: { b: grass[3]! } },
       { weight: 4, rows: ["ab", ".b"], colors: { a: pink[0]!, b: pink[1]! } },
-      { weight: 3, rows: [".a.", "aga", ".a.", ".b."], colors: { a: white, g: gold, b: grassGreen[4]! } },
-      { weight: 2, rows: [".a.", "aga", ".a.", ".b."], colors: { a: pink[2]!, g: gold, b: grassGreen[4]! } },
+      { weight: 3, rows: [".a.", "aga", ".a.", ".b."], colors: { a: white, g: gold, b: grass[4]! } },
+      { weight: 2, rows: [".a.", "aga", ".a.", ".b."], colors: { a: pink[2]!, g: gold, b: grass[4]! } },
       { weight: 1, rows: [".ab.", "abbc", ".cc."], colors: { a: stone[0]!, b: stone[1]!, c: stone[2]! } },
     ],
     /** Drifts of fallen blossoms. */
     drift: [pink[0]!, pink[1]!, pink[2]!],
   },
   petals: true,
-  landmark: {
-    props: [
-      { sprite: "cottage", x: 0, y: 0 },
-      { sprite: "cherryTree", x: 38, y: -5 },
-      { sprite: "leafTree", x: -40, y: -10, optional: true },
-      { sprite: "mailbox", x: 26, y: 12, optional: true },
-      { sprite: "fence", x: -34, y: 7, optional: true },
-      { sprite: "fence", x: 56, y: 9, optional: true },
-      { sprite: "cat", x: -14, y: 14, optional: true },
-      { sprite: "flowerBed", x: 46, y: 18, optional: true },
-      { sprite: "roseBush", x: -36, y: 20, optional: true },
-      { sprite: "lantern", x: -54, y: 14, optional: true },
-      { sprite: "youngCherry", x: 72, y: 2, optional: true },
-    ],
-  },
+  landmarks: [
+    {
+      props: [
+        { sprite: "cottage", x: 0, y: 0 },
+        { sprite: "cherryTree", x: 38, y: -5 },
+        { sprite: "leafTree", x: -40, y: -10, optional: true },
+        { sprite: "mailbox", x: 26, y: 12, optional: true },
+        { sprite: "fence", x: -34, y: 7, optional: true },
+        { sprite: "fence", x: 56, y: 9, optional: true },
+        { sprite: "cat", x: -14, y: 14, optional: true },
+        { sprite: "flowerBed", x: 46, y: 18, optional: true },
+        { sprite: "roseBush", x: -36, y: 20, optional: true },
+        { sprite: "lantern", x: -54, y: 14, optional: true },
+        { sprite: "youngCherry", x: 72, y: 2, optional: true },
+      ],
+    },
+    {
+      props: [
+        { sprite: "letterTree", x: 0, y: 0 },
+        { sprite: "mailbox", x: 42, y: 4, optional: true },
+        { sprite: "cat", x: -34, y: 10, optional: true },
+        { sprite: "picnic", x: 2, y: 34, optional: true },
+        { sprite: "youngCherry", x: -56, y: 2, optional: true },
+        { sprite: "roseBush", x: 40, y: 24, optional: true },
+        { sprite: "leafTree", x: 68, y: -4, optional: true },
+        { sprite: "lantern", x: -40, y: 32, optional: true },
+      ],
+    },
+    {
+      props: [
+        { sprite: "pavilion", x: 0, y: 0 },
+        { sprite: "heartBush", x: -46, y: 4, optional: true },
+        { sprite: "heartBush", x: 46, y: 4, optional: true },
+        { sprite: "lantern", x: -26, y: 18, optional: true },
+        { sprite: "lantern", x: 26, y: 18, optional: true },
+        { sprite: "cat", x: 0, y: 24, optional: true },
+        { sprite: "flowerBed", x: -46, y: 22, optional: true },
+        { sprite: "flowerBed", x: 46, y: 22, optional: true },
+        { sprite: "cherryTree", x: 74, y: -6, optional: true },
+        { sprite: "cherryTree", x: -74, y: -6, optional: true },
+      ],
+    },
+  ],
   clusters: [
     {
       once: true,

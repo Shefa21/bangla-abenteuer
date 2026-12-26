@@ -1,7 +1,7 @@
 import { Grid, joinFrames } from "./grid";
 
 /** How a sprite moves; the matching CSS lives in world.css. */
-export type SheetMotion = "sway" | "cat" | "marvin" | "walk" | "flap" | "ripple";
+export type SheetMotion = "sway" | "cat" | "marvin" | "walk" | "flap" | "ripple" | "wave" | "roll" | "talk";
 
 export interface Sheet {
   w: number;
@@ -16,9 +16,11 @@ export interface Sheet {
   litByDay?: boolean;
   /** Where smoke or steam rises. */
   steam?: [x: number, y: number];
+  /** Has letters on it, so it is never mirrored. */
+  upright?: boolean;
 }
 
-type SheetOptions = Pick<Sheet, "motion" | "lights" | "litByDay" | "steam">;
+type SheetOptions = Pick<Sheet, "motion" | "lights" | "litByDay" | "steam" | "upright">;
 
 /** A sprite with one picture. */
 export function still(w: number, h: number, paint: (grid: Grid, night: boolean) => void, options: SheetOptions = {}): Sheet {

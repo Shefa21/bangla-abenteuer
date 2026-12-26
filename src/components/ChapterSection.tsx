@@ -45,6 +45,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
               access={getAccess(day, completed, today, limit)}
               completed={Boolean(completed[day])}
               current={day === next}
+              night={night}
               onSelect={onSelect}
             />
           </div>

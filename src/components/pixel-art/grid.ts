@@ -191,18 +191,19 @@ export function joinFrames(frames: Grid[]): Grid {
   return sheet;
 }
 
-/** The finished picture as RGBA bytes; at night everything turns moonlit blue. */
-export function toRgba(grid: Grid, night: boolean): Uint8ClampedArray<ArrayBuffer> {
+/** The finished picture as RGBA bytes, with some colours swapped; at night everything turns moonlit blue. */
+export function toRgba(grid: Grid, night: boolean, swap?: ReadonlyMap<Color, Color>): Uint8ClampedArray<ArrayBuffer> {
   const data = new Uint8ClampedArray(grid.pixels.length * 4);
-  grid.pixels.forEach((value, i) => {
-    if (!value) return;
+  grid.pixels.forEach((drawn, i) => {
+    if (!drawn) return;
+    const value = swap?.get(drawn) ?? drawn;
     const dark = night && !(value & GLOW);
     const r = (value >> 16) & 255;
     const g = (value >> 8) & 255;
     const b = value & 255;
     data[i * 4] = dark ? r * 0.36 + 8 : r;
     data[i * 4 + 1] = dark ? g * 0.41 + 14 : g;
-    data[i * 4 + 2] = dark ? b * 0.54 + 50 : b;
+    data[i * 4 + 2] = dark ? b * 0.46 + 52 : b;
     data[i * 4 + 3] = ((value >> 24) & 15) * 17;
   });
   return data;

@@ -3,6 +3,7 @@ import { TOTAL_LEVELS } from "@/data/course";
 import { CHAPTER_HEIGHT, nodeY, trailHalf, trailSlope, trailX, type MapSize } from "@/lib/map-layout";
 import { biomeArt } from "./biomes";
 import type { GroundStyle, Motif } from "./biomes/types";
+import { lookOf } from "./looks";
 import { Grid, color, hash, ramp, smoothNoise, type Color } from "./grid";
 
 /** Size of one ground tile; every tile holds at most one motif. */
@@ -12,9 +13,15 @@ const dirt = ramp("#d9b27c #c79a64 #a97b4c #7d5637");
 const cobbles = [ramp("#f7ead0 #e4cda4 #c3a679"), ramp("#efe2d3 #d3c1b0 #ad9a8c"), ramp("#fbe0c8 #e9c0a0 #c6967a")];
 const trailEdge = color("#5f4330");
 
-function styleOf(chapter: number): GroundStyle | null {
+/** The ground of a chapter and the colours of its season. */
+interface Surface {
+  style: GroundStyle;
+  swap: ReadonlyMap<Color, Color>;
+}
+
+function surfaceOf(chapter: number): Surface | null {
   const data = chapters[chapter];
-  return data ? biomeArt(data.biome).ground : null;
+  return data ? { style: biomeArt(data.biome).ground, swap: lookOf(data).swap } : null;
 }
 
 /** How far the border above a chapter is pushed up or down at this spot, so biomes interlock. */
@@ -22,8 +29,10 @@ function borderShift(x: number, y: number, border: number): number {
   return (smoothNoise(x, border, 23, 11) - 0.5) * 34 + (smoothNoise(x, y, 6, 12) - 0.5) * 14 + (hash(x, y, 13) - 0.5) * 9;
 }
 
-/** Soft patches of light and dark ground, with drifts of petals where the biome has them. */
-export function groundTone(x: number, y: number, { tones, drift }: GroundStyle): Color {
+/** Floor, or soft patches of light and dark ground, with drifts of petals where the biome has them. */
+export function groundTone(x: number, y: number, { tones, drift, floor }: GroundStyle): Color {
+  const paved = floor?.(x, y);
+  if (paved) return paved;
   if (drift) {
     const amount = smoothNoise(x, y, 30, 4) * 0.7 + smoothNoise(x, y, 8, 5) * 0.3;
     if (hash(x, y, 6) < (amount - 0.56) * 0.9) return drift[Math.floor(hash(x, y, 7) * drift.length)]!;
@@ -48,9 +57,9 @@ export function drawGround(chapter: number, size: MapSize): Grid {
   const top = chapter * h;
   const middle = Math.floor(w / 2);
   const grid = new Grid(w, h);
-  const [above, own, below] = [styleOf(chapter - 1), styleOf(chapter)!, styleOf(chapter + 1)];
+  const [above, own, below] = [surfaceOf(chapter - 1), surfaceOf(chapter)!, surfaceOf(chapter + 1)];
 
-  const styleAt = (x: number, y: number): GroundStyle => {
+  const surfaceAt = (x: number, y: number): Surface => {
     if (above && y < h / 2 && y < borderShift(x, top + y, chapter)) return above;
     if (below && y > h / 2 && y - h >= borderShift(x, top + y, chapter + 1)) return below;
     return own;
@@ -59,7 +68,9 @@ export function drawGround(chapter: number, size: MapSize): Grid {
   for (let y = 0; y < h; y++) {
     for (let px = 0; px < w; px++) {
       const x = px - middle;
-      grid.set(px, y, groundTone(x, top + y, styleAt(x, y)));
+      const { style, swap } = surfaceAt(x, y);
+      const tone = groundTone(x, top + y, style);
+      grid.set(px, y, swap.get(tone) ?? tone);
     }
   }
 
@@ -69,8 +80,11 @@ export function drawGround(chapter: number, size: MapSize): Grid {
       if (hash(tx, ty, 20) > 0.5) continue;
       const x = tx * TILE + Math.floor(hash(tx, ty, 21) * 5);
       const y = ty * TILE + Math.floor(hash(tx, ty, 22) * 5) - top;
-      const motif = pickMotif(styleAt(x, y).motifs, hash(tx, ty, 23));
-      grid.rows(x + middle, y, motif.rows, motif.colors);
+      const { style, swap } = surfaceAt(x, y);
+      const motif = pickMotif(style.motifs, hash(tx, ty, 23));
+      const [right, bottom] = [x + motif.rows[0]!.length - 1, y + top + motif.rows.length - 1];
+      if (style.floor && [style.floor(x, y + top), style.floor(right, y + top), style.floor(x, bottom), style.floor(right, bottom)].some(Boolean)) continue;
+      grid.rows(x + middle, y, motif.rows, Object.fromEntries(Object.entries(motif.colors).map(([key, tone]) => [key, swap.get(tone) ?? tone])));
     }
   }
 

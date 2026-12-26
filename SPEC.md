@@ -57,7 +57,7 @@ A script generates a list of the existing audio files before each build, so the 
 
 - Next.js (App Router), TypeScript (strict), Tailwind CSS
 - Framer Motion for card flips, node bounces and celebrations
-- Lucide React for simple UI icons, custom pixel SVGs for everything else
+- Lucide React for simple UI icons, pixel art drawn in code for everything else
 - `localStorage` for all progress, with a version number and safe handling of missing or damaged data
 - No backend, no login, no environment variables
 
@@ -69,7 +69,7 @@ A script generates a list of the existing audio files before each build, so the 
 - Fonts: Press Start 2P (short headings, buttons, XP), Nunito (German text and phonetics), Hind Siliguri (Bangla script). Check that ä, ö, ü and ß render.
 - Chunky 3-4px dark outlines and hard offset shadows such as `4px 4px 0 #2b211e`. No soft shadows, blurry gradients or generic rounded cards.
 - `image-rendering: pixelated` on pixel art.
-- Light mode: creamy parchment. Dark mode: twilight navy and plum.
+- By day: creamy parchment. By night: twilight navy and plum. The map follows the local time, see section 8.
 - Accents: terracotta, emerald, marigold, rose pink.
 - Bottom navigation: `Pfad`, `Üben`, `Spielen`, `Notizen`.
 - Top bar: streak, XP, sound toggle, settings.
@@ -83,16 +83,16 @@ Keep all personal text here: names, anniversary date, banner, welcome note, a sp
 
 **Structure**
 - 365 levels, `Tag 1` to `Tag 365`, on a vertically scrolling S-curve trail.
-- Chapters of 5 levels cycle through the 6 biomes, so days 1-30 cover every theme and the cycle repeats every 30 days. Chapters are defined in data and have a sticky header card.
+- Chapters of 5 levels cycle through the 6 biomes, so days 1-30 cover every theme and the cycle repeats every 30 days. The path starts with greetings: days 1-5 teach hello, how are you, thank you, my name is, and goodbye. Chapters are defined in data and have a sticky header card.
 
 | Biome | Scenery |
 |---|---|
-| 1. Süße Sachen & Liebe | cherry blossoms, hearts, cottage, letters |
-| 2. Hallo & Familie | living room, waving hands, tea table, lanterns |
-| 3. Essen & Chai | steaming cha, samosas, mangoes, food stall |
-| 4. Alltag & Reaktionen | speech bubbles, sparkles, cat, bird, clock |
-| 5. In Dhaka unterwegs | rickshaw, lotus pond, palms, fairy lights |
-| 6. Notfall-Sätze | shield, megaphone, flag, SOS heart badge |
+| 1. Hallo & Familie | family home, waving people, living room, tea table, lanterns |
+| 2. Süße Sachen & Liebe | cherry blossoms, hearts, cottage, letters |
+| 3. Essen & Chai | steaming cha, samosas, mangoes, spices, food stalls |
+| 4. Alltag & Reaktionen | people with speech bubbles, cat, bird, clock, washing line |
+| 5. In Dhaka unterwegs | rickshaw, CNG, bus, river boat, signposts, lotus pond, palms, fairy lights |
+| 6. Notfall-Sätze | shield, megaphone, flag, SOS heart badge, ambulance, phone box with 999 |
 
 **Unlocking**
 - Level 1 starts unlocked. Each later level unlocks only when the previous one is completed.
@@ -114,21 +114,22 @@ Completing a level triggers pixel confetti, a floating `+10 XP`, the next node p
 - **Start:** the trail begins cleanly at the first level, under a sky that holds the banner. The sticky chapter header never covers the "START!" bubble of a level at rest.
 - **Ground:** a pixel texture for each biome (grass tufts, petals, wooden floor, market paving, water edges), never a flat color. The trail is dirt and cobblestone with pixel edges.
 - **Borders:** neighbouring biomes blend into each other at chapter borders.
-- **Sprites:** 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
-- **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items.
+- **Sprites:** at least 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
+- **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items. Every biome has three landmarks that take turns, and the scenery always shows what the chapter is about.
+- **No repetition:** a biome comes back about 12 times. Each round uses the next landmark, a new arrangement, and the next of four seasons (spring, summer, autumn, rainy season), which recolour plants, ground, roofs and cloth. People and the cat appear at most once per chapter.
 
-| Biome | Landmark |
+| Biome | Landmarks |
 |---|---|
-| 1. Süße Sachen & Liebe | cottage with cherry tree |
-| 2. Hallo & Familie | family home with lanterns |
-| 3. Essen & Chai | cha stall |
-| 4. Alltag & Reaktionen | cozy street with clock |
-| 5. In Dhaka unterwegs | rickshaw by a lotus pond |
-| 6. Notfall-Sätze | help post with flag |
+| 1. Hallo & Familie | family home with lanterns · living room · welcome gate |
+| 2. Süße Sachen & Liebe | cottage with cherry tree · old tree with love letters · garden pavilion |
+| 3. Essen & Chai | cha stall · fruit market · open-air kitchen |
+| 4. Alltag & Reaktionen | cozy street with clock · café · fountain |
+| 5. In Dhaka unterwegs | rickshaw by a lotus pond · old fort gate · double-decker bus |
+| 6. Notfall-Sätze | help post with flag · pharmacy with ambulance · fire station |
 
 - **Movement:** drifting clouds, falling petals, swaying trees, rising steam, flickering lanterns, a flying bird, a cat that blinks and flicks its tail, rippling water, and a rickshaw that drives across its scene. Use frame-by-frame sprite steps where that looks more authentic.
 - **Marvin's avatar:** stands beside the current node with an idle bounce and blink, and walks along the trail to the next node after a level.
-- **Dark mode:** a night version with stars, fireflies and glowing windows.
+- **Day and night:** the map shows the real time of day where Marvin is. Sunrise and sunset are calculated from the date and the time zone of the device, so the app never asks for his location. The night version has stars, fireflies and glowing windows. The dark mode setting of the device does not change the map.
 
 **Layout and performance**
 - Calculate the curve and scenery in code. Never hardcode positions on the map.
@@ -205,8 +206,8 @@ interface Level {
 
 ## 14. Build phases
 
-1. **Working core:** setup, config, data types, levels 1-5, path with unlocking, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
-2. **Content:** levels 6-30. No app code changes.
+1. **Working core:** setup, config, data types, levels 1-10, path with unlocking, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
+2. **Content:** levels 11-30. No app code changes.
 3. **Practice:** Üben, Spielen, Notizen, streaks, export and import. Test the review and streak date logic.
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 

@@ -12,12 +12,13 @@ interface Props {
   access: Access;
   completed: boolean;
   current: boolean;
+  night: boolean;
   onSelect: (day: number) => void;
 }
 
 const bubbles: Partial<Record<Access, string>> = { open: "START!", limit: "MORGEN", placeholder: "BALD" };
 
-export function LevelNode({ day, title, access, completed, current, onSelect }: Props) {
+export function LevelNode({ day, title, access, completed, current, night, onSelect }: Props) {
   const status = completed ? "geschafft" : access === "open" ? "bereit" : access === "limit" ? "ab morgen" : access === "placeholder" ? "kommt bald" : "gesperrt";
   const color = completed ? "bg-marigold" : current ? "bg-emerald text-white" : "bg-stone text-muted";
   return (
@@ -53,7 +54,7 @@ export function LevelNode({ day, title, access, completed, current, onSelect }: 
           )}
         </button>
       </motion.div>
-      <span aria-hidden className="mt-1.5 bg-paper px-1.5 text-sm font-extrabold dark:bg-[#2d2850] dark:text-parchment">{`Tag ${day}`}</span>
+      <span aria-hidden className={`mt-1.5 px-1.5 text-sm font-extrabold ${night ? "bg-[#2d2850] text-parchment" : "bg-paper"}`}>{`Tag ${day}`}</span>
     </div>
   );
 }

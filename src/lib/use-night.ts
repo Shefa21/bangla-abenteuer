@@ -1,14 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { subscribeToClock } from "./date";
+import { isNight } from "./daylight";
 
-const QUERY = "(prefers-color-scheme: dark)";
+const nightNow = () => isNight(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone);
 
-function subscribe(listener: () => void) {
-  const query = window.matchMedia(QUERY);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-}
-
-/** True while the device is in dark mode. */
+/** True while it is dark outside, by the clock of the device. Changes at sunrise and sunset, also while the app is open. */
 export function useNight(): boolean {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
+  return useSyncExternalStore(subscribeToClock, nightNow, () => false);
 }

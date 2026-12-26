@@ -1,4 +1,5 @@
-import { Grid, color, glow, ramp } from "./grid";
+import { color, glow, ramp } from "./grid";
+import { pink } from "./palette";
 import { animated, still, type Sheet } from "./sheet";
 
 const cloudTones = ramp("#ffffff #f7f4fb #dcdcf0 #b9bfe0");
@@ -208,8 +209,8 @@ export const smoke: Sheet = still(9, 9, (grid) => {
 });
 
 export const petals: Sheet[] = [
-  still(4, 4, (grid) => grid.rows(0, 0, [".aa.", "aabb", "abbc", ".bc."], { a: color("#ffe3ea"), b: color("#ffb3c9"), c: color("#ea7fa3") })),
-  still(3, 3, (grid) => grid.rows(0, 0, ["ab.", "bbc", ".c."], { a: color("#fff0f3"), b: color("#ffc4d4"), c: color("#f295b2") })),
+  still(4, 4, (grid) => grid.rows(0, 0, [".aa.", "aabb", "abbc", ".bc."], { a: pink[0]!, b: pink[1]!, c: pink[2]! })),
+  still(3, 3, (grid) => grid.rows(0, 0, ["ab.", "bbc", ".c."], { a: pink[0]!, b: pink[1]!, c: pink[2]! })),
 ];
 
 const starRows = [["..a..", "..b..", "abbba", "..b..", "..a.."], [".a.", "aba", ".a."], ["b"]];

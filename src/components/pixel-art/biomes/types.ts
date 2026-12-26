@@ -15,6 +15,13 @@ export interface GroundStyle {
   motifs: Motif[];
   /** Colours of loose specks that gather in patches, such as petals. */
   drift?: Color[];
+  /**
+   * Floors and paths: the colour at a spot of the map, or 0 where the plain
+   * ground with its motifs shows.
+   */
+  floor?: (x: number, y: number) => Color;
+  /** Where there is water. Only props with `water` stand there. */
+  water?: (x: number, y: number) => boolean;
 }
 
 export interface Prop {
@@ -25,6 +32,12 @@ export interface Prop {
   y: number;
   /** Left out where there is no room. The others are required. */
   optional?: boolean;
+  /** Goes with the prop before it, such as a speech bubble: left out when that one is missing, and drawn in front. */
+  attached?: boolean;
+  /** Drives back and forth over this many art pixels; the whole way is kept free. */
+  drive?: number;
+  /** Floats: needs water below. */
+  water?: boolean;
 }
 
 /** Things that stand together, for example a bench, a lantern and flowers. */
@@ -37,8 +50,8 @@ export interface Cluster {
 export interface BiomeArt {
   sprites: Record<string, Sheet>;
   ground: GroundStyle;
-  /** The one large scene of a chapter; its first prop is the main building. */
-  landmark?: Cluster;
+  /** The large scenes, one per chapter in turn; the first prop is the main building. */
+  landmarks: Cluster[];
   /** Larger groups that fill most of the chapter. */
   clusters: Cluster[];
   /** Small ones for the gaps that are left. */

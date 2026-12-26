@@ -35,6 +35,18 @@
   animation-name: sheet-loop;
   animation-duration: 0.56s;
 }
+.sheet-wave {
+  animation-name: sheet-loop;
+  animation-duration: 3.6s;
+}
+.sheet-talk {
+  animation-name: sheet-loop;
+  animation-duration: 4.8s;
+}
+.sheet-roll {
+  animation-name: sheet-loop;
+  animation-duration: 0.6s;
+}
 @keyframes sheet-loop {
   to {
     transform: translateX(-100%);
@@ -60,6 +72,22 @@
   0%, 25%, 50%, 78%, 100% { transform: translateX(0); }
   12.5%, 37.5%, 62.5%, 87.5% { transform: translateX(-33.3333%); }
   75% { transform: translateX(-66.6667%); }
+}
+
+/* There and back again; the vehicle turns around at each end. */
+.drive {
+  animation: drive linear infinite;
+}
+@keyframes drive {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--to)); }
+}
+.drive-turn {
+  animation: drive-turn step-end infinite;
+}
+@keyframes drive-turn {
+  0% { transform: scaleX(1); }
+  50%, 100% { transform: scaleX(-1); }
 }
 
 .drift-across {

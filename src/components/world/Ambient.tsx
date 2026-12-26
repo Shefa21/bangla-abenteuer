@@ -2,7 +2,8 @@ import type { Chapter } from "@/data/chapters";
 import { CHAPTER_HEIGHT, type MapSize } from "@/lib/map-layout";
 import { seededRandom } from "@/lib/random";
 import { airSpots, type PlacedSprite } from "@/lib/scenery-layout";
-import { biomeArt } from "../pixel-art/biomes";
+import { biomeArt, isUnique } from "../pixel-art/biomes";
+import { lookOf } from "../pixel-art/looks";
 import { cloud, cloudShadow, firefly, flyingBird, flyingButterfly, petals, stars } from "../pixel-art/shared";
 import { SheetSprite } from "./SheetSprite";
 
@@ -44,8 +45,8 @@ export function Ambient({ chapter, items, size, night }: Props) {
   const art = biomeArt(chapter.biome);
   const random = seededRandom(index + 7000);
   const range = 14 * scale;
-  // Clouds may cover trees, but not the main attractions.
-  const highlights = items.filter((item) => ["cottage", "heartPond", "cat", "picnic"].includes(item.sprite));
+  // Clouds may cover trees, but neither the main scene nor people and vehicles.
+  const highlights = items.filter((item) => item.main || item.front || item.drive > 0 || isUnique(item.sprite));
   const clouds = airSpots(index, size, wide ? 2 : 1, cloud.w * scale + range, (cloud.h + 12) * scale, highlights);
   const small = airSpots(index + 73, size, wide ? 26 : 9, 40, 40);
 
@@ -86,7 +87,7 @@ export function Ambient({ chapter, items, size, night }: Props) {
             }}
           >
             <div className="petal-sway" style={{ animationDelay: `${-random() * 3}s` }}>
-              <SheetSprite sheet={petals[i % petals.length]!} scale={scale} night={night} />
+              <SheetSprite sheet={petals[i % petals.length]!} scale={scale} night={night} look={lookOf(chapter)} />
             </div>
           </div>
         ))}
