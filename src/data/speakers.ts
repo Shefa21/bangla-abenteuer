@@ -4,6 +4,8 @@ export const speakers = {
   mutter: "Shefas Mutter",
   nachbarin: "Nachbarin",
   gast: "Ein Gast",
+  teeverkaeufer: "Teeverkäufer",
+  haendler: "Obsthändler",
   fahim: "Fahim",
   sadman: "Sadman",
   alvi: "Alvi",

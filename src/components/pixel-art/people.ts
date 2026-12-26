@@ -140,6 +140,8 @@ export const cast: Record<CharacterId, Sheet> = {
   mutter: people.mother!,
   nachbarin: person({ hair: grey, top: violet, bottom: khaki, wear: "tunic", style: "bun", glasses: true, does: "talk" }),
   gast: person({ hair: grey, top: teal, bottom: khaki, wear: "shirt", moustache: true, does: "talk" }),
+  teeverkaeufer: people.teaMan!,
+  haendler: person({ top: cream, bottom: jeans, wear: "shirt", style: "cap", moustache: true, does: "talk" }),
   fahim: person({ top: navy, bottom: khaki, wear: "shirt", does: "talk" }),
   sadman: person({ top: cloth, bottom: jeans, wear: "shirt", glasses: true, does: "talk" }),
   alvi: person({ hair: brown, top: sun, bottom: jeans, wear: "shirt", style: "curly", does: "talk" }),

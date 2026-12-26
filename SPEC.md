@@ -17,7 +17,7 @@ A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla.
 - **No grammar drills.** Topics: greetings, visiting a family, meeting people and feelings, food, everyday reactions, getting around Dhaka, emergencies.
 - **The story:** the learner is new in Dhaka and learning Bangla, and meets Shefa, her family, other young people and neighbours. The learner is a guest and never presented as anyone's friend, partner or relative: no "Ich bin mit Shefa befreundet".
 - **The young people:** Fahim, Sadman, Alvi and Tanvir (men), Shefa, Subah, Shaira, Meem, Afra and Anika (women). Use only these names, and let the same people come back. Each has a pixel character of their own (`cast` in `src/components/pixel-art/people.ts`), as do the older people. Everyone wears normal everyday clothes such as shirts, tops, trousers and jeans: no sarees and no lungis, also not on the map. It appears in dialogues, and on cards and questions when the person talks or is named.
-- **Tumi or apni:** tumi between the learner and Shefa or other young people; apni to her parents, elders and strangers. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
+- **Tumi or apni:** tumi between the learner and Shefa or other young people; apni to her parents, elders, sellers and strangers. Sellers and drivers are called "mama" (uncle), as is usual in Dhaka. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with `needsReview: true`. Never guess silently.
 
 ## 3. German-style phonetics
