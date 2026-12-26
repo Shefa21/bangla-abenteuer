@@ -22,9 +22,9 @@ export function LevelMap() {
   return <LoadedMap progress={progress} />;
 }
 
-/** The width before the first measurement: the whole page on desktop, a phone column below. */
+/** The width before the first measurement: the whole page on desktop, a phone column below. A tab in the background can be 0 wide. */
 function expectedWidth(): number {
-  const page = document.documentElement.clientWidth;
+  const page = document.documentElement.clientWidth || 480;
   return window.matchMedia("(min-width: 64rem)").matches ? page : Math.min(page, 480);
 }
 
@@ -77,7 +77,7 @@ function LoadedMap({ progress }: { progress: Progress }) {
       setVisible((old) => (old.from === from && old.to === to ? old : { from, to }));
     };
 
-    const measure = () => setSize((old) => (old.width === map.clientWidth ? old : mapSize(map.clientWidth)));
+    const measure = () => setSize((old) => (!map.clientWidth || old.width === map.clientWidth ? old : mapSize(map.clientWidth)));
     const observer = new ResizeObserver(measure);
     observer.observe(map);
 

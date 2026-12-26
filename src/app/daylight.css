@@ -1,0 +1,104 @@
+/*
+ * Colours that follow the time of day. <Daylight> writes data-time="day" or "night" on <html>.
+ * Lessons and dialogs are always bright, so they use the fixed colours in globals.css.
+ */
+
+:root {
+  --bar: #f5ebd6;
+  --bar-edge: #5c4033;
+  --bar-ink: #2b211e;
+  --bar-icon: #b5482a;
+  --accent: #eda83a;
+  --accent-ink: #2b211e;
+  --accent-glow: none;
+
+  --node-edge: #5c4033;
+  --node-glow: #ffd97a;
+  /* How strongly finished levels shine */
+  --lantern-glow: 0.35;
+}
+
+[data-time="night"] {
+  --bar: #231d2c;
+  --bar-edge: #141019;
+  --bar-ink: #f5ebd6;
+  --bar-icon: #f4b942;
+  --accent: #f4b942;
+  --accent-ink: #231d2c;
+  --accent-glow: 0 0 14px #f4b94273;
+
+  --node-edge: #141019;
+  --node-glow: #ffc655;
+  --lantern-glow: 0.8;
+}
+
+/* The tiles under the levels; see pixel-art/tiles.ts. */
+.tile-done {
+  --tile-light: #f7cd82;
+  --tile: #e3a24d;
+  --tile-dark: #bd7836;
+  --tile-side: #8d5529;
+}
+[data-time="night"] .tile-done {
+  --tile-light: #cf9150;
+  --tile: #a86b38;
+  --tile-dark: #82502c;
+  --tile-side: #57341f;
+}
+
+.tile-current {
+  --tile-light: #7fd39a;
+  --tile: #43a169;
+  --tile-dark: #2f7d4f;
+  --tile-side: #1f5737;
+}
+[data-time="night"] .tile-current {
+  --tile-light: #6ccb93;
+  --tile: #36915f;
+  --tile-dark: #266c47;
+  --tile-side: #17452e;
+}
+
+.tile-locked {
+  --node-edge: #7d6a4e;
+  --tile-light: #eadabb;
+  --tile: #d3bf98;
+  --tile-dark: #b39d76;
+  --tile-side: #937d59;
+  --padlock: #8b7552;
+}
+[data-time="night"] .tile-locked {
+  --node-edge: #141019;
+  --tile-light: #514a5e;
+  --tile: #3b3545;
+  --tile-dark: #2d2836;
+  --tile-side: #211c29;
+  --padlock: #857c96;
+}
+
+.glow {
+  background: radial-gradient(closest-side, var(--node-glow) 45%, transparent);
+}
+.glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse {
+  from { opacity: 0.35; transform: scale(0.92); }
+  to { opacity: 0.9; transform: scale(1.08); }
+}
+
+/* A box with cut corners, as in old role-playing games */
+.speech {
+  margin: 3px;
+  background: var(--bar);
+  color: var(--bar-ink);
+  box-shadow: 0 -3px var(--bar-edge), 0 3px var(--bar-edge), -3px 0 var(--bar-edge), 3px 0 var(--bar-edge);
+}
+
+/* The time is only known in the browser. Until then the bars stay empty instead of showing the wrong colours. */
+html:not([data-time]) .bar {
+  visibility: hidden;
+}
+.bar :focus-visible:not(dialog *) {
+  outline-color: var(--bar-icon);
+}

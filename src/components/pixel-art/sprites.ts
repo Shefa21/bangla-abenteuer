@@ -72,3 +72,45 @@ export const flame: Sprite = {
   ],
   palette: { o: ink, a: "#e2562f", b: "#f7a531", w: "#ffe38a" },
 };
+
+/** Every finished level lights one, so the path behind the learner is bright. */
+export const lantern: Sprite = {
+  rows: [
+    "....ooo....",
+    "...o...o...",
+    "..ooooooo..",
+    ".ommmmmmmo.",
+    "..ogggggo..",
+    ".oggwwwggo.",
+    ".ogwwfwwgo.",
+    ".ogwfffwgo.",
+    ".ogwfffwgo.",
+    ".oggwfwggo.",
+    "..ogggggo..",
+    ".ommmmmmmo.",
+    "..ooooooo..",
+  ],
+  palette: { o: ink, m: "#8a4b32", g: "#ffc24a", w: "#fff3b8", f: "#f58a3c" },
+};
+
+/** On locked levels, in the colours of the stone. */
+export const padlock: Sprite = {
+  rows: [
+    "..oooo..",
+    ".o....o.",
+    ".o....o.",
+    "oooooooo",
+    "oaaaaaao",
+    "oaaooaao",
+    "oaaooaao",
+    "oaaaaaao",
+    "oooooooo",
+  ],
+  palette: { o: "var(--padlock)", a: "var(--tile-dark)" },
+};
+
+/** The tip of a speech bubble. It covers the edge of the box above it. */
+export const bubbleTip: Sprite = {
+  rows: ["oaaao", ".oao.", "..o.."],
+  palette: { o: "var(--bar-edge)", a: "var(--bar)" },
+};

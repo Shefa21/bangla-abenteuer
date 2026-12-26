@@ -16,7 +16,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Hauptmenü"
-      className="fixed inset-x-0 bottom-0 z-30 h-(--bottomnav) border-t-[3px] border-ink bg-paper pb-[env(safe-area-inset-bottom)]"
+      className="bar fixed inset-x-0 bottom-0 z-30 h-(--bottomnav) border-t-[3px] border-(--bar-edge) bg-(--bar) text-(--bar-ink) pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="mx-auto grid h-full max-w-[480px] grid-cols-4 gap-1 p-1.5">
         {tabs.map(({ href, label, Icon }) => {
@@ -27,10 +27,10 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-full flex-col items-center justify-center gap-0.5 border-[3px] text-sm font-extrabold ${
-                  active ? "border-ink bg-marigold" : "border-transparent"
+                  active ? "border-(--bar-edge) bg-(--accent) text-(--accent-ink) shadow-(--accent-glow)" : "border-transparent"
                 }`}
               >
-                <Icon size={22} strokeWidth={2.5} aria-hidden />
+                <Icon size={22} strokeWidth={2.5} aria-hidden className={active ? "" : "text-(--bar-icon)"} />
                 {label}
               </Link>
             </li>

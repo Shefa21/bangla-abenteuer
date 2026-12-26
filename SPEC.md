@@ -74,7 +74,7 @@ A script generates a list of the existing audio files before each build, so the 
 - Fonts: Press Start 2P (short headings, buttons, XP), Nunito (German text and phonetics), Hind Siliguri (Bangla script). Check that ä, ö, ü and ß render.
 - Chunky 3-4px dark outlines and hard offset shadows such as `4px 4px 0 #2b211e`. No soft shadows, blurry gradients or generic rounded cards.
 - `image-rendering: pixelated` on pixel art.
-- By day: creamy parchment. By night: twilight navy and plum. The map follows the local time, see section 8.
+- By day: creamy parchment. By night: twilight navy and plum. The map, both bars and the levels follow the local time, see section 8.
 - Accents: terracotta, emerald, marigold, rose pink.
 - Bottom navigation: `Pfad`, `Üben`, `Spielen`, `Notizen`.
 - Top bar: levels done, streak, XP, sound toggle, settings.
@@ -115,9 +115,9 @@ A script generates a list of the existing audio files before each build, so the 
 - When content is added later, the path continues without losing progress.
 
 **Nodes:** chunky 3D pixel buttons that press down on tap.
-- Completed: gold coin with a checkmark, or a crown on a boss level
+- Completed: wooden plaque with a lit lantern, or a crown on a boss level. At night the finished path glows.
 - Current: glowing ring, a "START!" bubble ("WEITER!" once a round is done, "BOSS!" on a boss level), the learner's avatar standing beside it
-- Locked: muted stone with a padlock
+- Locked: weathered stone with a padlock, sandstone by day and slate by night
 - The current and completed levels show their 3 stars
 
 Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level the learner is on, such as `Level 12 / 60`.

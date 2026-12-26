@@ -45,7 +45,6 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
               access={getAccess(number, stars)}
               stars={starCount(number, stars)}
               current={number === next}
-              night={night}
               onSelect={onSelect}
             />
           </div>
