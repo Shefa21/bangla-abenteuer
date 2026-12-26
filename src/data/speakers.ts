@@ -5,6 +5,8 @@ export const speakers = {
   mutter: "Shefas Mutter",
   nachbarin: "Nachbarin",
   gast: "Ein Gast",
+  rafi: "Rafi",
+  mitu: "Mitu",
 };
 
 export type SpeakerId = keyof typeof speakers;
