@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Nunito, Press_Start_2P } from "next/font/google";
+import { AccountSync } from "@/components/account/AccountSync";
 import { Daylight } from "@/components/Daylight";
 import { Motion } from "@/components/Motion";
 import { Welcome } from "@/components/welcome/Welcome";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" className={`${pressStart.variable} ${nunito.variable} ${hind.variable}`}>
       <body>
         <Daylight />
+        <AccountSync />
         <Motion>
           <Welcome>{children}</Welcome>
         </Motion>

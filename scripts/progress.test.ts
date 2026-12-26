@@ -10,7 +10,7 @@ const full = [day, day, day];
 const starsUpTo = (last: number): Stars => Object.fromEntries(Array.from({ length: last }, (_, i) => [i + 1, full]));
 const lastWritten = levels.length;
 /** What old data gets for the fields it does not have. */
-const defaults = { reviews: {}, favorites: [], notes: [], dayTime: "auto", slowSpeech: false };
+const defaults = { reviews: {}, favorites: [], notes: [], dayTime: "auto", slowSpeech: false, resets: 0 };
 
 /** A small stand-in for the browser's storage. */
 let store: Map<string, string>;
@@ -137,7 +137,7 @@ test("a saved file brings everything back, and broken parts of it are noticed", 
   const { progress, damaged } = app.parseProgress(file);
   assert.equal(damaged, false);
   app.restoreProgress(progress);
-  assert.deepEqual(JSON.parse(store.get(KEY)!), JSON.parse(file));
+  assert.deepEqual(JSON.parse(store.get(KEY)!), { ...JSON.parse(file), resets: 2 });
   assert.equal(progress.notes[0]!.text, "Tee heißt tscha");
 
   const broken = { ...JSON.parse(file), reviews: { a: { step: 9, due: day } }, notes: ["x"], favorites: "l01-w1", dayTime: "noon" };

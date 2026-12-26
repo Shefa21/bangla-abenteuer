@@ -4,6 +4,8 @@ import { useRef, useState, type ReactNode } from "react";
 import { toDateKey } from "@/lib/date";
 import { totalStars } from "@/lib/path";
 import { changeSettings, exportProgress, parseProgress, resetProgress, restoreProgress, useProgress, type Progress } from "@/lib/progress";
+import { useAccount } from "@/lib/account";
+import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
 import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
@@ -17,6 +19,7 @@ type Dialog = { kind: "restore"; progress: Progress } | { kind: "unreadable" } |
 
 export function SettingsPage() {
   const progress = useProgress();
+  const signedIn = useAccount().status === "on";
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [nameSaved, setNameSaved] = useState(false);
   if (!progress) return <Loading />;
@@ -30,6 +33,10 @@ export function SettingsPage() {
         <p role="status" className={nameSaved ? "text-base font-bold" : "hidden"}>
           {nameSaved && "Gespeichert!"}
         </p>
+      </Card>
+
+      <Card title="Dein Konto">
+        <AccountPanel />
       </Card>
 
       <Card title="Tag und Nacht">
@@ -47,7 +54,9 @@ export function SettingsPage() {
 
       <Card title="Dein Fortschritt">
         <p className="text-base">
-          Alles ist nur auf diesem Gerät gespeichert. Mit einer Datei kannst du es sichern oder auf ein anderes Gerät mitnehmen.
+          {signedIn
+            ? "Dein Konto sichert alles von selbst. Wenn du magst, kannst du zusätzlich eine Datei speichern."
+            : "Alles ist nur auf diesem Gerät gespeichert. Mit einem Konto oder einer Datei kannst du es sichern und auf ein anderes Gerät mitnehmen."}
         </p>
         <button type="button" onClick={download} className="pixel-button bg-marigold">
           Sichern
@@ -58,7 +67,7 @@ export function SettingsPage() {
         </button>
       </Card>
 
-      {dialog && <SettingsDialog key={dialog.kind} dialog={dialog} onChange={setDialog} />}
+      {dialog && <SettingsDialog key={dialog.kind} dialog={dialog} signedIn={signedIn} onChange={setDialog} />}
     </div>
   );
 }
@@ -115,13 +124,13 @@ const starText = (progress: Progress) => {
   return count === 1 ? "1 Stern" : `${count} Sternen`;
 };
 
-function SettingsDialog({ dialog, onChange }: { dialog: Dialog; onChange: (dialog: Dialog | null) => void }) {
+function SettingsDialog({ dialog, signedIn, onChange }: { dialog: Dialog; signedIn: boolean; onChange: (dialog: Dialog | null) => void }) {
   const close = () => onChange(null);
   switch (dialog.kind) {
     case "restore":
       return (
         <PixelDialog title="Fortschritt laden?" closeLabel="Abbrechen" onClose={close}>
-          <p className="text-lg">{`In der Datei ist der Fortschritt von ${dialog.progress.name} mit ${starText(dialog.progress)}. Er ersetzt alles, was jetzt auf diesem Gerät ist.`}</p>
+          <p className="text-lg">{`In der Datei ist der Fortschritt von ${dialog.progress.name} mit ${starText(dialog.progress)}. Er ersetzt alles, was jetzt auf diesem Gerät${signedIn ? " und in deinem Konto" : ""} ist.`}</p>
           <button
             type="button"
             onClick={() => {
@@ -137,7 +146,7 @@ function SettingsDialog({ dialog, onChange }: { dialog: Dialog; onChange: (dialo
     case "reset":
       return (
         <PixelDialog title="Von vorne anfangen?" closeLabel="Abbrechen" onClose={close}>
-          <p className="text-lg">Alle Sterne, deine Serie und alles Gemerkte sind dann weg. Dein Name und deine Notizen bleiben.</p>
+          <p className="text-lg">{`Alle Sterne, deine Serie und alles Gemerkte sind dann weg${signedIn ? ", auch in deinem Konto" : ""}. Dein Name und deine Notizen bleiben.`}</p>
           <button
             type="button"
             onClick={() => {

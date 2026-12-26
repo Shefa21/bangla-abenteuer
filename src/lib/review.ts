@@ -26,6 +26,13 @@ export function reviewed(before: Review | undefined, right: boolean, today: stri
   return { step, due: addDays(today, INTERVALS[step]!) };
 }
 
+/** Of two devices, the review that was practised last counts, and on the same day the more careful one. */
+export function laterReview(a: Review, b: Review): Review {
+  const practised = ({ step, due }: Review) => addDays(due, -INTERVALS[step]!);
+  if (practised(a) !== practised(b)) return practised(a) > practised(b) ? a : b;
+  return a.step <= b.step ? a : b;
+}
+
 export type WordStatus = "new" | "learning" | "mastered";
 
 export function statusOf(review: Review | undefined): WordStatus {

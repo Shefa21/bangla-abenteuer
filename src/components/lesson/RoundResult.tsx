@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, XP_PER_STAR } from "@/data/course";
+import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, XP_PER_STAR, isBossLevel } from "@/data/course";
 import type { Level } from "@/data/types";
+import { useAccount } from "@/lib/account";
 import { useToday } from "@/lib/date";
 import { getAccess, getRounds, starCount } from "@/lib/path";
 import type { Progress } from "@/lib/progress";
@@ -19,8 +20,11 @@ interface Props {
 
 export function RoundResult({ level, round, earned, progress }: Props) {
   const today = useToday();
+  const account = useAccount();
   const stars = starCount(level.number, progress.stars);
   const levelDone = earned && stars === ROUNDS_PER_LEVEL;
+  // After the first level, and then once per chapter
+  const offerAccount = levelDone && account.status === "off" && (level.number === 1 || isBossLevel(level.number));
   const nextLevel = getAccess(level.number + 1, progress.stars);
   const next =
     round + 1 < ROUNDS_PER_LEVEL
@@ -70,6 +74,14 @@ export function RoundResult({ level, round, earned, progress }: Props) {
         <Link href="/" className={`pixel-button w-full ${next ? "bg-paper" : "bg-emerald text-white"}`}>
           Zum Pfad
         </Link>
+        {offerAccount && (
+          <p className="text-base">
+            Damit nichts verloren geht:{" "}
+            <Link href="/optionen" className="font-bold underline underline-offset-4">
+              Fortschritt mit einem Konto sichern
+            </Link>
+          </p>
+        )}
       </section>
     </main>
   );

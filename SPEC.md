@@ -63,8 +63,8 @@ A script generates a list of the existing audio files before each build, so the 
 - Next.js (App Router), TypeScript (strict), Tailwind CSS
 - Framer Motion for card flips, node bounces and celebrations
 - Lucide React for simple UI icons, pixel art drawn in code for everything else
-- `localStorage` for all progress, with a version number and safe handling of missing or damaged data
-- No backend, no login, no environment variables
+- `localStorage` for all progress, with a version number and safe handling of missing or damaged data. An optional account syncs it (section 11).
+- No server code of our own. Supabase holds the accounts; its public address and key are in `src/config/supabase.ts`.
 
 **PWA:** manifest, icons, mobile viewport, and a service worker so the app works offline after the first load. Add a short German hint on how to put it on the Home Screen. Set `noindex` until the app is released to the public.
 
@@ -78,16 +78,16 @@ A script generates a list of the existing audio files before each build, so the 
 - Accents: terracotta, emerald, marigold, rose pink.
 - Bottom navigation: `Pfad`, `Wörter`, `Notizen`, `Optionen`.
 - Top bar: levels done, streak, XP.
-- Cozy banner above the map: "Hallo, {name}! Dein tägliches Stück Bangla", with a button to change the name.
+- The greeting "Hallo, {name}!" with "Dein tägliches Stück Bangla" floats in the sky above the map, without a box: warm brown with a light pixel edge by day, lantern gold at night. It never covers the moon or the mountains.
 
 ## 7. The learner's name
 
-- On the first visit a welcome screen asks for the name, before anything else. It is saved with the progress on the device and can be changed above the map.
+- On the first visit a welcome screen asks for the name, before anything else. It is saved with the progress on the device and can be changed in Optionen.
 - The welcome screen lies in front of the map, between pixel clouds: cream and peach by day, lavender with stars at night. After "Los geht’s!" a short chime plays, the clouds part and the map is free. The chime can be muted there. With reduced motion everything only fades. It never comes back once a name is saved.
 - Level data writes `{name}` wherever the name belongs, in the phonetics, the Bangla and the German. The app fills it in (`src/lib/personal.ts`). It appears in Latin letters everywhere, because a name cannot be put into Bangla script reliably.
 - Names keep only letters, spaces, hyphens and apostrophes, up to 20 characters. A name of several words counts as one word in exercises.
 - In dialogues the learner's own lines are labelled "Du".
-- If accounts are added later, the name from the sign-in takes the place of the welcome screen.
+- Whoever starts with "Ich habe schon ein Konto" gets the name from the account, or on the first visit from Google.
 - The app name and tagline are in `src/config/app.ts`.
 
 ## 8. The path (`Pfad`)
@@ -126,7 +126,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 **The world:** a lively, cozy 16-bit game world, never an empty or static background.
 
 - **Width:** from 1024px the world fills the full browser width, with no blank side areas. The trail stays central but swings wider, and scenery fills both sides. Below that, the phone layout.
-- **Start:** the trail begins cleanly at the first level, under a sky that holds the banner. The sticky chapter header never covers the "START!" bubble of a level at rest.
+- **Start:** the trail begins cleanly at the first level, under a sky that holds the greeting. The sticky chapter header never covers the "START!" bubble of a level at rest.
 - **Ground:** a pixel texture for each biome (grass tufts, petals, wooden floor, market paving, water edges), never a flat color. The trail is dirt and cobblestone with pixel edges.
 - **Borders:** neighbouring biomes blend into each other at chapter borders.
 - **Sprites:** at least 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
@@ -196,10 +196,19 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 
 ## 11. Settings (`Optionen`)
 
+- Account: sign in with Google, sign out, delete the account
 - Name, day and night (automatic, day, night), Bangla script, speech speed
 - Save progress to a file, load it from a file, start again. Files are checked, and nothing is replaced without asking.
 
 There are no games.
+
+### Accounts (Supabase)
+
+- An account is optional. Without one, everything stays on the device and Supabase is never contacted.
+- `supabase/setup.sql` sets up the database. Its rules let everyone reach only their own row.
+- `src/lib/account.ts` handles signing in and when to sync, `src/lib/sync.ts` the steps, `src/lib/merge.ts` how two devices come together. Nothing learned on either device is lost; what was removed on one stays removed.
+- Signing out takes the progress off the device, but only once it is safe in the account. Deleting the account keeps the progress on the device.
+- Only the publishable key belongs in the code, never a secret one.
 
 ## 12. Notes (`Notizen`)
 

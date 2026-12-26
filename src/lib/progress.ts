@@ -39,6 +39,8 @@ export interface Progress {
   /** "auto" follows the sun. */
   dayTime: DayTime;
   slowSpeech: boolean;
+  /** How often the learner has started again. Tells an account that missing stars are meant to be gone. */
+  resets: number;
 }
 
 const emptyProgress: Progress = {
@@ -52,6 +54,7 @@ const emptyProgress: Progress = {
   notes: [],
   dayTime: "auto",
   slowSpeech: false,
+  resets: 0,
 };
 
 const isNote = (value: unknown): value is Note =>
@@ -73,7 +76,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { name, stars, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech } = data as Record<string, unknown>;
+  const { name, stars, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech, resets } = data as Record<string, unknown>;
   const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
   const entries = isRecord ? Object.entries(stars) : [];
   const valid = entries.filter((entry): entry is [string, string[]] => {
@@ -112,6 +115,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
       notes: listOf(notes, isNote).map(({ id, text }) => ({ id, text })),
       dayTime: dayTimes.find((option) => option === dayTime) ?? "auto",
       slowSpeech: slowSpeech === true,
+      resets: Number.isSafeInteger(resets) && (resets as number) > 0 ? (resets as number) : 0,
     },
     damaged: dropped || !isRecord || valid.length !== entries.length || !Array.isArray(activeDays) || validDays.length !== days.length,
   };
@@ -169,6 +173,32 @@ export function useProgress(): Progress | null {
   return useSyncExternalStore<Progress | null>(subscribe, read, () => null);
 }
 
+export function readProgress(): Progress {
+  return read();
+}
+
+/** Takes over progress that was brought together with the account. */
+export function replaceProgress(progress: Progress) {
+  write(progress);
+}
+
+export function onProgressChange(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/** Removes everything from this device, as before the first visit. */
+export function forgetProgress({ backup }: { backup: boolean }) {
+  if (backup) backUp();
+  write(emptyProgress);
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(OLD_STORAGE_KEY);
+    if (!backup) window.localStorage.removeItem(BACKUP_KEY);
+  } catch {
+    // Without storage there is nothing to remove.
+  }
+}
+
 export function setName(name: string) {
   write({ ...read(), name: cleanName(name) });
 }
@@ -217,13 +247,13 @@ export function exportProgress(): string {
 /** Replaces everything with progress from a file. */
 export function restoreProgress(progress: Progress) {
   backUp();
-  write(progress);
+  write({ ...progress, resets: Math.max(progress.resets, read().resets) + 1 });
 }
 
 /** Starts from level 1 again. The name, the settings and the learner's own notes stay. */
 export function resetProgress() {
   backUp();
-  write({ ...read(), stars: {}, activeDays: [], reviews: {}, favorites: [] });
+  write({ ...read(), stars: {}, activeDays: [], reviews: {}, favorites: [], resets: read().resets + 1 });
 }
 
 /** Call when a practice session is finished: item ID -> whether it was right at the first try. Counts for the streak. */

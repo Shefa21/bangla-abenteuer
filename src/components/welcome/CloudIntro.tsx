@@ -4,8 +4,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { appConfig } from "@/config/app";
+import { signIn, useAccount } from "@/lib/account";
 import { playStartChime } from "@/lib/chime";
 import { useNight } from "@/lib/use-night";
+import { SignInProblem } from "../account/SignInProblem";
 import { NameForm } from "../NameForm";
 import { Clouds, PARTING, TwinklingStars } from "./Clouds";
 
@@ -14,15 +16,17 @@ const FADE = 0.35;
 interface Props {
   /** The name is saved: the clouds open. */
   leaving: boolean;
-  onStart: () => void;
   onGone: () => void;
 }
 
 /** Clouds over the map with the question for the name. They part when the learner starts. */
-export function CloudIntro({ leaving, onStart, onGone }: Props) {
+export function CloudIntro({ leaving, onGone }: Props) {
   const night = useNight();
   const still = useReducedMotion() ?? false;
   const [muted, setMuted] = useState(false);
+  const account = useAccount();
+  // Coming back from Google: the name arrives with the progress.
+  const waiting = !leaving && (account.status === "connecting" || (account.status === "on" && account.saving === "saving"));
 
   useEffect(() => {
     if (!leaving) return;
@@ -69,16 +73,29 @@ export function CloudIntro({ leaving, onStart, onGone }: Props) {
             <h1 id="welcome-title" className="text-3xl leading-tight font-black text-balance">
               Schön, dass du da bist!
             </h1>
-            <p className="text-lg text-balance">Wie heißt du? Mit deinem Namen stellst du dich hier bald auf Bangla vor.</p>
-            <NameForm
-              label="Los geht’s!"
-              inviting
-              onSaved={() => {
-                if (!muted) playStartChime();
-                onStart();
-              }}
-            />
-            <p className="text-base text-muted">Dein Name wird nur auf diesem Gerät gespeichert.</p>
+            {waiting ? (
+              <p role="status" className="py-10 text-lg">
+                Einen Moment, dein Konto wird geöffnet …
+              </p>
+            ) : (
+              <>
+                <p className="text-lg text-balance">Wie heißt du? Mit deinem Namen stellst du dich hier bald auf Bangla vor.</p>
+                <NameForm
+                  label="Los geht’s!"
+                  inviting
+                  onSaved={() => {
+                    if (!muted) playStartChime();
+                  }}
+                />
+                <p className="text-base text-muted">Dein Name wird nur auf diesem Gerät gespeichert.</p>
+                <div>
+                  <button type="button" onClick={() => void signIn("/")} className="min-h-11 px-3 text-base font-bold underline underline-offset-4">
+                    Ich habe schon ein Konto
+                  </button>
+                  {account.status === "off" && account.problem && <SignInProblem problem={account.problem} />}
+                </div>
+              </>
+            )}
           </motion.section>
         </div>
       </div>

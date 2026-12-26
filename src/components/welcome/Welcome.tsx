@@ -12,6 +12,12 @@ export function Welcome({ children }: { children: ReactNode }) {
   const onMap = usePathname() === "/";
   const [leaving, setLeaving] = useState(false);
   const asking = progress !== null && !progress.name;
+  // The name is there, typed or from the account: the clouds open.
+  const [wasAsking, setWasAsking] = useState(asking);
+  if (asking !== wasAsking) {
+    setWasAsking(asking);
+    setLeaving(!asking);
+  }
   const finish = useCallback(() => setLeaving(false), []);
 
   // The adventure always starts on the map.
@@ -22,7 +28,7 @@ export function Welcome({ children }: { children: ReactNode }) {
   return (
     <>
       <div inert={asking}>{(!asking || onMap) && children}</div>
-      {(asking || leaving) && <CloudIntro leaving={leaving} onStart={() => setLeaving(true)} onGone={finish} />}
+      {(asking || leaving) && <CloudIntro leaving={leaving} onGone={finish} />}
     </>
   );
 }

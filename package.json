@@ -19,6 +19,7 @@
     "audio:missing": "node scripts/audio-missing.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
