@@ -1,9 +1,11 @@
 "use client";
 
 import type { Item } from "@/data/types";
+import { characterOf } from "@/lib/characters";
 import { setShowBangla } from "@/lib/progress";
 import { AudioButton } from "../AudioButton";
 import { Phonetic } from "../Phonetic";
+import { Character } from "./Character";
 
 const registerLabels = {
   tumi: "vertraut · tumi (du)",
@@ -13,9 +15,11 @@ const registerLabels = {
 
 export function ItemCard({ item, showBangla }: { item: Item; showBangla: boolean }) {
   const register = registerLabels[item.register];
+  const person = characterOf(item);
   return (
     <article className="pixel-box flex flex-col items-center gap-4 bg-paper px-4 py-6 text-center">
       {register && <p className="border-2 border-ink bg-rose px-2 py-0.5 text-sm font-bold">{register}</p>}
+      {person && <Character id={person} named />}
       <p className="text-4xl leading-tight font-semibold">
         <Phonetic text={item.germanPhonetic} />
       </p>

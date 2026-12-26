@@ -1,3 +1,4 @@
+import type { CharacterId } from "@/data/speakers";
 import { Grid, color, ramp, type Color } from "./grid";
 import { cloth, gold, plaster, rose, sun, teal, white } from "./palette";
 import { animated, type Sheet } from "./sheet";
@@ -30,9 +31,12 @@ interface Person {
   /** Main colours of the clothes, light to dark. */
   top: Color[];
   bottom: Color[];
-  wear: "sari" | "panjabi" | "shirt" | "coat";
-  style?: "short" | "bun" | "long" | "cap" | "ponytail";
+  wear: "sari" | "panjabi" | "shirt" | "coat" | "kameez";
+  style?: "short" | "bun" | "long" | "cap" | "ponytail" | "bob" | "braid" | "curly";
+  /** A hairband. */
+  band?: Color[];
   beard?: boolean;
+  moustache?: boolean;
   glasses?: boolean;
   child?: boolean;
   /** What the arms do. */
@@ -43,7 +47,7 @@ interface Person {
 const waving: ([number, number] | null)[] = [[19, 9], [21, 11], [19, 9], [21, 11], [19, 9], [21, 11], null, null];
 
 function person(description: Person): Sheet {
-  const { hair = black, top, bottom, wear, style = "short", beard, glasses, child, does } = description;
+  const { hair = black, top, bottom, wear, style = "short", band, beard, moustache, glasses, child, does } = description;
   const paint = (grid: Grid, frame: number) => {
     const small = child ? 5 : 0;
     const bob = does === "talk" && frame % 4 === 1 ? 1 : 0;
@@ -57,7 +61,24 @@ function person(description: Person): Sheet {
     if (style === "bun") grid.ellipse(11, y - 1, 3, 2.6, hair[1]!).set(10, y - 2, hair[0]!).rect(13, y - 1, 1, 1, rose[0]!);
     if (style === "ponytail") grid.ellipse(4, y + 6, 2.2, 4, hair[1]!).rect(5, y + 3, 1, 2, rose[1]!);
 
-    if (wear === "sari") {
+    if (style === "bob") grid.rect(4, y + 3, 14, 8, hair[2]!).rect(5, y + 11, 3, 1, hair[2]!).rect(14, y + 11, 3, 1, hair[2]!);
+    if (style === "curly") for (const [px, py] of [[5, 3], [6, 0], [9, -1], [13, -1], [16, 1], [17, 4]] as const) grid.ellipse(px, y + py, 2, 2, hair[1]!).set(px - 1, y + py - 1, hair[0]!);
+
+    if (wear === "kameez") {
+      // A long top over loose trousers, with a scarf across the shoulder
+      grid.rect(7, 24, 3, feet - 24, bottom[1]!).rect(12, 24, 3, feet - 24, bottom[2]!);
+      grid.rect(7, feet, 3, 1, skin[2]!).rect(12, feet, 3, 1, skin[2]!);
+      for (let py = shoulder; py < 25; py++) {
+        const half = py < 18 ? 4.6 : 4.2 + (py - 18) * 0.25;
+        for (let px = Math.round(11 - half); px < Math.round(11 + half); px++) {
+          const across = (px - 11 + half) / (2 * half);
+          grid.set(px, py, py === 24 ? bottom[0]! : top[across < 0.4 ? 0 : across < 0.75 ? 1 : 2]!);
+        }
+      }
+      grid.rect(10, shoulder - 1, 3, 1, skin[1]!);
+      for (let i = 0; i < 8; i++) grid.rect(7 + i, shoulder + 7 - i, 2, 2, bottom[i % 3 ? 0 : 1]!);
+      grid.rect(14, shoulder, 2, 8, bottom[1]!).rect(14, shoulder + 8, 2, 1, gold);
+    } else if (wear === "sari") {
       for (let py = shoulder; py < feet; py++) {
         const half = py < 20 ? 4.5 - (py > 16 ? 0.7 : 0) : 4.2 + (py - 20) * 0.22;
         for (let px = Math.round(11 - half); px < Math.round(11 + half); px++) {
@@ -106,6 +127,12 @@ function person(description: Person): Sheet {
     });
     if (blink) grid.rect(7, y + 7, 2, 1, eye).rect(13, y + 7, 2, 1, eye);
     if (beard) grid.rect(6, y + 8, 10, 2, (px) => hair[px < 9 ? 0 : 1]!).rect(7, y + 10, 8, 1, hair[1]!).rect(9, y + 8, 4, 1, lips).rect(9, y + 11, 4, 1, hair[2]!);
+    if (moustache) grid.rect(9, y + 8, 5, 1, hair[1]!);
+    if (band) grid.rect(6, y + 2, 10, 1, (px) => band[px < 10 ? 0 : 1]!);
+    if (style === "braid") {
+      for (let i = 0; i < 9; i++) grid.rect(i % 3 === 2 ? 5 : 4, y + 8 + i, i % 3 === 2 ? 1 : 3, 1, hair[i % 3]!);
+      grid.rect(4, y + 17, 3, 1, rose[1]!).rect(5, y + 18, 1, 1, hair[1]!);
+    }
     if (glasses) for (const px of [6, 12]) grid.rect(px, y + 5, 4, 1, rims).rect(px, y + 8, 4, 1, rims).rect(px, y + 6, 1, 2, rims).rect(px + 3, y + 6, 1, 2, rims).rect(10, y + 6, 2, 1, rims);
     if (style === "cap") grid.rect(6, y - 1, 10, 1, white).rect(5, y, 12, 3, (px) => (px < 9 ? white : px < 14 ? plaster[0]! : plaster[1]!)).rect(5, y + 2, 12, 1, plaster[2]!);
     if (wear === "sari") grid.set(11, y + 5, rose[1]!);
@@ -133,6 +160,26 @@ export const people: Record<string, Sheet> = {
   traveller: person({ top: sun, bottom: jeans, wear: "shirt", glasses: true, does: "wave" }),
   doctor: person({ top: cream, bottom: jeans, wear: "coat", style: "ponytail", does: "wave" }),
   guard: person({ top: jeans, bottom: ramp("#5f6a94 #454e74 #2f3654"), wear: "shirt", does: "wave" }),
+};
+
+const brown = ramp("#8a5f49 #5e3d30 #3f2822");
+const navy = ramp("#7f8fd0 #4d5ca6 #333f7a");
+
+/** Everyone who talks in the lessons. Made up as well, and each one easy to recognise. */
+export const cast: Record<CharacterId, Sheet> = {
+  mutter: people.mother!,
+  nachbarin: person({ hair: grey, top: violet, bottom: violet, wear: "sari", style: "bun", glasses: true, does: "talk" }),
+  gast: person({ hair: grey, top: teal, bottom: cream, wear: "panjabi", moustache: true, does: "talk" }),
+  fahim: person({ top: navy, bottom: khaki, wear: "shirt", does: "talk" }),
+  sadman: person({ top: cloth, bottom: jeans, wear: "shirt", glasses: true, does: "talk" }),
+  alvi: person({ hair: brown, top: sun, bottom: jeans, wear: "shirt", style: "curly", does: "talk" }),
+  tanvir: person({ top: leaf, bottom: cream, wear: "panjabi", beard: true, does: "talk" }),
+  shefa: person({ top: rose, bottom: sun, wear: "kameez", style: "long", does: "talk" }),
+  subah: person({ top: sun, bottom: teal, wear: "kameez", style: "ponytail", does: "talk" }),
+  shaira: person({ hair: brown, top: violet, bottom: rose, wear: "kameez", style: "bun", glasses: true, does: "talk" }),
+  meem: person({ top: leaf, bottom: navy, wear: "kameez", style: "bob", band: cloth, does: "talk" }),
+  afra: person({ hair: brown, top: teal, bottom: cloth, wear: "kameez", style: "long", band: sun, does: "talk" }),
+  anika: person({ top: cloth, bottom: cream, wear: "kameez", style: "braid", does: "talk" }),
 };
 
 /** For drivers, who are drawn with their vehicles. */

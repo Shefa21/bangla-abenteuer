@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { isBossLevel } from "../src/data/course.ts";
 import { levels as rawLevels } from "../src/data/levels.ts";
 import type { Level, Spoken } from "../src/data/types.ts";
+import { characterOf } from "../src/lib/characters.ts";
 import { createExercises, isAmbiguous, materialFor, type Exercise, type Material } from "../src/lib/exercises.ts";
 import { cleanName, withName } from "../src/lib/personal.ts";
 import { seededRandom } from "../src/lib/random.ts";
@@ -168,4 +169,13 @@ test("names are cleaned before they are used", () => {
   const cases = { "  Jörg ": "Jörg", "Hans-Peter": "Hans-Peter", "Anna   Lena": "Anna Lena", "O’Neil": "O’Neil", "{name}": "name", "**Tom**/(x)": "Tomx", "$& 7 🙂": "" };
   for (const [typed, clean] of Object.entries(cases)) assert.equal(cleanName(typed), clean);
   assert.equal(cleanName("a".repeat(50)).length, 20);
+});
+
+test("cards and questions show the person who talks or is named", () => {
+  const spoken = (bangla: string, speaker?: string) => ({ id: "x", germanPhonetic: "", bangla, german: "", speaker }) as Spoken;
+  assert.equal(characterOf(spoken("আমি শেফার বন্ধু")), "shefa", "with an ending");
+  assert.equal(characterOf(spoken("ফাহিম, সাহায্য লাগবে?", "learner")), "fahim", "talked to by the learner");
+  assert.equal(characterOf(spoken("ও আমার বন্ধু আনিকা।", "shefa")), "shefa", "the speaker comes first");
+  assert.equal(characterOf(spoken("আমার নাম Anika", "learner")), null, "a learner with the same name");
+  assert.equal(characterOf(spoken("আমি ভালো আছি")), null);
 });

@@ -3,7 +3,7 @@ import type { Level } from "../types.ts";
 /**
  * Chapter 2: Freunde & Gefühle.
  *
- * The learner meets Shefa's friends Rafi and Mitu, so nearly everything uses "tumi".
+ * The learner meets Shefa's friends Fahim, Subah and Anika, so nearly everything uses "tumi".
  * Bangla has one word, "o", for he and she; the tips point it out.
  *
  * Phonetics: as in chapter 1. "hä" (yes) is the only word written with "ä", because
@@ -141,10 +141,10 @@ export const chapter02: Level[] = [
       lines: [
         {
           id: "l06-d1",
-          speaker: "rafi",
-          germanPhonetic: "**as**-ssa-la-mu **a**-la-i-kum! **ah**-mi **ra**-fi. **to**-mar **nam** **ki**?",
-          bangla: "আসসালামু আলাইকুম! আমি রাফি। তোমার নাম কী?",
-          german: "Hallo! Ich bin Rafi. Wie heißt du?",
+          speaker: "fahim",
+          germanPhonetic: "**as**-ssa-la-mu **a**-la-i-kum! **ah**-mi **fa**-him. **to**-mar **nam** **ki**?",
+          bangla: "আসসালামু আলাইকুম! আমি ফাহিম। তোমার নাম কী?",
+          german: "Hallo! Ich bin Fahim. Wie heißt du?",
         },
         {
           id: "l06-d2",
@@ -156,7 +156,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l06-d3",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**tu**-mi **ar** **sche**-fa **bon**-dhu?",
           bangla: "তুমি আর শেফা বন্ধু?",
           german: "Seid ihr befreundet, du und Shefa?",
@@ -171,7 +171,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l06-d5",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**khub** **bha**-lo! **bo**-scho, **tscha** **kha**-be?",
           bangla: "খুব ভালো! বসো, চা খাবে?",
           german: "Sehr gut! Setz dich, möchtest du Tee?",
@@ -364,7 +364,7 @@ export const chapter02: Level[] = [
     kind: "teach",
     number: 8,
     title: "Das gefällt mir!",
-    situation: "Draußen gießt es, also macht ihr es euch bei Shefa gemütlich. Rafi sucht Musik aus und will wissen, was du magst.",
+    situation: "Draußen gießt es, also macht ihr es euch bei Shefa gemütlich. Subah sucht Musik aus und will wissen, was du magst.",
     words: [
       {
         id: "l08-w1",
@@ -485,11 +485,11 @@ export const chapter02: Level[] = [
       },
     ],
     dialogue: {
-      scene: "Regentag in Shefas Wohnzimmer, Rafi dreht die Musik auf",
+      scene: "Regentag in Shefas Wohnzimmer, Subah dreht die Musik auf",
       lines: [
         {
           id: "l08-d1",
-          speaker: "rafi",
+          speaker: "subah",
           germanPhonetic: "**to**-mar **bang**-la **gan** **bha**-lo **la**-ge?",
           bangla: "তোমার বাংলা গান ভালো লাগে?",
           german: "Magst du Lieder auf Bangla?",
@@ -504,7 +504,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l08-d3",
-          speaker: "rafi",
+          speaker: "subah",
           germanPhonetic: "**ar** **brisch**-ti? **brisch**-ti **bha**-lo **la**-ge?",
           bangla: "আর বৃষ্টি? বৃষ্টি ভালো লাগে?",
           german: "Und Regen? Magst du Regen?",
@@ -519,7 +519,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l08-d5",
-          speaker: "rafi",
+          speaker: "subah",
           germanPhonetic: "**at**-tscha! **kal**-ke **am**-ra **ssi**-ne-ma **dekh**-bo. **tu**-mi **ahsch**-be?",
           bangla: "আচ্ছা! কালকে আমরা সিনেমা দেখবো। তুমি আসবে?",
           german: "Alles klar! Morgen schauen wir einen Film. Kommst du?",
@@ -539,7 +539,7 @@ export const chapter02: Level[] = [
     kind: "teach",
     number: 9,
     title: "Ich bin für dich da",
-    situation: "Rafi zieht um und steht zwischen lauter Kisten im Treppenhaus. Du kommst genau im richtigen Moment vorbei.",
+    situation: "Fahim zieht um und steht zwischen lauter Kisten im Treppenhaus. Du kommst genau im richtigen Moment vorbei.",
     words: [
       {
         id: "l09-w1",
@@ -658,18 +658,18 @@ export const chapter02: Level[] = [
       },
     ],
     dialogue: {
-      scene: "Im Treppenhaus, Rafi trägt drei Kisten auf einmal",
+      scene: "Im Treppenhaus, Fahim trägt drei Kisten auf einmal",
       lines: [
         {
           id: "l09-d1",
           speaker: "learner",
-          germanPhonetic: "**ra**-fi, **scha**-hadsch-dscho **lag**-be?",
-          bangla: "রাফি, সাহায্য লাগবে?",
-          german: "Rafi, brauchst du Hilfe?",
+          germanPhonetic: "**fa**-him, **scha**-hadsch-dscho **lag**-be?",
+          bangla: "ফাহিম, সাহায্য লাগবে?",
+          german: "Fahim, brauchst du Hilfe?",
         },
         {
           id: "l09-d2",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**hä**, **ek**-tu **lag**-be. **sso**-ri!",
           bangla: "হ্যাঁ, একটু লাগবে। সরি!",
           german: "Ja, ein bisschen. Entschuldige!",
@@ -684,7 +684,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l09-d4",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**o**-nek **dhon**-no-bad! **ah**-mi **e**-khon **khub** **klan**-to.",
           bangla: "অনেক ধন্যবাদ! আমি এখন খুব ক্লান্ত।",
           german: "Vielen Dank! Ich bin jetzt sehr müde.",
@@ -699,7 +699,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l09-d6",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**tu**-mi **khub** **bha**-lo!",
           bangla: "তুমি খুব ভালো!",
           german: "Du bist wirklich klasse!",
@@ -711,20 +711,20 @@ export const chapter02: Level[] = [
     kind: "boss",
     number: 10,
     title: "Ein Abend auf dem Dach",
-    situation: "Lichterketten, Musik und ganz Dhaka unter euch: Shefa hat alle eingeladen, auch Mitu, die du noch nicht kennst.",
+    situation: "Lichterketten, Musik und ganz Dhaka unter euch: Shefa hat alle eingeladen, auch Anika, die du noch nicht kennst.",
     dialogue: {
       scene: "Auf Shefas Dachterrasse, es läuft leise Musik",
       lines: [
         {
           id: "l10-d1",
           speaker: "shefa",
-          germanPhonetic: "**ah**-scho, **bo**-scho! **o** **ah**-mar **bon**-dhu **mi**-tu.",
-          bangla: "আসো, বসো! ও আমার বন্ধু মিতু।",
-          german: "Komm, setz dich! Das ist meine Freundin Mitu.",
+          germanPhonetic: "**ah**-scho, **bo**-scho! **o** **ah**-mar **bon**-dhu **a**-ni-ka.",
+          bangla: "আসো, বসো! ও আমার বন্ধু আনিকা।",
+          german: "Komm, setz dich! Das ist meine Freundin Anika.",
         },
         {
           id: "l10-d2",
-          speaker: "mitu",
+          speaker: "anika",
           germanPhonetic: "**as**-ssa-la-mu **a**-la-i-kum! **to**-mar **nam** **ki**?",
           bangla: "আসসালামু আলাইকুম! তোমার নাম কী?",
           german: "Hallo! Wie heißt du?",
@@ -739,7 +739,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l10-d4",
-          speaker: "mitu",
+          speaker: "anika",
           germanPhonetic: "**tu**-mi **bang**-la **pa**-ro? **khub** **schun**-dor!",
           bangla: "তুমি বাংলা পারো? খুব সুন্দর!",
           german: "Du kannst Bangla? Wie schön!",
@@ -754,7 +754,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l10-d6",
-          speaker: "mitu",
+          speaker: "anika",
           germanPhonetic: "**ar** **to**-mar **ki** **bha**-lo **la**-ge?",
           bangla: "আর তোমার কী ভালো লাগে?",
           german: "Und was magst du so?",
@@ -770,13 +770,13 @@ export const chapter02: Level[] = [
         {
           id: "l10-d8",
           speaker: "shefa",
-          germanPhonetic: "**ra**-fi, **to**-mar **mon** **kha**-rap **ke**-no? **ki** **ho**-je-tsche?",
-          bangla: "রাফি, তোমার মন খারাপ কেন? কী হয়েছে?",
-          german: "Rafi, warum bist du traurig? Was ist los?",
+          germanPhonetic: "**fa**-him, **to**-mar **mon** **kha**-rap **ke**-no? **ki** **ho**-je-tsche?",
+          bangla: "ফাহিম, তোমার মন খারাপ কেন? কী হয়েছে?",
+          german: "Fahim, warum bist du traurig? Was ist los?",
         },
         {
           id: "l10-d9",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**sso**-ri, **ah**-mi **ahdsch**-ke **khub** **klan**-to.",
           bangla: "সরি, আমি আজকে খুব ক্লান্ত।",
           german: "Entschuldigt, ich bin heute sehr müde.",
@@ -791,7 +791,7 @@ export const chapter02: Level[] = [
         },
         {
           id: "l10-d11",
-          speaker: "rafi",
+          speaker: "fahim",
           germanPhonetic: "**o**-nek **dhon**-no-bad! **e**-khon **ah**-mi **khub** **khu**-schi.",
           bangla: "অনেক ধন্যবাদ! এখন আমি খুব খুশি।",
           german: "Vielen Dank! Jetzt bin ich sehr froh.",

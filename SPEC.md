@@ -15,7 +15,8 @@ A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla.
 - **The app is for everyone.** No couple talk, pet names or private details. Never assume the learner's gender, age, family or reason for learning.
 - **Learners get Bangladeshi Bangla: the standard spoken language of Dhaka.** No literary Bangla, no heavy dialect, no words from West Bengal: "pani", not "jol"; "gosol", not "snan"; "nasta", not "jolkhabar". The content check rejects such words. When in doubt, follow the Peace Corps course "Introduction to Bangla Language" for Bangladesh.
 - **No grammar drills.** Topics: greetings, visiting a family, friends and feelings, food, everyday reactions, getting around Dhaka, emergencies.
-- **The story:** the learner stays with a friend, Shefa, in Dhaka and meets her family, her friends Rafi and Mitu, neighbours and the city. Avoid "mein Freund" and "Shefas Freund" in the German where it could sound like a couple.
+- **The story:** the learner stays with a friend, Shefa, in Dhaka and meets her family, her friends, neighbours and the city. Avoid "mein Freund" and "Shefas Freund" in the German where it could sound like a couple.
+- **The friends:** Fahim, Sadman, Alvi and Tanvir (men), Shefa, Subah, Shaira, Meem, Afra and Anika (women). Use only these names, and let the same people come back. Each has a pixel character of their own (`cast` in `src/components/pixel-art/people.ts`), as do the older people. It appears in dialogues, and on cards and questions when the person talks or is named.
 - **Tumi or apni:** tumi between the learner and Shefa or other friends; apni to her parents, elders and strangers. Shefa's mother may say tumi to the learner, but the answer uses apni. Every item has a `register` field, and tips explain the difference briefly in German where it matters.
 - Mark any Bangla you are unsure of with `needsReview: true`. Never guess silently.
 

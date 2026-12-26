@@ -3,8 +3,10 @@
 import { useState } from "react";
 import type { Spoken } from "@/data/types";
 import type { ChoiceExercise, Exercise, GapExercise, Option, OrderExercise, PairsExercise, ReplyExercise } from "@/lib/exercises";
+import { characterOf, speakerOf } from "@/lib/characters";
 import { AudioButton } from "../AudioButton";
 import { Phonetic } from "../Phonetic";
+import { Character } from "./Character";
 import { Bubble } from "./DialogueView";
 
 interface Shared {
@@ -48,11 +50,18 @@ const card = "pixel-box flex flex-col items-center gap-4 bg-paper px-4 py-6 text
 const big = "text-3xl leading-tight font-semibold";
 const choiceButton = "pixel-box min-h-14 px-4 py-3 text-lg font-bold enabled:active:translate-1 enabled:active:shadow-none disabled:cursor-default";
 
+/** Whoever says the line in question, or is named in it. */
+function Person({ item }: { item: Spoken }) {
+  const id = characterOf(item);
+  return id && <Character id={id} named />;
+}
+
 function Prompt({ exercise, onCannotListen }: { exercise: ChoiceExercise | GapExercise | ReplyExercise; onCannotListen: () => void }) {
   switch (exercise.type) {
     case "meaning":
       return (
         <div className={card}>
+          <Person item={exercise.item} />
           <p className={big}>
             <Phonetic text={exercise.item.germanPhonetic} />
           </p>
@@ -62,21 +71,27 @@ function Prompt({ exercise, onCannotListen }: { exercise: ChoiceExercise | GapEx
     case "phonetic":
       return (
         <div className={card}>
+          <Person item={exercise.item} />
           <p className="text-2xl font-extrabold">{exercise.item.german}</p>
         </div>
       );
-    case "listen":
+    case "listen": {
+      // Someone who is only named in the line would give the answer away.
+      const speaker = speakerOf(exercise.item);
       return (
         <div className={card}>
+          {speaker && <Character id={speaker} named />}
           <AudioButton item={exercise.item} onUnavailable={onCannotListen} />
           <button type="button" onClick={onCannotListen} className="min-h-11 px-2 text-base font-bold underline underline-offset-4">
             Ich kann gerade nichts hören
           </button>
         </div>
       );
+    }
     case "gap":
       return (
         <div className={card}>
+          <Person item={exercise.item} />
           <p className={big}>
             {exercise.words.map((word, index) => (
               <span key={index}>
@@ -92,8 +107,17 @@ function Prompt({ exercise, onCannotListen }: { exercise: ChoiceExercise | GapEx
           <p className="text-xl font-extrabold">{exercise.item.german}</p>
         </div>
       );
-    case "reply":
-      return <Bubble line={exercise.prompt} audio />;
+    case "reply": {
+      const speaker = speakerOf(exercise.prompt);
+      return (
+        <div className="flex items-end gap-3">
+          {speaker && <Character id={speaker} />}
+          <div className="min-w-0 grow">
+            <Bubble line={exercise.prompt} />
+          </div>
+        </div>
+      );
+    }
   }
 }
 
@@ -199,6 +223,7 @@ function Order({ exercise, answered, onAnswer }: Shared & { exercise: OrderExerc
   return (
     <>
       <div className={card}>
+        <Person item={exercise.item} />
         <p className="text-xl font-extrabold">{exercise.item.german}</p>
         <ol className="flex flex-wrap items-center justify-center gap-2">
           {Array.from({ length }, (_, place) => {
