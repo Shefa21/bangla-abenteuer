@@ -1,4 +1,4 @@
-import { LEVELS_PER_CHAPTER, TOTAL_LEVELS } from "./course";
+import { LEVELS_PER_CHAPTER, TOTAL_LEVELS } from "./course.ts";
 
 export interface Biome {
   id: string;

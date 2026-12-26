@@ -10,7 +10,8 @@ export interface Spoken {
   germanPhonetic: string;
   bangla: string;
   german: string;
-  needsReview?: boolean;
+  /** A question for a native speaker, in English. Remove it once it is answered. */
+  needsReview?: string;
 }
 
 /** A word ("l01-w1"), phrase ("l01-p1") or sentence ("l01-s1"). */
