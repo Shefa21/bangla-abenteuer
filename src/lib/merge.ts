@@ -35,6 +35,7 @@ export function mergeProgress(base: Progress | null, local: Progress, remote: Pr
   const merged: Progress = {
     version: remote.version,
     name: pick("name") || local.name,
+    player: pick("player"),
     showBangla: pick("showBangla"),
     dayTime: pick("dayTime"),
     slowSpeech: pick("slowSpeech"),

@@ -147,7 +147,7 @@ function LoadedMap({ progress }: { progress: Progress }) {
             )}
           </section>
         ))}
-        <LearnerAvatar number={startLevel} size={size} />
+        <LearnerAvatar number={startLevel} size={size} player={progress.player} />
       </div>
       {blocked && <AccessDialog access={blocked} stars={stars} onClose={() => setBlocked(null)} />}
       {lockedQuest !== null && (

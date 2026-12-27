@@ -10,7 +10,7 @@ const full = [day, day, day];
 const starsUpTo = (last: number): Stars => Object.fromEntries(Array.from({ length: last }, (_, i) => [i + 1, full]));
 const lastWritten = levels.length;
 /** What old data gets for the fields it does not have. */
-const defaults = { quests: [], reviews: {}, favorites: [], notes: [], dayTime: "auto", slowSpeech: false, resets: 0 };
+const defaults = { player: "shirt", quests: [], reviews: {}, favorites: [], notes: [], dayTime: "auto", slowSpeech: false, resets: 0 };
 
 /** A small stand-in for the browser's storage. */
 let store: Map<string, string>;

@@ -1,5 +1,6 @@
 import { color, glow, ramp } from "./grid";
 import { pink } from "./palette";
+import type { Player } from "@/lib/progress";
 import { animated, still, type Sheet } from "./sheet";
 
 const cloudTones = ramp("#ffffff #f7f4fb #dcdcf0 #b9bfe0");
@@ -207,6 +208,111 @@ export const learnerWalk: Sheet = animated(
   },
   { motion: "walk" },
 );
+
+/** Long dark hair, big brown eyes, and a simple lavender dress with a belt. */
+const dressColors = {
+  o: color("#241815"),
+  H: color("#6a4436"),
+  h: color("#3f2822"),
+  d: color("#2a1915"),
+  s: color("#f0bb92"),
+  S: color("#cf9470"),
+  r: color("#f4a3a3"),
+  m: color("#c25a6a"),
+  e: color("#1e1420"),
+  i: color("#5a3426"),
+  j: color("#8a5a40"),
+  w: color("#ffffff"),
+  L: color("#e2d3fa"),
+  l: color("#c4aef0"),
+  D: color("#9a82cf"),
+  b: color("#7f67b5"),
+  k: color("#8a4a5e"),
+  K: color("#5e2f3f"),
+};
+const dressHead = [
+  "....oooooooo....",
+  "..oohHHHHhhhoo..",
+  ".ohHHHHHhhhhhdo.",
+  "ohHHhhhhhhhhhhdo",
+  "ohHhhhhhhhhhhhdo",
+  "ohhhsssshsssshdo",
+  "ohhssssssssssddo",
+  "ohseeesssseeesdo",
+  "ohswiesssswiesdo",
+  "ohsejessssejesdo",
+  "ohhrsssSSsssrhdo",
+  "ohhosssmmsssohdo",
+  "ohhoooossooooddo",
+];
+const dressBody = [
+  "ohhhoossssoohhdo",
+  "ohhoLLLllllDohdo",
+  "ohoLLLLlllllDodo",
+  "oosoLLLllllDosoo",
+  ".oSoLLllllllDoS.",
+  ".oSobbbbbbbbboSo",
+  ".osoLLLlllllDoso",
+  "..oLLLllllllDDo.",
+  ".oLLLllllllllDDo",
+  ".oooooooooooooo.",
+  "....oso..oso....",
+  "...okKo..okKo...",
+];
+/** Seen from the right, walking to the right. */
+const dressSideHead = [
+  "....oooooooo....",
+  "..oohHHHHHhhoo..",
+  ".ohhHHHHHhhhhho.",
+  "ohhhhHHhhhhhhho.",
+  "ohhhhhhhhhhhhho.",
+  "ohhhhhhhhhssssso",
+  "ohhhhhhhhsssseeo",
+  "ohhhhhhhSssswieo",
+  "ohhhhhhhSsssejeo",
+  "ohhhhhhhSssrssso",
+  "ohhhhhhoSssssmso",
+  "ohhhhhho.oossoo.",
+  "ohhhhho..osso...",
+];
+const dressSideBody = ["ohhhho..osso....", ".ohhoLLLllDDo...", "..ohLLLsSlDDo...", "...oLLLsSlDDo..."];
+const dressSteps: string[][] = [
+  ["...oLLLllllDo...", "...obbbbbbbbo...", "...oLLLllllDo...", "..oLLLllllllDo..", "..oooooooooooo..", "...oso....oso...", "..oso......oso..", ".okKo......okKo."],
+  ["...oLLLllllDo...", "...obbbbbbbbo...", "...oLLLllllDo...", "...oLLLlllllDo..", "...ooooooooooo..", "......osoos.....", "......osoos.....", ".....okKokKo...."],
+  ["...oLLLllllDo...", "...obbbbbbbbo...", "...oLLLllllDo...", "..oLLLllllllDo..", "..oooooooooooo..", "....oso..oso....", "...oso....oso...", "..okKo....okKo.."],
+  ["...oLLLllllDo...", "...obbbbbbbbo...", "...oLLLllllDo...", "...oLLLlllllDo..", "...ooooooooooo..", "......osoos.....", "......osoos.....", ".....okKokKo...."],
+];
+
+const dressIdle: Sheet = animated(
+  16,
+  26,
+  3,
+  (grid, _night, frame) => {
+    const lift = frame === 1 ? 0 : 1;
+    grid.rows(0, 13, dressBody, dressColors).rows(0, lift, dressHead, dressColors);
+    if (frame === 2) grid.rows(3, lift + 7, ["sss....sss", "eee....eee", "sss....sss"], dressColors);
+    grid.shadow(8, 24.4, 8, 1.6);
+  },
+  { motion: "learner" },
+);
+
+const dressWalk: Sheet = animated(
+  16,
+  26,
+  4,
+  (grid, _night, frame) => {
+    const lift = frame % 2 ? 0 : 1;
+    grid.rows(0, 17, dressSteps[frame]!, dressColors).rows(0, 13, dressSideBody, dressColors).rows(0, lift, dressSideHead, dressColors);
+    grid.shadow(8, 24.4, 8, 1.6);
+  },
+  { motion: "walk" },
+);
+
+/** The two players the learner can choose from, standing and walking. */
+export const players: Record<Player, { idle: Sheet; walk: Sheet }> = {
+  shirt: { idle: learnerIdle, walk: learnerWalk },
+  dress: { idle: dressIdle, walk: dressWalk },
+};
 
 export const smoke: Sheet = still(9, 9, (grid) => {
   grid.ellipse(4, 4, 4, 4, color("#ffffff", 9)).ellipse(5, 5, 2.6, 2.6, color("#e4e0ee", 9)).ellipse(3, 3, 2, 2, color("#ffffff", 13));

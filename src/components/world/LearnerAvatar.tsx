@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AVATAR, avatarSpot, avatarWalk, type MapSize } from "@/lib/map-layout";
-import { learnerIdle, learnerWalk } from "../pixel-art/shared";
+import type { Player } from "@/lib/progress";
+import { players } from "../pixel-art/shared";
 import { SheetSprite } from "./SheetSprite";
 
 /** The level the avatar stood at when the map was last open, so it can walk on from there. */
@@ -12,7 +13,7 @@ const WALK_DELAY = 700;
 /** Milliseconds per pixel of way. */
 const PACE = 9;
 
-export function LearnerAvatar({ number, size }: { number: number; size: MapSize }) {
+export function LearnerAvatar({ number, size, player }: { number: number; size: MapSize; player: Player }) {
   const placeRef = useRef<HTMLDivElement>(null);
   const turnRef = useRef<HTMLDivElement>(null);
   const [from] = useState(() => {
@@ -74,7 +75,7 @@ export function LearnerAvatar({ number, size }: { number: number; size: MapSize 
     >
       <div ref={turnRef}>
         {/* The glowing level lights the avatar up at night, so it always keeps its day colours. */}
-        <SheetSprite key={String(walking)} sheet={walking ? learnerWalk : learnerIdle} scale={scale} night={false} />
+        <SheetSprite key={String(walking)} sheet={walking ? players[player].walk : players[player].idle} scale={scale} night={false} />
       </div>
     </div>
   );

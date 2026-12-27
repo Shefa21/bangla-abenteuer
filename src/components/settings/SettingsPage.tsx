@@ -48,9 +48,9 @@ export function SettingsPage() {
         </Card>
       )}
 
-      <Card title="Wie heißt du?">
+      <Card title="Name und Figur">
         {/* A new key fills in the new name after a file was loaded. */}
-        <NameForm key={progress.name} name={progress.name} label="Name speichern" onSaved={() => setNameSaved(true)} />
+        <NameForm key={`${progress.name}-${progress.player}`} name={progress.name} player={progress.player} label="Speichern" onSaved={() => setNameSaved(true)} />
         <p role="status" className={nameSaved ? "text-base font-bold" : "hidden"}>
           {nameSaved && "Gespeichert!"}
         </p>

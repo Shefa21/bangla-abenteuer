@@ -21,11 +21,15 @@ export interface Note {
 
 const dayTimes = ["auto", "day", "night"] as const;
 export type DayTime = (typeof dayTimes)[number];
+export const playerKinds = ["shirt", "dress"] as const;
+export type Player = (typeof playerKinds)[number];
 
 export interface Progress {
   version: typeof VERSION;
   /** Empty until the learner has typed it on the welcome screen. */
   name: string;
+  /** Who walks over the map. */
+  player: Player;
   /** Level number -> local date (YYYY-MM-DD) of each star, in the order of the rounds. */
   stars: Stars;
   /** Chapters whose voice message was understood. Sorted, each one once. */
@@ -49,6 +53,7 @@ export interface Progress {
 const emptyProgress: Progress = {
   version: VERSION,
   name: "",
+  player: "shirt",
   stars: {},
   quests: [],
   activeDays: [],
@@ -82,7 +87,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { name, stars, quests, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech, resets } = data as Record<string, unknown>;
+  const { name, player, stars, quests, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech, resets } = data as Record<string, unknown>;
   const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
   const entries = isRecord ? Object.entries(stars) : [];
   const valid = entries.filter((entry): entry is [string, string[]] => {
@@ -113,6 +118,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     progress: {
       version: VERSION,
       name: typeof name === "string" ? cleanName(name) : "",
+      player: playerKinds.find((option) => option === player) ?? "shirt",
       stars: Object.fromEntries(valid) as Record<number, string[]>,
       quests: [...new Set(listOf(quests, isChapter))].sort((a, b) => a - b),
       activeDays: sortedDays([...validDays, ...valid.flatMap(([, dates]) => dates)]),
@@ -211,7 +217,7 @@ export function setName(name: string) {
 }
 
 /** Settings that are simply switched. */
-export function changeSettings(settings: Partial<Pick<Progress, "showBangla" | "dayTime" | "slowSpeech">>) {
+export function changeSettings(settings: Partial<Pick<Progress, "showBangla" | "dayTime" | "slowSpeech" | "player">>) {
   write({ ...read(), ...settings });
 }
 
