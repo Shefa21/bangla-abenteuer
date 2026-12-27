@@ -6,6 +6,7 @@ import { useInstallState } from "@/lib/install";
 import { totalStars } from "@/lib/path";
 import { changeSettings, exportProgress, parseProgress, resetProgress, restoreProgress, useProgress, type Progress } from "@/lib/progress";
 import { useAccount } from "@/lib/account";
+import { setMuted, useMuted } from "@/lib/sound";
 import { appConfig } from "@/config/app";
 import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
@@ -18,6 +19,7 @@ import { PixelDialog } from "../PixelDialog";
 
 const dayTimes = { auto: "Auto", day: "Tag", night: "Nacht" };
 const speeds = { normal: "Normal", slow: "Langsam" };
+const sounds = { on: "An", off: "Aus" };
 const scripts = { on: "Anzeigen", off: "Verstecken" };
 
 type Dialog = { kind: "restore"; progress: Progress } | { kind: "unreadable" } | { kind: "reset" } | { kind: "done"; text: string };
@@ -26,6 +28,7 @@ export function SettingsPage() {
   const progress = useProgress();
   const signedIn = useAccount().status === "on";
   const installState = useInstallState();
+  const muted = useMuted();
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [nameSaved, setNameSaved] = useState(false);
   if (!progress) return <Loading />;
@@ -68,6 +71,11 @@ export function SettingsPage() {
 
       <Card title="Sprechtempo">
         <Choices label="Sprechtempo" options={speeds} value={progress.slowSpeech ? "slow" : "normal"} onChange={(value) => changeSettings({ slowSpeech: value === "slow" })} />
+      </Card>
+
+      <Card title="Klänge">
+        <Choices label="Klänge" options={sounds} value={muted ? "off" : "on"} onChange={(value) => setMuted(value === "off")} />
+        <p className="text-base">Die kleinen Töne beim Start und auf der Karte. Die Aussprache hörst du immer.</p>
       </Card>
 
       <Card title="Dein Fortschritt">

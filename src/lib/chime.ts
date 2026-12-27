@@ -1,17 +1,28 @@
+import { isMuted } from "./sound";
+
 /** C5 E5 G5 C6 E6 G6, like the start of an old console game. */
-const NOTES = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+const CHIME = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+/** G5 C6 */
+const BLIP = [783.99, 1046.5];
 const STEP = 0.085;
 const VOLUME = 0.05;
 
-/** A short rising melody. Only works right after a tap; without sound nothing happens. */
-export function playStartChime() {
+/** A short rising melody. */
+export const playStartChime = () => play(CHIME, 0.5);
+
+/** Two soft, quick tones, when somebody on the map says something. */
+export const playBlip = () => play(BLIP, 0.12);
+
+/** Only works right after a tap; without sound nothing happens. `ring` is how long the last tone lasts, in seconds. */
+function play(notes: number[], ring: number) {
+  if (isMuted()) return;
   try {
     const audio = new AudioContext();
     const start = audio.currentTime + 0.03;
-    NOTES.forEach((frequency, index) => {
-      const last = index === NOTES.length - 1;
+    notes.forEach((frequency, index) => {
+      const last = index === notes.length - 1;
       const from = start + index * STEP;
-      const until = from + (last ? 0.5 : STEP * 1.6);
+      const until = from + (last ? ring : STEP * 1.6);
       const tone = audio.createOscillator();
       const volume = audio.createGain();
       tone.type = "square";
@@ -24,6 +35,6 @@ export function playStartChime() {
       if (last) tone.onended = () => void audio.close();
     });
   } catch {
-    // The game starts just as well without it.
+    // The game works just as well without it.
   }
 }

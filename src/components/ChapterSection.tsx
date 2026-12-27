@@ -4,8 +4,9 @@ import { memo, useMemo } from "react";
 import type { Chapter } from "@/data/chapters";
 import { HEADER_HEIGHT, SIDE_HEADER, nodeOffset, nodeY, trailX, type MapSize } from "@/lib/map-layout";
 import { currentLevel, getAccess, getLevel, starCount, type Stars } from "@/lib/path";
-import { sceneryFor } from "@/lib/scenery-layout";
+import { COMPANION, sceneryFor } from "@/lib/scenery-layout";
 import { LevelNode } from "./LevelNode";
+import { OrangeBeardNpc } from "./pixel-art/OrangeBeardNpc";
 import { Ambient, CloudShadows } from "./world/Ambient";
 import { Ground } from "./world/Ground";
 import { Scenery } from "./world/Scenery";
@@ -25,6 +26,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
   const next = currentLevel(stars);
   const numbers = Array.from({ length: chapter.lastLevel - chapter.firstLevel + 1 }, (_, i) => chapter.firstLevel + i);
   const items = useMemo(() => sceneryFor(chapter, size), [chapter, size]);
+  const companion = items.find((item) => item.sprite === COMPANION);
 
   return (
     <>
@@ -49,6 +51,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
             />
           </div>
         ))}
+        {companion && <OrangeBeardNpc spot={companion} size={size} night={night} />}
       </div>
       <header
         className="sticky top-(--topbar) z-20 px-3 pt-3"

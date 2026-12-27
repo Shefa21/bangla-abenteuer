@@ -1,7 +1,8 @@
 import { biomeArt, findSheet, isUnique } from "@/components/pixel-art/biomes";
 import type { BiomeArt, Cluster, Prop } from "@/components/pixel-art/biomes/types";
+import { orangeBeard } from "@/components/pixel-art/people";
 import type { Chapter } from "@/data/chapters";
-import { CHAPTER_HEIGHT, keepClear, overlaps, type Box, type MapSize } from "./map-layout";
+import { CHAPTER_HEIGHT, trailX, keepClear, overlaps, type Box, type MapSize } from "./map-layout";
 import { seededRandom, shuffle } from "./random";
 
 export interface PlacedSprite extends Box {
@@ -14,6 +15,9 @@ export interface PlacedSprite extends Box {
   /** Belongs to the main scene of the chapter. */
   main: boolean;
 }
+
+/** The companion with the orange beard. He can be tapped, so <Scenery> leaves him to <OrangeBeardNpc>. */
+export const COMPANION = "companion";
 
 /** Room between two groups. */
 const GROUP_GAP = 10;
@@ -60,6 +64,25 @@ export function sceneryFor(chapter: Chapter, size: MapSize): PlacedSprite[] {
     return group;
   };
 
+  /** Next to the trail, close to a height that is different in every chapter. */
+  function companionSpot(): PlacedSprite | null {
+    const own = seededRandom(index + 9000);
+    const wanted = CHAPTER_HEIGHT * (0.25 + own() * 0.6);
+    const [w, h] = [orangeBeard.idle.w * size.scale, orangeBeard.idle.h * size.scale];
+    let best: { score: number; box: Box } | null = null;
+    for (let top = 0; top + h <= CHAPTER_HEIGHT; top += 6) {
+      const trail = trailX(index * CHAPTER_HEIGHT + top + h, size);
+      for (let left = 6; left + w <= size.width - 6; left += 6) {
+        const score = -Math.abs(top - wanted) - Math.abs(left + w / 2 - trail) * 2;
+        if (best && score <= best.score) continue;
+        const box = { left, top, right: left + w, bottom: top + h };
+        if (isFree(box) && standsWell(box, false)) best = { score, box };
+      }
+    }
+    // He looks towards the trail.
+    return best && { ...best.box, sprite: COMPANION, flip: best.box.left + w / 2 > trailX(index * CHAPTER_HEIGHT + best.box.bottom, size), drive: 0, front: false, main: false };
+  }
+
   const landmark = art.landmarks[chapter.round % art.landmarks.length];
   if (landmark) {
     // Every spot is tried; the best one is near the wanted height and keeps most of the group.
@@ -84,6 +107,9 @@ export function sceneryFor(chapter: Chapter, size: MapSize): PlacedSprite[] {
     }
     if (best) placed.push(...best.group.map((sprite) => ({ ...sprite, main: true })));
   }
+
+  const companion = companionSpot();
+  if (companion) placed.push(companion);
 
   // Large groups first, then small ones in what is left.
   const again = art.clusters.filter((cluster) => !cluster.once);

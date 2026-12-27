@@ -7,6 +7,7 @@ import { appConfig } from "@/config/app";
 import { useAccount } from "@/lib/account";
 import { playStartChime } from "@/lib/chime";
 import { isOfferDue } from "@/lib/install";
+import { setMuted, useMuted } from "@/lib/sound";
 import { useNight } from "@/lib/use-night";
 import { AccountForm } from "../account/AccountForm";
 import { InstallStep } from "../install/InstallOffer";
@@ -28,7 +29,7 @@ interface Props {
 export function CloudIntro({ leaving, onGone }: Props) {
   const night = useNight();
   const still = useReducedMotion() ?? false;
-  const [muted, setMuted] = useState(false);
+  const muted = useMuted();
   const account = useAccount();
   const [signingIn, setSigningIn] = useState(false);
   const [offering, setOffering] = useState(isOfferDue);
@@ -71,13 +72,13 @@ export function CloudIntro({ leaving, onGone }: Props) {
               type="button"
               onClick={() => setMuted(!muted)}
               aria-pressed={!muted}
-              aria-label="Startklang"
+              aria-label="Klänge"
               className="absolute top-1 right-1 grid size-11 place-items-center text-muted"
             >
               {muted ? <VolumeX size={22} aria-hidden /> : <Volume2 size={22} aria-hidden />}
             </button>
             <div className="flex flex-col items-center gap-3">
-              <AppLogo size={96} />
+              <AppLogo size={128} />
               <p className="px-8 font-pixel text-xs leading-relaxed text-terracotta">{appConfig.appName}</p>
             </div>
             <h1 id="welcome-title" className="text-3xl leading-tight font-black text-balance">
@@ -95,9 +96,7 @@ export function CloudIntro({ leaving, onGone }: Props) {
                 <NameForm
                   label="Los geht’s!"
                   inviting
-                  onSaved={() => {
-                    if (!muted) playStartChime();
-                  }}
+                  onSaved={playStartChime}
                 />
                 <p className="text-base text-muted">Ohne Konto bleibt dein Name auf diesem Gerät.</p>
                 {account.status === "off" && (

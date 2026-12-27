@@ -35,12 +35,13 @@ interface Person {
   style?: "short" | "bun" | "long" | "cap" | "ponytail" | "bob" | "braid" | "curly";
   /** A hairband. */
   band?: Color[];
-  beard?: boolean;
+  /** "full" is a big, bushy one with a broad smile. */
+  beard?: boolean | "full";
   moustache?: boolean;
   glasses?: boolean;
   child?: boolean;
   /** What the arms do. */
-  does: "wave" | "talk" | "tray";
+  does: "wave" | "talk" | "tray" | "stand";
 }
 
 /** Raised hand while waving, frame by frame; null is an arm that hangs down. */
@@ -50,7 +51,7 @@ function person(description: Person): Sheet {
   const { hair = black, top, bottom, wear, style = "short", band, beard, moustache, glasses, child, does } = description;
   const paint = (grid: Grid, frame: number) => {
     const small = child ? 5 : 0;
-    const bob = does === "talk" && frame % 4 === 1 ? 1 : 0;
+    const bob = (does === "talk" || does === "stand") && frame % 4 === 1 ? 1 : 0;
     const y = 3 + small + bob;
     const feet = 28;
     const shoulder = 14 + small;
@@ -82,7 +83,7 @@ function person(description: Person): Sheet {
       grid.rect(2, shoulder + 5, 2, 2, skin[0]!).rect(20, shoulder + 5, 2, 2, skin[1]!);
     } else {
       grid.rect(4, shoulder + 1, 2, reach, top[0]!).rect(4, shoulder + 1 + reach, 2, 2, skin[0]!);
-      const hand = does === "wave" ? waving[frame]! : frame % 4 >= 2 ? ([19, shoulder + 3] as const) : null;
+      const hand = does === "wave" ? waving[frame]! : does === "talk" && frame % 4 >= 2 ? ([19, shoulder + 3] as const) : null;
       if (hand) {
         const lift = does === "wave" ? small : 0;
         grid.line(16, shoulder + 1, hand[0] - 1, hand[1] + lift + 2, top[1]!, 2);
@@ -97,7 +98,11 @@ function person(description: Person): Sheet {
       e: blink ? skin[1]! : eye, l: talks ? ink : lips, L: lips,
     });
     if (blink) grid.rect(7, y + 7, 2, 1, eye).rect(13, y + 7, 2, 1, eye);
-    if (beard) grid.rect(6, y + 8, 10, 2, (px) => hair[px < 9 ? 0 : 1]!).rect(7, y + 10, 8, 1, hair[1]!).rect(9, y + 8, 4, 1, lips).rect(9, y + 11, 4, 1, hair[2]!);
+    if (beard === "full") {
+      const tone = (px: number, py: number) => hair[(px * 3 + py * 5) % 7 === 0 ? 0 : px < 8 ? 0 : px < 14 ? 1 : 2]!;
+      grid.rect(5, y + 6, 1, 3, tone).rect(16, y + 6, 1, 3, tone).rect(5, y + 8, 12, 3, tone).rect(6, y + 11, 10, 1, tone).rect(7, y + 12, 8, 1, tone).rect(9, y + 13, 4, 1, hair[2]!);
+      grid.rect(8, y + 8, 6, 1, hair[0]!).rect(9, y + 9, 4, 1, white).rect(10, y + 10, 2, 1, lips);
+    } else if (beard) grid.rect(6, y + 8, 10, 2, (px) => hair[px < 9 ? 0 : 1]!).rect(7, y + 10, 8, 1, hair[1]!).rect(9, y + 8, 4, 1, lips).rect(9, y + 11, 4, 1, hair[2]!);
     if (moustache) grid.rect(9, y + 8, 5, 1, hair[1]!);
     if (band) grid.rect(6, y + 2, 10, 1, (px) => band[px < 10 ? 0 : 1]!);
     if (style === "braid") {
@@ -131,6 +136,12 @@ export const people: Record<string, Sheet> = {
   doctor: person({ top: cream, bottom: jeans, wear: "coat", style: "ponytail", does: "wave" }),
   guard: person({ top: jeans, bottom: ramp("#5f6a94 #454e74 #2f3654"), wear: "shirt", does: "wave" }),
 };
+
+const ginger = ramp("#ffb257 #f2832b #c2591a");
+const companion: Omit<Person, "does"> = { hair: ginger, top: teal, bottom: khaki, wear: "shirt", beard: "full" };
+
+/** The companion with the orange beard. He stands along the trail in every chapter, and waves when he says something. */
+export const orangeBeard = { idle: person({ ...companion, does: "stand" }), waving: person({ ...companion, does: "wave" }) };
 
 const brown = ramp("#8a5f49 #5e3d30 #3f2822");
 const navy = ramp("#7f8fd0 #4d5ca6 #333f7a");
