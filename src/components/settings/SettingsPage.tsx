@@ -10,7 +10,7 @@ import { setMuted, useMuted } from "@/lib/sound";
 import { appConfig } from "@/config/app";
 import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
-import { InstallPanel } from "../install/InstallPanel";
+import { InstallCard } from "../install/InstallCard";
 import { LegalLinks } from "../legal/LegalLinks";
 import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
@@ -37,10 +37,16 @@ export function SettingsPage() {
       <header className="flex items-center gap-4">
         <AppLogo size={64} />
         <div className="flex flex-col gap-1">
-          <h1 className="font-pixel text-lg leading-relaxed">Einstellungen</h1>
+          <h1 className="font-pixel text-sm leading-relaxed min-[360px]:text-lg">Einstellungen</h1>
           <p className="text-base text-muted">{appConfig.appName}</p>
         </div>
       </header>
+
+      {installState && (
+        <Card title="App installieren">
+          <InstallCard state={installState} signedIn={signedIn} />
+        </Card>
+      )}
 
       <Card title="Wie heißt du?">
         {/* A new key fills in the new name after a file was loaded. */}
@@ -53,12 +59,6 @@ export function SettingsPage() {
       <Card title="Dein Konto">
         <AccountPanel />
       </Card>
-
-      {installState && (
-        <Card title="App installieren">
-          <InstallPanel state={installState} progress={signedIn ? "account" : "device"} />
-        </Card>
-      )}
 
       <Card title="Tag und Nacht">
         <Choices label="Tag und Nacht" options={dayTimes} value={progress.dayTime} onChange={(dayTime) => changeSettings({ dayTime })} />

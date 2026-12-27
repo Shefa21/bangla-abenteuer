@@ -6,6 +6,7 @@ import { InstallSupport } from "@/components/install/InstallSupport";
 import { Motion } from "@/components/Motion";
 import { Welcome } from "@/components/welcome/Welcome";
 import { appConfig } from "@/config/app";
+import { catchEarlyOffer } from "@/lib/browser";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({ weight: "400", subsets: ["latin"], variable: "--font-press-start" });
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de" className={`${pressStart.variable} ${nunito.variable} ${hind.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: catchEarlyOffer }} />
         <Daylight />
         <AccountSync />
         <InstallSupport />

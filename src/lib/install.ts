@@ -1,15 +1,23 @@
 import { useSyncExternalStore } from "react";
+import { detectBrowser, type Browser } from "./browser";
 import { addDays, isDateKey, toDateKey } from "./date";
 
 /**
  * installed: runs as an app. ready: the browser can install it with one tap.
- * ios and manual: only the learner can do it, in the menu of the browser.
+ * Otherwise only the learner can do it, and the browser decides how.
  */
-export type InstallState = "installed" | "ready" | "ios" | "manual";
+export type InstallState = "installed" | "ready" | Browser;
 
 /** Not in the types of TypeScript, because only Chrome, Edge and similar browsers have it. */
 interface InstallPrompt extends Event {
   prompt(): Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+declare global {
+  interface Window {
+    /** An offer that came before the app was running, see catchEarlyOffer. */
+    earlyInstallPrompt?: Event;
+  }
 }
 
 let prompt: InstallPrompt | null = null;
@@ -23,6 +31,10 @@ let started = false;
 export function startInstall() {
   if (started) return;
   started = true;
+  if (window.earlyInstallPrompt) {
+    prompt = window.earlyInstallPrompt as InstallPrompt;
+    changed();
+  }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     prompt = event as InstallPrompt;
@@ -45,9 +57,7 @@ function readState(): InstallState {
   const standalone = window.matchMedia("(display-mode: standalone)").matches || ("standalone" in navigator && navigator.standalone === true);
   if (standalone || justInstalled) return "installed";
   if (prompt) return "ready";
-  // An iPad says it is a Mac, but no Mac has a touchscreen.
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  return ios ? "ios" : "manual";
+  return detectBrowser(navigator.userAgent, navigator.maxTouchPoints);
 }
 
 /** Null until the page runs in the browser. */
@@ -66,11 +76,11 @@ export function useInstallState(): InstallState | null {
 const ANSWER_KEY = "bangla-abenteuer-installieren";
 const ASK_AGAIN_AFTER = 3;
 
+const NEVER_ASKED: InstallState[] = ["installed", "inApp", "macSafari", "none"];
+
 /** Whether to ask now. Never where it is not possible, like in Firefox on a computer. */
 export function isOfferDue(): boolean {
-  const state = readState();
-  if (state === "installed") return false;
-  if (state === "manual" && !("onbeforeinstallprompt" in window) && !/Android/.test(navigator.userAgent)) return false;
+  if (NEVER_ASKED.includes(readState())) return false;
   try {
     const answer = window.localStorage.getItem(ANSWER_KEY);
     if (answer === "never") return false;

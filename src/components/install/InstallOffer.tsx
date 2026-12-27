@@ -1,17 +1,16 @@
 "use client";
 
-import { Download } from "lucide-react";
 import { useState } from "react";
 import { answerOffer, install, isOfferDue, useInstallState } from "@/lib/install";
 import { PixelDialog } from "../PixelDialog";
-import { InstallPanel } from "./InstallPanel";
+import { InstallNow, InstallPanel } from "./InstallPanel";
 
 const LATER = "Später";
 const CONTINUE = "Hier weitermachen";
 
 /** What both questions share: installing with one tap where the browser can do it, otherwise the guide. */
 function useOffer(onDone: () => void) {
-  const state = useInstallState() ?? "manual";
+  const state = useInstallState() ?? "none";
   const [guiding, setGuiding] = useState(false);
   const done = (answer: "later" | "never") => {
     answerOffer(answer);
@@ -28,10 +27,7 @@ function Question({ onInstall }: { onInstall: () => void }) {
   return (
     <>
       <p className="text-lg text-balance">Möchtest du Bangla-Abenteuer als App? Dann hast du es immer griffbereit, auch ohne Internet.</p>
-      <button type="button" onClick={onInstall} className="pixel-button bg-emerald text-white">
-        <Download size={22} aria-hidden />
-        Installieren
-      </button>
+      <InstallNow onClick={onInstall} />
     </>
   );
 }
