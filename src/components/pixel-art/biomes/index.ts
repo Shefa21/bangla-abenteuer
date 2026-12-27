@@ -7,10 +7,13 @@ import { dhaka } from "./dhaka";
 import { essen } from "./essen";
 import { familie } from "./familie";
 import { freunde } from "./freunde";
+import { hochzeit } from "./hochzeit";
+import { meer } from "./meer";
 import { notfall } from "./notfall";
 import type { BiomeArt } from "./types";
 
-const biomes: Record<string, BiomeArt> = { familie, freunde, essen, alltag, dhaka, notfall };
+/** Compliments and complaints happen in places the learner already knows, in another season. */
+const biomes: Record<string, BiomeArt> = { familie, freunde, essen, alltag, dhaka, notfall, meer, hochzeit, komplimente: freunde, meckern: dhaka };
 
 export function biomeArt(biome: Biome): BiomeArt {
   const art = biomes[biome.id];

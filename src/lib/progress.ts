@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
-import { ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../data/course.ts";
+import { LEVELS_PER_CHAPTER, ROUNDS_PER_LEVEL, TOTAL_LEVELS } from "../data/course.ts";
 import { isDateKey, toDateKey } from "./date.ts";
 import { getRoundAccess, type Stars } from "./path.ts";
 import { cleanName } from "./personal.ts";
+import { getQuestAccess } from "./quest.ts";
 import { isReview, reviewed, type Reviews } from "./review.ts";
 
 const STORAGE_KEY = "bangla-abenteuer";
@@ -27,7 +28,9 @@ export interface Progress {
   name: string;
   /** Level number -> local date (YYYY-MM-DD) of each star, in the order of the rounds. */
   stars: Stars;
-  /** Local dates with at least one finished round, new or repeated. Sorted, each one once. */
+  /** Chapters whose voice message was understood. Sorted, each one once. */
+  quests: readonly number[];
+  /** Local dates with at least one finished round or voice message, new or repeated. Sorted, each one once. */
   activeDays: readonly string[];
   showBangla: boolean;
   /** Item ID -> when to practise this word again. */
@@ -47,6 +50,7 @@ const emptyProgress: Progress = {
   version: VERSION,
   name: "",
   stars: {},
+  quests: [],
   activeDays: [],
   showBangla: true,
   reviews: {},
@@ -59,6 +63,8 @@ const emptyProgress: Progress = {
 
 const isNote = (value: unknown): value is Note =>
   typeof value === "object" && value !== null && "id" in value && typeof value.id === "string" && "text" in value && typeof value.text === "string";
+
+const isChapter = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 1 && (value as number) * LEVELS_PER_CHAPTER <= TOTAL_LEVELS;
 
 function sortedDays(days: readonly string[]): string[] {
   return [...new Set(days)].sort();
@@ -76,7 +82,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
     return { progress: emptyProgress, damaged: true };
   }
 
-  const { name, stars, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech, resets } = data as Record<string, unknown>;
+  const { name, stars, quests, activeDays, showBangla, reviews, favorites, notes, dayTime, slowSpeech, resets } = data as Record<string, unknown>;
   const isRecord = typeof stars === "object" && stars !== null && !Array.isArray(stars);
   const entries = isRecord ? Object.entries(stars) : [];
   const valid = entries.filter((entry): entry is [string, string[]] => {
@@ -108,6 +114,7 @@ export function parseProgress(raw: string): { progress: Progress; damaged: boole
       version: VERSION,
       name: typeof name === "string" ? cleanName(name) : "",
       stars: Object.fromEntries(valid) as Record<number, string[]>,
+      quests: [...new Set(listOf(quests, isChapter))].sort((a, b) => a - b),
       activeDays: sortedDays([...validDays, ...valid.flatMap(([, dates]) => dates)]),
       showBangla: typeof showBangla === "boolean" ? showBangla : true,
       reviews: Object.fromEntries(listOf(reviewEntries, (entry): entry is [string, Reviews[string]] => Array.isArray(entry) && isReview(entry[1]))),
@@ -253,7 +260,7 @@ export function restoreProgress(progress: Progress) {
 /** Starts from level 1 again. The name, the settings and the learner's own notes stay. */
 export function resetProgress() {
   backUp();
-  write({ ...read(), stars: {}, activeDays: [], reviews: {}, favorites: [], resets: read().resets + 1 });
+  write({ ...read(), stars: {}, quests: [], activeDays: [], reviews: {}, favorites: [], resets: read().resets + 1 });
 }
 
 /** Call when a practice session is finished: item ID -> whether it was right at the first try. Counts for the streak. */
@@ -278,6 +285,19 @@ export function finishRound(number: number, round: number): boolean {
     ...progress,
     stars: access === "open" ? { ...progress.stars, [number]: [...(progress.stars[number] ?? []), today] } : progress.stars,
     activeDays: sortedDays([...progress.activeDays, today]),
+  });
+  return access === "open";
+}
+
+/** Call when a voice message was understood. Counts for the streak; returns true the first time. */
+export function finishQuest(chapter: number): boolean {
+  const progress = read();
+  const access = getQuestAccess(chapter, progress.stars, progress.quests);
+  if (access === "locked") return false;
+  write({
+    ...progress,
+    quests: access === "open" ? [...progress.quests, chapter].sort((a, b) => a - b) : progress.quests,
+    activeDays: sortedDays([...progress.activeDays, toDateKey(new Date())]),
   });
   return access === "open";
 }

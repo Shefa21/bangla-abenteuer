@@ -6,6 +6,8 @@ export interface Biome {
   subtitle: string;
   /** Header card colour; has to stay readable with dark text. */
   accent: string;
+  /** The round it starts with, for places that look like an earlier one. The 4 seasons and the scenes of a place take turns: 11 is rain and the bus in Dhaka. */
+  season?: number;
 }
 
 export interface Chapter {
@@ -15,7 +17,7 @@ export interface Chapter {
   firstLevel: number;
   lastLevel: number;
   biome: Biome;
-  /** How often the biomes have been through before; scenes and colours change with it. */
+  /** Scenes and colours change with it. It goes up every time the biomes start again. */
   round: number;
 }
 
@@ -27,6 +29,10 @@ export const biomes: Biome[] = [
   { id: "alltag", title: "Alltag & Reaktionen", subtitle: "Kleine Worte, große Wirkung", accent: "#9fd1a0" },
   { id: "dhaka", title: "In Dhaka unterwegs", subtitle: "Rikscha, rechts, links, los", accent: "#7fcabb" },
   { id: "notfall", title: "Notfall-Sätze", subtitle: "Gut, wenn man sie kennt", accent: "#bcaede" },
+  { id: "meer", title: "Am Strand von Cox’s Bazar", subtitle: "Sand, Wellen und Kokosnuss", accent: "#8fd3e0" },
+  { id: "hochzeit", title: "Auf der Hochzeit", subtitle: "Henna, Biryani und Tanz", accent: "#f0a08e" },
+  { id: "komplimente", title: "Schöne Worte", subtitle: "Komplimente machen und annehmen", accent: "#f7c96a", season: 1 },
+  { id: "meckern", title: "Dampf ablassen", subtitle: "Schimpfen verbindet", accent: "#b9c4d6", season: 11 },
 ];
 
 export const chapters: Chapter[] = Array.from(
@@ -37,6 +43,6 @@ export const chapters: Chapter[] = Array.from(
     firstLevel: index * LEVELS_PER_CHAPTER + 1,
     lastLevel: Math.min((index + 1) * LEVELS_PER_CHAPTER, TOTAL_LEVELS),
     biome: biomes[index % biomes.length]!,
-    round: Math.floor(index / biomes.length),
+    round: Math.floor(index / biomes.length) + (biomes[index % biomes.length]!.season ?? 0),
   }),
 );

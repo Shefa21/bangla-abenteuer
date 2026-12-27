@@ -1,13 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AudioLines } from "lucide-react";
 import Link from "next/link";
-import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, XP_PER_STAR, isBossLevel } from "@/data/course";
+import { LEVELS_PER_CHAPTER, ROUNDS_PER_LEVEL, TOTAL_LEVELS, XP_PER_STAR, isBossLevel } from "@/data/course";
 import type { Level } from "@/data/types";
 import { useAccount } from "@/lib/account";
 import { useToday } from "@/lib/date";
 import { getAccess, getRounds, starCount } from "@/lib/path";
 import type { Progress } from "@/lib/progress";
+import { getQuestAccess } from "@/lib/quest";
 import { Star } from "../Stars";
 import { StreakSummary } from "../Streak";
 
@@ -25,6 +27,8 @@ export function RoundResult({ level, round, earned, progress }: Props) {
   const levelDone = earned && stars === ROUNDS_PER_LEVEL;
   // After the first level, and then once per chapter
   const offerAccount = levelDone && account.status === "off" && (level.number === 1 || isBossLevel(level.number));
+  const chapter = level.number / LEVELS_PER_CHAPTER;
+  const quest = levelDone && getQuestAccess(chapter, progress.stars, progress.quests) === "open";
   const nextLevel = getAccess(level.number + 1, progress.stars);
   const next =
     round + 1 < ROUNDS_PER_LEVEL
@@ -66,6 +70,12 @@ export function RoundResult({ level, round, earned, progress }: Props) {
           <p className="text-lg">Schön, dass du das noch einmal geübt hast.</p>
         )}
         <StreakSummary activeDays={progress.activeDays} today={today} />
+        {quest && (
+          <Link href={`/hoeren?etappe=${chapter}`} className="pixel-button w-full bg-marigold">
+            <AudioLines size={22} strokeWidth={2.5} aria-hidden />
+            Neu: Hör-Challenge
+          </Link>
+        )}
         {next && (
           <Link href={next.href} className="pixel-button w-full bg-emerald text-white">
             {next.label}

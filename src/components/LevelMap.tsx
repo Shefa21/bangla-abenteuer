@@ -3,14 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { chapters } from "@/data/chapters";
-import { TOTAL_LEVELS } from "@/data/course";
+import { LEVELS_PER_CHAPTER, TOTAL_LEVELS } from "@/data/course";
 import { CHAPTER_HEIGHT, chapterIndex, mapSize, nodeY } from "@/lib/map-layout";
 import { currentLevel, getAccess, type Access } from "@/lib/path";
 import { useProgress, type Progress } from "@/lib/progress";
+import { getQuestAccess } from "@/lib/quest";
 import { useNight } from "@/lib/use-night";
 import { AccessDialog } from "./AccessDialog";
 import { ChapterSection } from "./ChapterSection";
 import { Loading } from "./Loading";
+import { PixelDialog } from "./PixelDialog";
 import { groundColor } from "./pixel-art/ground";
 import { Greeting } from "./world/Greeting";
 import { LearnerAvatar } from "./world/LearnerAvatar";
@@ -51,7 +53,7 @@ function scrollToLevel(map: HTMLElement, level: number) {
 function LoadedMap({ progress }: { progress: Progress }) {
   const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
-  const { stars } = progress;
+  const { stars, quests } = progress;
 
   // The map opens at the level that was current when it was mounted.
   const [startLevel] = useState(() => Math.min(currentLevel(stars), TOTAL_LEVELS));
@@ -60,6 +62,7 @@ function LoadedMap({ progress }: { progress: Progress }) {
   const [size, setSize] = useState(() => mapSize(expectedWidth()));
   const night = useNight();
   const [blocked, setBlocked] = useState<Access | null>(null);
+  const [lockedQuest, setLockedQuest] = useState<number | null>(null);
 
   // Before the first picture, so the map never shows another place first. The router scrolls
   // to the top in the same step; the microtask runs right after it, and still before the picture.
@@ -109,6 +112,14 @@ function LoadedMap({ progress }: { progress: Progress }) {
     [stars, router],
   );
 
+  const selectQuest = useCallback(
+    (chapter: number) => {
+      if (getQuestAccess(chapter, stars, quests) === "locked") setLockedQuest(chapter);
+      else router.push(`/hoeren?etappe=${chapter}`);
+    },
+    [stars, quests, router],
+  );
+
   return (
     <>
       <Sky size={size} night={night}>
@@ -128,8 +139,10 @@ function LoadedMap({ progress }: { progress: Progress }) {
                 size={size}
                 night={night}
                 stars={stars}
+                quests={quests}
                 first={index >= first.from && index <= first.to}
                 onSelect={select}
+                onQuest={selectQuest}
               />
             )}
           </section>
@@ -137,6 +150,11 @@ function LoadedMap({ progress }: { progress: Progress }) {
         <LearnerAvatar number={startLevel} size={size} />
       </div>
       {blocked && <AccessDialog access={blocked} stars={stars} onClose={() => setBlocked(null)} />}
+      {lockedQuest !== null && (
+        <PixelDialog title="Hör-Challenge" onClose={() => setLockedQuest(null)}>
+          <p className="text-lg">{`Hier wartet eine Sprachnachricht auf Bangla auf dich. Sie öffnet sich, sobald du Level ${lockedQuest * LEVELS_PER_CHAPTER} geschafft hast.`}</p>
+        </PixelDialog>
+      )}
     </>
   );
 }

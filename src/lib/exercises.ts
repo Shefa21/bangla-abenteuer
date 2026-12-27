@@ -101,8 +101,9 @@ function rivals(item: Spoken, material: Material): Spoken[] {
   const length = lengthOf(item);
   const pool: Spoken[] = material.known.filter((other) => (lengthOf(other) === 1) === (length === 1));
   if (material.dialogue.some((line) => line.id === item.id)) pool.push(...material.dialogue);
-  const difference = (other: Spoken) => Math.floor(Math.abs(lengthOf(other) - length) / 2);
-  return shuffle(pool, material.random).sort((a, b) => difference(a) - difference(b));
+  const byDifference: Spoken[][] = [];
+  for (const other of shuffle(pool, material.random)) (byDifference[Math.floor(Math.abs(lengthOf(other) - length) / 2)] ??= []).push(other);
+  return byDifference.flat();
 }
 
 function options(item: Spoken, others: Spoken[], text: (item: Spoken) => string, random: () => number): Option[] {
@@ -167,15 +168,12 @@ function order(item: Spoken, material: Material): OrderExercise | null {
   const extras: string[] = [];
   if (parts.length <= 3) {
     // So few tiles would be too easy, and in short phrases many orders are right. Extra ones force a choice.
-    const others = material.known.filter((entry) => !isAmbiguous(entry, item));
-    const candidates =
-      unit === "syllable"
-        ? others.filter((entry) => lengthOf(entry) === 1).flatMap((entry) => syllablesOf(entry.germanPhonetic))
-        : others.filter((entry) => lengthOf(entry) === 1).map((entry) => wordsOf(entry.germanPhonetic)[0]!);
+    const single = material.known.filter((entry) => lengthOf(entry) === 1);
     const used = new Set(parts.map(plainPhonetic));
-    for (const candidate of shuffle(candidates, material.random)) {
+    for (const entry of shuffle(single, material.random)) {
       if (extras.length === 2) break;
-      if (used.has(plainPhonetic(candidate))) continue;
+      const [candidate] = shuffle(unit === "syllable" ? syllablesOf(entry.germanPhonetic) : wordsOf(entry.germanPhonetic), material.random);
+      if (!candidate || used.has(plainPhonetic(candidate)) || isAmbiguous(entry, item)) continue;
       used.add(plainPhonetic(candidate));
       extras.push(candidate);
     }

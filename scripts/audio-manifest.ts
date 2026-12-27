@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { allItems, findAudio, generatedDir } from "./lib.ts";
+import { findAudio, generatedDir, recordable } from "./lib.ts";
 
 const audio = findAudio();
-const known = new Set(allItems.map((item) => item.id));
+const known = new Set(recordable.map((item) => item.id));
 for (const id of Object.keys(audio)) {
   if (!known.has(id)) console.warn(`Warning: public/audio has "${id}", but no item uses this ID.`);
 }

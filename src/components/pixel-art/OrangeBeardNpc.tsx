@@ -9,7 +9,7 @@ import type { Box, MapSize } from "@/lib/map-layout";
 import { useProgress } from "@/lib/progress";
 import { getStreak } from "@/lib/streak";
 import { SheetSprite } from "../world/SheetSprite";
-import { orangeBeard } from "./people";
+import { orangeBeard } from "./orange-beard";
 
 /** How long he talks, in milliseconds. */
 const TALK = 7000;

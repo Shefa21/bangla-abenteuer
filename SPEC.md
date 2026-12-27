@@ -94,7 +94,7 @@ A script generates a list of the existing audio files before each build, so the 
 
 **Structure**
 - 60 levels, `Level 1` to `Level 60`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: learners can do as much as they like in one day.
-- 12 chapters of 5 levels. The 6 biomes run twice; the second time uses harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
+- 12 chapters of 5 levels, one for each of the 10 biomes. After the last biome they start again with harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
 - Levels 1-4 of each chapter teach new content. Level 5 is a **boss level**: it teaches nothing new and reviews the chapter with a longer dialogue and mixed exercises.
 - Every level has 3 rounds, and every round earns a star (section 9).
 - The path starts with greetings: chapter 1 covers a good morning with tea at Shefa's place, visiting her parents, introducing yourself, and saying goodbye.
@@ -107,6 +107,10 @@ A script generates a list of the existing audio files before each build, so the 
 | 4. Alltag & Reaktionen | people with speech bubbles, cat, bird, clock, washing line |
 | 5. In Dhaka unterwegs | rickshaw, CNG, bus, river boat, signposts, lotus pond, palms, fairy lights |
 | 6. Notfall-Sätze | shield, megaphone, flag, SOS heart badge, ambulance, phone box with 999 |
+| 7. Am Strand von Cox’s Bazar | sand and surf, coconut stall, parasols, crescent fishing boats, crabs, sandcastle, palms |
+| 8. Auf der Hochzeit | stage with sofa and marigolds, flower gate, presents, large pot of biryani, drum, fairy lights |
+| 9. Schöne Worte | the scenery of biome 2 in autumn |
+| 10. Dampf ablassen | the scenery of biome 5 in the rainy season |
 
 **Unlocking**
 - Level 1 starts unlocked. Each later level unlocks only when the previous one has all 3 stars. Inside a level, each round unlocks the next one.
@@ -130,8 +134,8 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 - **Ground:** a pixel texture for each biome (grass tufts, petals, wooden floor, market paving, water edges), never a flat color. The trail is dirt and cobblestone with pixel edges.
 - **Borders:** neighbouring biomes blend into each other at chapter borders.
 - **Sprites:** at least 5-6 detailed sprites per biome, 24x24 to 48x48, with shading and 3-4 tones per color. Small props and landmarks may be smaller or larger.
-- **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items. Every biome has three landmarks that take turns, and the scenery always shows what the chapter is about.
-- **No repetition:** a biome comes back once. The second time uses the next landmark, a new arrangement, and the next season, which recolours plants, ground, roofs and cloth. (Three landmarks and four seasons are drawn, so there is room for more chapters.) People and the cat appear at most once per chapter.
+- **Landmarks:** one large landmark per chapter, with small props in natural clusters around it, not evenly scattered single items. Biomes 1-6 have three landmarks that take turns, and the scenery always shows what the chapter is about.
+- **No repetition:** when the scenery of a biome comes back, it uses the next landmark, a new arrangement, and the next season, which recolours plants, ground, roofs and cloth. (Three landmarks and four seasons are drawn, so there is room for more chapters.) People and the cat appear at most once per chapter.
 
 | Biome | Landmarks |
 |---|---|
@@ -141,10 +145,12 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 | 4. Alltag & Reaktionen | cozy street with clock · café · fountain |
 | 5. In Dhaka unterwegs | rickshaw by a lotus pond · old fort gate · double-decker bus |
 | 6. Notfall-Sätze | help post with flag · pharmacy with ambulance · fire station |
+| 7. Am Strand von Cox’s Bazar | coconut stall under palms (needs another landmark before it comes back) |
+| 8. Auf der Hochzeit | wedding stage · flower gate |
 
 - **Movement:** drifting clouds, falling petals, swaying trees, rising steam, flickering lanterns, a flying bird, a cat that blinks and flicks its tail, rippling water, and a rickshaw that drives across its scene. Use frame-by-frame sprite steps where that looks more authentic.
 - **The learner's avatar:** stands beside the current node with an idle bounce and blink, and walks along the trail to the next node after a level.
-- **The companion:** a friendly man with a bright orange beard stands next to the trail once per chapter, breathing and blinking. A tap makes him wave and say something short in a speech bubble: first about the learner's streak, then tips and jokes in turn (`src/data/companion.ts`). His lines are for everybody, like the rest of the app. A soft two-tone blip goes with it; "Klänge" in Optionen and the button on the welcome screen turn these sounds off.
+- **The companion:** a friendly man with a bright orange beard, a white cap, a green panjabi and a steaming clay cup of tea (`src/components/pixel-art/orange-beard.ts`) stands next to the trail once per chapter, breathing and blinking. A tap makes him wave and say something short in a speech bubble: first about the learner's streak, then tips and jokes in turn (`src/data/companion.ts`). His lines are for everybody, like the rest of the app. A soft two-tone blip goes with it; "Klänge" in Optionen and the button on the welcome screen turn these sounds off.
 - **Day and night:** the map shows the real time of day where the learner is. Sunrise and sunset are calculated from the date and the time zone of the device, so the app never asks for the location. The night version has stars, fireflies and glowing windows. The dark mode setting of the device does not change the map.
 
 **Layout and performance**
@@ -185,9 +191,20 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 - Each exercise has exactly one clearly correct answer. Items with the same or a similar meaning are never offered against each other (`similar`). Wrong replies are chosen by hand (`wrongReplies`), and other correct word orders are accepted (`alsoCorrect`).
 - A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Nobody can ever fail a round.
 
+### Hör-Challenge (`/hoeren?etappe=3`)
+
+A voice message of 10-20 seconds at a natural Dhaka pace, one at the end of every chapter that has a recording (`src/data/messages.ts`).
+
+- It opens with the last star of the chapter: a ringing phone next to the boss level on the map, and a button on the result screen. It is extra, so the next level never waits for it.
+- The learner plays and pauses it, switches to "Langsamer" (0.75x) at any time, and can open a hint with a few key words. Then come 1-2 questions with three answers each. A wrong answer gets a kind word and another try, so nobody can fail.
+- Afterwards the whole message is there to read along: phonetics, Bangla, German.
+- The first time brings +20 XP. Every time counts for the streak.
+- The recording is `public/audio/hoer-01.mp3` (or `.m4a`). Until it exists, the challenge of that chapter is hidden everywhere in the app; it appears by itself with the next build. If a recording cannot be played, the device voice reads the text and the player says so. `npm run recording:script` writes `RECORDING-SCRIPT.md`, which tells the native speaker what to say.
+- The sender stays unnamed: "Sprachnachricht aus Bangladesch".
+
 ## 10. Streak and words (`Wörter`)
 
-**Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, or 1 finished review session. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so a streak can always be kept.
+**Streak:** counts calendar days in a row with at least 1 finished round, new or repeated, 1 finished review session, or 1 finished Hör-Challenge. Several rounds on one day count as one day. Today stays open until midnight, so the streak only ends after a full day without learning. Show a pixel flame with the number in the top bar (grey while today is still open). A tap opens the `Mo-So` week and the longest streak, and the end of every round shows the week too. Use local calendar dates, never UTC. If nothing is due, a short free practice session also counts, so a streak can always be kept.
 
 **Words (`Wörter`):** one page with word practice on top and the dictionary below.
 

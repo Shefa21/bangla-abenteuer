@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { messages } from "../src/data/messages.ts";
 import { levels } from "../src/data/levels.ts";
 import type { Level, Spoken } from "../src/data/types.ts";
 import { NAME } from "../src/lib/personal.ts";
@@ -13,10 +14,13 @@ export function itemsOf(level: Level): Spoken[] {
   return [...items, ...level.dialogue.lines];
 }
 
-export const allItems: Spoken[] = levels.flatMap(itemsOf);
-
 /** A recording cannot say the name of every learner, so these are always spoken by the device. */
 export const hasName = (item: Spoken) => item.bangla.includes(NAME);
+
+export const allItems: Spoken[] = levels.flatMap(itemsOf);
+
+/** Everything that can have a recording: the lessons and the voice messages. */
+export const recordable: Spoken[] = [...allItems, ...messages].filter((item) => !hasName(item));
 
 /** Item ID -> public URL. An .mp3 wins over an .m4a with the same name. */
 export function findAudio(): Record<string, string> {

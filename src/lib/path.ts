@@ -1,4 +1,4 @@
-import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, isBossLevel } from "../data/course.ts";
+import { ROUNDS_PER_LEVEL, TOTAL_LEVELS, XP_PER_QUEST, XP_PER_STAR, isBossLevel } from "../data/course.ts";
 import { levels } from "../data/levels.ts";
 import type { Level } from "../data/types.ts";
 
@@ -25,6 +25,11 @@ export function starCount(number: number, stars: Stars): number {
 
 export function totalStars(stars: Stars): number {
   return Object.values(stars).reduce((sum, dates) => sum + dates.length, 0);
+}
+
+/** Every star and every voice message brings some. */
+export function totalXp({ stars, quests }: { stars: Stars; quests: readonly number[] }): number {
+  return totalStars(stars) * XP_PER_STAR + quests.length * XP_PER_QUEST;
 }
 
 export function isCompleted(number: number, stars: Stars): boolean {

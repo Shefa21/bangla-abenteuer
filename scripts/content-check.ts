@@ -1,4 +1,6 @@
 import { TOTAL_LEVELS, isBossLevel } from "../src/data/course.ts";
+import { chapters } from "../src/data/chapters.ts";
+import { messages } from "../src/data/messages.ts";
 import { levels } from "../src/data/levels.ts";
 import { speakers } from "../src/data/speakers.ts";
 import type { Item, Level, Spoken } from "../src/data/types.ts";
@@ -170,8 +172,34 @@ for (const item of taught.values()) {
   for (const id of item.similar ?? []) if (!taught.has(id)) errors.push(`${item.id}: unknown ID "${id}" in similar`);
 }
 
+/** Rough length of a voice message: 10-20 seconds at a natural pace. */
+const MESSAGE_WORDS = [25, 45] as const;
+
+for (const chapter of chapters.filter(({ lastLevel }) => numbers.has(lastLevel))) {
+  if (messages.filter((message) => message.chapter === chapter.number).length !== 1) errors.push(`Chapter ${chapter.number}: needs one voice message`);
+}
+for (const message of messages) {
+  checkSpoken({ id: message.id, germanPhonetic: message.germanPhonetic, bangla: message.bangla, german: message.german }, `hoer-${String(message.chapter).padStart(2, "0")}`);
+  const { id, title, scene, hint, direction, keep, words, questions } = message;
+  if (JSON.stringify(message).includes(NAME)) errors.push(`${id}: a recording cannot say "${NAME}"`);
+  if (![title, scene, hint, direction, keep].every((text) => text?.trim())) errors.push(`${id}: a text is missing`);
+  checkCount(`${id}, Bangla words`, [...wordsOf(message.bangla)], ...MESSAGE_WORDS);
+  checkCount(`${id}, words`, words, 2, 4);
+  for (const word of words) {
+    checkPhonetic({ ...word, id });
+    if (!wordsOf(word.bangla).every((part) => wordsOf(message.bangla).includes(part))) errors.push(`${id}: "${word.bangla}" is not in the message`);
+  }
+  for (const part of keep.split("·").flatMap(wordsOf)) {
+    if (!wordsOf(message.bangla).includes(part)) errors.push(`${id}: "${part}" must stay, but is not in the message`);
+  }
+  checkCount(`${id}, questions`, questions, 1, 2);
+  for (const { question, answer, wrong } of questions) {
+    if (!question.trim() || new Set([answer, ...wrong].map((text) => text.trim())).size !== 3) errors.push(`${id}: a question needs three different answers`);
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Content check failed:\n${errors.map((error) => `  - ${error}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`Content check passed: ${levels.length} levels, ${taught.size} items, ${ids.size - taught.size} dialogue lines.`);
+console.log(`Content check passed: ${levels.length} levels, ${taught.size} items, ${ids.size - taught.size - messages.length} dialogue lines, ${messages.length} voice messages.`);

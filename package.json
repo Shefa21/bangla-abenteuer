@@ -9,12 +9,14 @@
   "scripts": {
     "predev": "npm run audio:manifest",
     "dev": "next dev",
-    "prebuild": "npm test && npm run content:check && npm run audio:manifest",
+    "prebuild": "npm test && npm run content:check",
     "build": "next build",
     "start": "next start",
+    "pretest": "npm run audio:manifest",
     "test": "node --test scripts/*.test.ts",
     "content:check": "node scripts/content-check.ts",
     "content:review": "node scripts/content-review.ts",
+    "recording:script": "node scripts/recording-script.ts",
     "icons": "node scripts/app-icons.ts",
     "audio:manifest": "node scripts/audio-manifest.ts",
     "audio:missing": "node scripts/audio-missing.ts"

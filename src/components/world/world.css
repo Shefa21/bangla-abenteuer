@@ -187,6 +187,16 @@
   animation: twinkle 1.7s ease-in-out infinite alternate;
 }
 
+/* A phone with a new message. */
+.ringing {
+  animation: ring 2.6s ease-in-out infinite;
+}
+@keyframes ring {
+  0%, 24%, 100% { rotate: 0deg; }
+  4%, 12%, 20% { rotate: -7deg; }
+  8%, 16% { rotate: 7deg; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .world *,
   .world *::before {

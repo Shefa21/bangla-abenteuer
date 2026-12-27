@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalLink, LegalList, LegalSection, Operator, Representative } from "@/components/legal/LegalText";
 import { appConfig } from "@/config/app";
 import { legalConfig } from "@/config/legal";
+import { hasMessages } from "@/lib/quest";
 
 export const metadata: Metadata = { title: `Datenschutz · ${appConfig.appName}` };
 
@@ -47,7 +48,7 @@ export default function DatenschutzPage() {
         <p>Die App merkt sich im Speicher deines Browsers (Local Storage):</p>
         <LegalList>
           <li>deinen Namen</li>
-          <li>deine Sterne, die Tage, an denen du gelernt hast, und wann welches Wort wieder dran ist</li>
+          <li>deine Sterne, {hasMessages() && "welche Hör-Challenges du geschafft hast, "}die Tage, an denen du gelernt hast, und wann welches Wort wieder dran ist</li>
           <li>gemerkte Wörter und deine Notizen</li>
           <li>deine Einstellungen</li>
           <li>mit einem Konto auch deine E-Mail-Adresse und deine Anmeldung</li>

@@ -1,7 +1,7 @@
 // Keeps a complete copy of the app on the device, so it opens without internet.
 // Pages come from the internet first, so everybody gets new versions right away.
 
-const PAGES = ["/", "/lektion", "/ueben", "/woerter", "/notizen", "/optionen", "/datenschutz", "/impressum"];
+const PAGES = ["/", "/lektion", "/ueben", "/hoeren", "/woerter", "/notizen", "/optionen", "/datenschutz", "/impressum"];
 const PREFIX = "app-";
 /** Saved last. A copy without it is incomplete and is never used. */
 const COMPLETE = "/complete";

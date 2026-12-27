@@ -4,6 +4,11 @@ import { isSlowSpeech } from "./progress";
 
 const recordings: Record<string, string> = manifest;
 
+/** The address of a recording, or null while there is none. */
+export function recordingOf(item: Spoken): string | null {
+  return recordings[item.id] ?? null;
+}
+
 /** Every new playback gets its own number, so older ones know they were replaced. */
 let playback = 0;
 let recording: HTMLAudioElement | null = null;
@@ -54,13 +59,13 @@ function waitForVoices(speech: SpeechSynthesis): Promise<void> {
   });
 }
 
-function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: string): Promise<boolean> {
+function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: string, rate: number, onEnd?: () => void): Promise<boolean> {
   return new Promise((resolve) => {
     const next = new SpeechSynthesisUtterance(text);
     utterance = next;
     next.voice = voice;
     next.lang = voice.lang;
-    next.rate = isSlowSpeech() ? 0.6 : 0.85;
+    next.rate = rate;
     // Some devices list a voice but never start speaking.
     const timer = window.setTimeout(() => resolve(false), 5000);
     const finish = (spoken: boolean) => {
@@ -68,8 +73,14 @@ function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: strin
       resolve(spoken);
     };
     next.onstart = () => finish(true);
-    next.onend = () => finish(true);
-    next.onerror = () => finish(false);
+    next.onend = () => {
+      finish(true);
+      onEnd?.();
+    };
+    next.onerror = () => {
+      finish(false);
+      onEnd?.();
+    };
     speech.speak(next);
   });
 }
@@ -95,6 +106,16 @@ export async function playItem(item: Spoken): Promise<boolean> {
     }
   }
 
+  return speakWithDevice(item.bangla, isSlowSpeech() ? 0.6 : 0.85, replaced);
+}
+
+/** A longer text, read by the device. Call stopAudio() before. Resolves to false if nothing could be heard. */
+export function readAloud(text: string, rate: number, onEnd: () => void): Promise<boolean> {
+  const mine = playback;
+  return speakWithDevice(text, rate, () => playback !== mine, onEnd);
+}
+
+async function speakWithDevice(text: string, rate: number, replaced: () => boolean, onEnd?: () => void): Promise<boolean> {
   const speech = synth();
   if (!speech) return false;
   // Speak without waiting if possible: iOS only allows speech right after a tap.
@@ -102,6 +123,6 @@ export async function playItem(item: Spoken): Promise<boolean> {
   if (replaced()) return true;
   const voice = findVoice(speech);
   if (!voice) return false;
-  const spoken = await speak(speech, voice, item.bangla);
+  const spoken = await speak(speech, voice, text, rate, onEnd);
   return spoken || replaced();
 }

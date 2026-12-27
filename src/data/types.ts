@@ -43,6 +43,26 @@ export interface Dialogue {
   lines: DialogueLine[];
 }
 
+/** A voice message for the Hör-Challenge, "hoer-01". Its Bangla, phonetics and German have the same sentences in the same order. */
+export interface VoiceMessage extends Spoken {
+  /** It opens when this chapter is done. */
+  chapter: number;
+  /** German. Must not give the answers away. */
+  title: string;
+  /** German: what the learner notices before listening. */
+  scene: string;
+  /** German: what to listen for. */
+  hint: string;
+  /** Shown with the hint: words that were not taught, or are hard to catch. */
+  words: { germanPhonetic: string; bangla: string; german: string }[];
+  /** 1-2, all in German */
+  questions: { question: string; answer: string; wrong: [string, string] }[];
+  /** English, only for the recording script: how to speak it. */
+  direction: string;
+  /** Bangla, only for the recording script: what the questions ask about. */
+  keep: string;
+}
+
 interface LevelBase {
   /** Position on the path, 1-60. */
   number: number;

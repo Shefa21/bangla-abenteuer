@@ -4,8 +4,10 @@ import { memo, useMemo } from "react";
 import type { Chapter } from "@/data/chapters";
 import { HEADER_HEIGHT, SIDE_HEADER, nodeOffset, nodeY, trailX, type MapSize } from "@/lib/map-layout";
 import { currentLevel, getAccess, getLevel, starCount, type Stars } from "@/lib/path";
-import { COMPANION, sceneryFor } from "@/lib/scenery-layout";
+import { COMPANION, QUEST, sceneryFor } from "@/lib/scenery-layout";
+import { getQuestAccess } from "@/lib/quest";
 import { LevelNode } from "./LevelNode";
+import { QuestNode } from "./QuestNode";
 import { OrangeBeardNpc } from "./pixel-art/OrangeBeardNpc";
 import { Ambient, CloudShadows } from "./world/Ambient";
 import { Ground } from "./world/Ground";
@@ -16,16 +18,19 @@ interface Props {
   size: MapSize;
   night: boolean;
   stars: Stars;
+  quests: readonly number[];
   /** On the screen when the map opens. */
   first: boolean;
   onSelect: (number: number) => void;
+  onQuest: (chapter: number) => void;
 }
 
-export const ChapterSection = memo(function ChapterSection({ chapter, size, night, stars, first, onSelect }: Props) {
+export const ChapterSection = memo(function ChapterSection({ chapter, size, night, stars, quests, first, onSelect, onQuest }: Props) {
   const { biome } = chapter;
   const next = currentLevel(stars);
   const numbers = Array.from({ length: chapter.lastLevel - chapter.firstLevel + 1 }, (_, i) => chapter.firstLevel + i);
   const items = useMemo(() => sceneryFor(chapter, size), [chapter, size]);
+  const quest = items.find((item) => item.sprite === QUEST);
   const companion = items.find((item) => item.sprite === COMPANION);
 
   return (
@@ -51,6 +56,7 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
             />
           </div>
         ))}
+        {quest && <QuestNode spot={quest} night={night} chapter={chapter.number} access={getQuestAccess(chapter.number, stars, quests)} onSelect={onQuest} />}
         {companion && <OrangeBeardNpc spot={companion} size={size} night={night} />}
       </div>
       <header

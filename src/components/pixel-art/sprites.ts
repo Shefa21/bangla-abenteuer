@@ -98,3 +98,28 @@ export const bubbleTip: Sprite = {
   rows: ["oaaao", ".oao.", "..o.."],
   palette: { o: "var(--bar-edge)", a: "var(--bar)" },
 };
+
+/** A phone with a voice message on its screen. */
+export const phone: Sprite = {
+  rows: [
+    ".oooooooooooo.",
+    "okkkkkkkkkkkKo",
+    "okkkkoookkkkKo",
+    "okssssssssssKo",
+    "okswwwbwwwwsKo",
+    "okswwwbwwwwsKo",
+    "okswbwbwbwwsKo",
+    "okswbwbwbwwsKo",
+    "okswbwbwbwwsKo",
+    "okswbwbwbwwsKo",
+    "okswwwbwwwwsKo",
+    "okswwwbwwwwsKo",
+    "okswwwwwwwwsKo",
+    "okssssssssssKo",
+    "okkkkkkkkkkkKo",
+    "okkkkkookkkkKo",
+    "okkkkkookkkkKo",
+    ".oooooooooooo.",
+  ],
+  palette: { o: ink, k: "#4f5f9e", K: "#38447a", s: "#8fd9e8", w: "#fffaf0", b: "#2f7d4f" },
+};

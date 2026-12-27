@@ -41,6 +41,7 @@ export function mergeProgress(base: Progress | null, local: Progress, remote: Pr
     notes,
     resets: Math.max(local.resets, remote.resets),
     stars: {},
+    quests: [],
     activeDays: [],
     reviews: {},
     favorites: [],
@@ -48,8 +49,8 @@ export function mergeProgress(base: Progress | null, local: Progress, remote: Pr
 
   // One side has started again: what the other one still has from before is gone.
   if (base && local.resets !== remote.resets) {
-    const { stars, activeDays, reviews, favorites } = local.resets > remote.resets ? local : remote;
-    return { ...merged, stars, activeDays, reviews, favorites };
+    const { stars, quests, activeDays, reviews, favorites } = local.resets > remote.resets ? local : remote;
+    return { ...merged, stars, quests, activeDays, reviews, favorites };
   }
 
   const stars: Record<number, readonly string[]> = { ...remote.stars };
@@ -63,6 +64,7 @@ export function mergeProgress(base: Progress | null, local: Progress, remote: Pr
   return {
     ...merged,
     stars,
+    quests: [...new Set([...local.quests, ...remote.quests])].sort((a, b) => a - b),
     activeDays: [...new Set([...local.activeDays, ...remote.activeDays])].sort(),
     reviews,
     favorites: mergeLists(base?.favorites ?? [], local.favorites, remote.favorites, (id) => id),

@@ -174,7 +174,7 @@ const lotusPond = animated(
   { motion: "ripple" },
 );
 
-const palm = swaying(46, 62, 46, (grid) => {
+export const palm = swaying(46, 62, 46, (grid) => {
   for (let y = 22; y < 58; y++) {
     const bend = Math.round(Math.sin((y - 22) / 24) * 3);
     grid.rect(20 + bend, y, 5, 1, (x) => (y % 4 === 0 ? bark[3]! : bark[x < 22 + bend ? 0 : x < 24 + bend ? 1 : 2]!));
@@ -203,7 +203,7 @@ const signpost = still(32, 40, (grid) => {
   grid.outline().shadow(16, 36.5, 11, 2);
 });
 
-const fairyLights = still(
+export const fairyLights = still(
   58,
   42,
   (grid, night) => {

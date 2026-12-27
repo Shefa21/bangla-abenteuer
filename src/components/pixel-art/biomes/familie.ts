@@ -158,7 +158,7 @@ const lanternLine = still(
 );
 
 /** Alpona: a welcome pattern painted on the floor. */
-const alpona = still(44, 24, (grid) => {
+export const alpona = still(44, 24, (grid) => {
   for (let y = 0; y < 24; y++) {
     for (let x = 0; x < 44; x++) {
       const [dx, dy] = [(x - 21.5) / 21, (y - 11.5) / 11];
