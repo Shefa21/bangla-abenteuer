@@ -31,10 +31,13 @@ test("his lines fit into the bubble and are for everybody", () => {
   }
 });
 
+/** They drive around with somebody at the wheel. */
+const vehicles = ["rickshaw", "cng", "ambulance"];
+
 test("everybody on the map has something to say, and says it all before repeating", () => {
   // The drawings only load in the app, so their names are read from the file.
   const drawn = readFileSync(new URL("../src/components/pixel-art/people.ts", import.meta.url), "utf8").split("export const people")[1]!.split("};")[0]!;
-  assert.deepEqual(Object.keys(mapTalk).sort(), [...drawn.matchAll(/^  (\w+): person\(/gm)].map((match) => match[1]).sort());
+  assert.deepEqual(Object.keys(mapTalk).sort(), [...[...drawn.matchAll(/^  (\w+): person\(/gm)].map((match) => match[1]), ...vehicles].sort());
   for (const [person, { label, lines }] of Object.entries(mapTalk)) {
     assert.match(label, /^Mit .+ reden$/);
     assert.ok(lines.length >= 4, person);

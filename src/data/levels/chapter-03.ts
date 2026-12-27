@@ -64,6 +64,14 @@ export const chapter03: Level[] = [
         register: "neutral",
         similar: ["l03-w6"],
       },
+      {
+        id: "l11-w7",
+        germanPhonetic: "**no**-i",
+        bangla: "নয়",
+        german: "neun",
+        tip: "Klingt wie „no-i“. Gut zu merken: neun, „noi“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -236,6 +244,14 @@ export const chapter03: Level[] = [
         bangla: "পেট",
         german: "Bauch",
         tip: "Heute Abend dein wichtigstes Körperteil.",
+        register: "neutral",
+      },
+      {
+        id: "l12-w7",
+        germanPhonetic: "**dosch**",
+        bangla: "দশ",
+        german: "zehn",
+        tip: "Zehn Finger, „dosch“. Ab jetzt kannst du an den Händen zählen.",
         register: "neutral",
       },
     ],
@@ -411,6 +427,14 @@ export const chapter03: Level[] = [
         tip: "Beim Handeln heißt es fast immer „zu viel“.",
         register: "neutral",
       },
+      {
+        id: "l13-w7",
+        germanPhonetic: "**e**-ga-ro",
+        bangla: "এগারো",
+        german: "elf",
+        tip: "Ab elf hat jede Zahl ihren eigenen Namen. Einfach mitsprechen!",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -584,6 +608,14 @@ export const chapter03: Level[] = [
         bangla: "খিদা",
         german: "Hunger",
         tip: "Das Alltagswort. In Büchern findest du oft „khu-dha“.",
+        register: "neutral",
+      },
+      {
+        id: "l14-w7",
+        germanPhonetic: "**ba**-ro",
+        bangla: "বারো",
+        german: "zwölf",
+        tip: "Das Jahr hat „baro“ Monate.",
         register: "neutral",
       },
     ],

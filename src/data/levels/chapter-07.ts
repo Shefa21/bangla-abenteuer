@@ -63,6 +63,14 @@ export const chapter07: Level[] = [
         tip: "Seit 2023 fährt ein Zug von Dhaka bis nach Cox’s Bazar.",
         register: "neutral",
       },
+      {
+        id: "l31-w7",
+        germanPhonetic: "**tschob**-bisch",
+        bangla: "চব্বিশ",
+        german: "vierundzwanzig",
+        tip: "„Tschobbisch ghonta“ heißt: rund um die Uhr.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -237,6 +245,14 @@ export const chapter07: Level[] = [
         tip: "Unter der Dusche oder im Meer, beides heißt so.",
         register: "neutral",
       },
+      {
+        id: "l32-w7",
+        germanPhonetic: "**pon**-tschisch",
+        bangla: "পঁচিশ",
+        german: "fünfundzwanzig",
+        tip: "Wieder durch die Nase, wie bei fünf, „patsch“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -409,6 +425,14 @@ export const chapter07: Level[] = [
         tip: "Am Strand sind damit die Liegen unter den Schirmen gemeint. Sie kosten pro Stunde.",
         register: "neutral",
       },
+      {
+        id: "l33-w7",
+        germanPhonetic: "**scho**-budsch",
+        bangla: "সবুজ",
+        german: "grün",
+        tip: "Grün wie eine junge Kokosnuss. Auch die Flagge ist grün, mit rotem Kreis.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -579,6 +603,14 @@ export const chapter07: Level[] = [
         bangla: "শান্ত",
         german: "ruhig",
         tip: "Für das Meer, für Babys und manchmal sogar für Dhaka, freitags um sieben Uhr früh.",
+        register: "neutral",
+      },
+      {
+        id: "l34-w7",
+        germanPhonetic: "**kom**-la",
+        bangla: "কমলা",
+        german: "orange",
+        tip: "Orange heißt wie die Frucht: „komla“ ist auch die Orange.",
         register: "neutral",
       },
     ],

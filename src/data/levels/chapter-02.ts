@@ -64,6 +64,14 @@ export const chapter02: Level[] = [
         tip: "Erst „ah-mi“, dann „am-ra“: Aus „ich“ wird „wir“.",
         register: "neutral",
       },
+      {
+        id: "l06-w7",
+        germanPhonetic: "**patsch**",
+        bangla: "পাঁচ",
+        german: "fünf",
+        tip: "Das A klingt durch die Nase. Fünf Finger, eine Hand: „patsch“!",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -242,6 +250,14 @@ export const chapter02: Level[] = [
         tip: "Der kleine Bruder von „kal-ke“ (morgen). Beide enden auf „-ke“.",
         register: "neutral",
       },
+      {
+        id: "l07-w7",
+        germanPhonetic: "**tscho**-i",
+        bangla: "ছয়",
+        german: "sechs",
+        tip: "Zwei kurze Silben: tscho-i.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -416,6 +432,14 @@ export const chapter02: Level[] = [
         tip: "Zwei Laute, schnell hintereinander: „bo“ und „i“. Jeden Februar feiert Dhaka damit eine riesige Buchmesse.",
         register: "neutral",
       },
+      {
+        id: "l08-w7",
+        germanPhonetic: "**schat**",
+        bangla: "সাত",
+        german: "sieben",
+        tip: "Mit „sch“ am Anfang. Sieben Sachen: „schat“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -588,6 +612,14 @@ export const chapter02: Level[] = [
         bangla: "জন্য",
         german: "für",
         tip: "Steht hinter der Person: „to-mar dschon-no“ heißt „für dich“.",
+        register: "neutral",
+      },
+      {
+        id: "l09-w7",
+        germanPhonetic: "**aht**",
+        bangla: "আট",
+        german: "acht",
+        tip: "Wie „acht“ ohne das ch. Leicht, oder?",
         register: "neutral",
       },
     ],

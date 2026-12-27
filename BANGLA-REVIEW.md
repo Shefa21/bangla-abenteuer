@@ -1,6 +1,6 @@
 # All Bangla in the app
 
-50 levels, 888 entries. Written by `npm run content:review` from the lessons.
+50 levels, 925 entries. Written by `npm run content:review` from the lessons.
 
 How to check: read the **Bangla** column. If something sounds wrong or bookish, write the better version into the last column, **Correction**. Leave it empty if the line is fine. Only that column is kept when this file is written again.
 
@@ -30,6 +30,7 @@ Dein erster Morgen in Dhaka! In der Küche deiner Unterkunft triffst du Shefa, u
 | l01-w4 | আমি | ah-mi | ich | Vorne lang und entspannt: Aaah-mi. |  |
 | l01-w5 | কেমন | ke-mon | wie | Das E klingt hier fast wie ein Ä. |  |
 | l01-w6 | ভালো | bha-lo | gut | Beim „bh“ kommt ein kleiner Luftstoß mit: b und h fast gleichzeitig. |  |
+| l01-w7 | এক | ek | eins | Klingt wie „Eck“. „Ek kap tscha“ ist eine Tasse Cha. |  |
 
 **Phrases**
 
@@ -73,6 +74,7 @@ Eine Tante aus der Nachbarschaft hat dich zum Tee eingeladen. Verwandt seid ihr 
 | l02-w4 | আসো | ah-scho | komm! | Das hörst du an jeder Haustür. Schuhe aus und rein mit dir! |  |
 | l02-w5 | বসো | bo-scho | setz dich! | Wer sitzt, bekommt etwas zu essen. Das ist quasi ein Naturgesetz. |  |
 | l02-w6 | ধন্যবাদ | dhon-no-bad | danke | Klingt etwas förmlich. Im Alltag reicht oft ein Lächeln. |  |
+| l02-w7 | দুই | du-i | zwei | Zwei Silben für die Zwei: du-i. |  |
 
 **Phrases**
 
@@ -115,6 +117,7 @@ Das Wohnzimmer ist voll und alle schauen dich neugierig an. Zeit, dich vorzustel
 | l03-w4 | বাড়ি | ba-ri | Zuhause | Das R wird nur kurz mit der Zungenspitze angetippt. |  |
 | l03-w5 | কোথায় | ko-tha-i | wo | Das „th“ ist ein T mit kleinem Luftstoß, kein englisches „th“. |  |
 | l03-w6 | একটু | ek-tu | ein bisschen | Macht jede Aussage bescheiden und jede Portion hoffentlich kleiner. |  |
+| l03-w7 | তিন | tin | drei | Klingt wie das englische „tin“, nur mit weichem T. |  |
 
 **Phrases**
 
@@ -158,6 +161,7 @@ Du willst nach Hause und stehst schon an der Tür. Jetzt kommt der gemütlichste
 | l04-w4 | কালকে | kal-ke | morgen (der nächste Tag) | Kann auch „gestern“ heißen. Was gemeint ist, verrät der Rest des Satzes. |  |
 | l04-w5 | সবাই | scho-ba-i | alle | „a-i“ sind zwei Laute, die schnell aufeinander folgen. |  |
 | l04-w6 | জি | dschi | ja (höflich) | Das kleinste höfliche Wort der Welt. Bei Älteren immer richtig. |  |
+| l04-w7 | চার | tschar | vier | Mit „tsch“ wie in Tschüss. Ein Tisch hat „tschar“ Beine. |  |
 
 **Phrases**
 
@@ -223,6 +227,7 @@ Im Café um die Ecke ist nur noch ein Platz frei, und zwar bei Fahim am Tisch. H
 | l06-w4 | না | na | nein / nicht | Ein Wort für „nein“ und „nicht“. Als „nicht“ steht es meistens ganz am Ende. |  |
 | l06-w5 | আর | ar | und | Mit kurz angetipptem R. Fragt jemand beim Essen „ar?“, heißt das: „Noch mehr?“ |  |
 | l06-w6 | আমরা | am-ra | wir | Erst „ah-mi“, dann „am-ra“: Aus „ich“ wird „wir“. |  |
+| l06-w7 | পাঁচ | patsch | fünf | Das A klingt durch die Nase. Fünf Finger, eine Hand: „patsch“! |  |
 
 **Phrases**
 
@@ -266,6 +271,7 @@ Es ist Abend auf der Dachterrasse. Shefa ist ungewöhnlich still, und du fragst 
 | l07-w4 | খারাপ | kha-rap | schlecht | Das Gegenteil von „bha-lo“. „Kh“ ist ein K mit kleinem Luftstoß. |  |
 | l07-w5 | কেন | ke-no | warum | Das E klingt wie in „ke-mon“, fast wie ein Ä. Das Lieblingswort aller Kinder. |  |
 | l07-w6 | আজকে | ahdsch-ke | heute | Der kleine Bruder von „kal-ke“ (morgen). Beide enden auf „-ke“. |  |
+| l07-w7 | ছয় | tscho-i | sechs | Zwei kurze Silben: tscho-i. |  |
 
 **Phrases**
 
@@ -309,6 +315,7 @@ Draußen gießt es, also macht ihr es euch bei Shefa gemütlich. Subah sucht Mus
 | l08-w4 | সুন্দর | schun-dor | schön | Passt auf Lieder, Bilder, Wetter und Menschen. |  |
 | l08-w5 | সিনেমা | ssi-ne-ma | Film | Klingt wie „Cinema“ an alten Kinos, meint hier aber den Film selbst. |  |
 | l08-w6 | বই | bo-i | Buch | Zwei Laute, schnell hintereinander: „bo“ und „i“. Jeden Februar feiert Dhaka damit eine riesige Buchmesse. |  |
+| l08-w7 | সাত | schat | sieben | Mit „sch“ am Anfang. Sieben Sachen: „schat“. |  |
 
 **Phrases**
 
@@ -352,6 +359,7 @@ Fahim zieht um und steht zwischen lauter Kisten im Treppenhaus. Du kommst genau 
 | l09-w4 | চিন্তা | tschin-ta | Sorge | Heißt auch „Gedanke“. Wer viel denkt, sorgt sich eben schnell. |  |
 | l09-w5 | এখন | e-khon | jetzt | Das E ist wieder das offene, fast wie ein Ä. „Jetzt“ kann in Dhaka auch „in einer Stunde“ sein. |  |
 | l09-w6 | জন্য | dschon-no | für | Steht hinter der Person: „to-mar dschon-no“ heißt „für dich“. |  |
+| l09-w7 | আট | aht | acht | Wie „acht“ ohne das ch. Leicht, oder? |  |
 
 **Phrases**
 
@@ -418,6 +426,7 @@ An der Straßenecke dampft ein großer Kessel, und alle trinken Tee aus kleinen 
 | l11-w4 | পানি | pa-ni | Wasser | Zum Trinken am besten aus der verschlossenen Flasche. |  |
 | l11-w5 | গরম | go-rom | heiß | Gilt für den Tee und für den April in Dhaka. |  |
 | l11-w6 | একটা | ek-ta | ein / eine (ein Stück) | „Ek“ ist die Eins, „-ta“ heißt so viel wie „Stück“. Damit bestellst du fast alles. |  |
+| l11-w7 | নয় | no-i | neun | Klingt wie „no-i“. Gut zu merken: neun, „noi“. |  |
 
 **Phrases**
 
@@ -461,6 +470,7 @@ Abendessen bei der Tante. Dein Teller ist nie leer, denn sie hat den Löffel sch
 | l12-w4 | খাবার | kha-bar | Essen | Steckt voller „kha“, wie in „kha-bo“. Wer das kennt, verhungert nicht. |  |
 | l12-w5 | মজা | mo-dscha | lecker | Heißt auch „Spaß“. Gutes Essen und gute Laune sind hier dasselbe Wort. |  |
 | l12-w6 | পেট | pet | Bauch | Heute Abend dein wichtigstes Körperteil. |  |
+| l12-w7 | দশ | dosch | zehn | Zehn Finger, „dosch“. Ab jetzt kannst du an den Händen zählen. |  |
 
 **Phrases**
 
@@ -504,6 +514,7 @@ Auf dem Obstmarkt duftet es nach reifen Mangos. Der Händler lächelt, nennt ein
 | l13-w4 | দাম | dam | Preis | Mit langem A, wie in „kam“. Er steht auf dem Markt selten fest. |  |
 | l13-w5 | কত | ko-to | wie viel | Mit einem fragenden Blick auf das Obst reicht dieses eine Wort schon. |  |
 | l13-w6 | বেশি | be-schi | viel / zu viel | Beim Handeln heißt es fast immer „zu viel“. |  |
+| l13-w7 | এগারো | e-ga-ro | elf | Ab elf hat jede Zahl ihren eigenen Namen. Einfach mitsprechen! |  |
 
 **Phrases**
 
@@ -547,6 +558,7 @@ Meem kennt den besten Fuchka-Stand im Viertel und will wissen, wie viel Chili du
 | l14-w4 | টক | tok | sauer | Gemeint ist der Geschmack, nicht die Laune. Das saure Wasser zur Fuchka heißt genauso. |  |
 | l14-w5 | মরিচ | mo-ritsch | Chili | Klein, grün und harmlos aussehend. Nicht darauf hereinfallen! |  |
 | l14-w6 | খিদা | khi-da | Hunger | Das Alltagswort. In Büchern findest du oft „khu-dha“. |  |
+| l14-w7 | বারো | ba-ro | zwölf | Das Jahr hat „baro“ Monate. |  |
 
 **Phrases**
 
@@ -614,6 +626,7 @@ Alvi aus dem ersten Stock kommt strahlend die Treppe herunter. Er hat Neuigkeite
 | l16-w4 | দারুণ | da-run | großartig | Eine Stufe über „khub bha-lo“. Für alles, was dich umhaut. |  |
 | l16-w5 | খবর | kho-bor | Nachricht | So heißen die Nachrichten im Fernsehen und die Neuigkeiten aus dem Treppenhaus. |  |
 | l16-w6 | একদম | ek-dom | ganz / völlig | Macht das nächste Wort hundertprozentig. |  |
+| l16-w7 | তেরো | te-ro | dreizehn | Reimt sich auf zwölf: baro, tero. |  |
 
 **Phrases**
 
@@ -657,6 +670,7 @@ Die Nachbarin ruft dir an der Haustür etwas zu, und zwar in voller Dhaka-Geschw
 | l17-w4 | বলেন | bo-len | sagen Sie | Am Telefon heißt es: „Ja bitte, ich höre!“ |  |
 | l17-w5 | শব্দ | schob-do | Wort | Davon kennst du schon fast hundert. Schulterklopfen erlaubt! |  |
 | l17-w6 | ছাতা | tscha-ta | Regenschirm | Hilft gegen Regen und gegen Sonne. Nicht mit „tscha“ verwechseln, sonst wird es nass. |  |
+| l17-w7 | চৌদ্দ | tschoud-do | vierzehn | Das doppelte D hört man deutlich: tschoud-do. |  |
 
 **Phrases**
 
@@ -700,6 +714,7 @@ Shaira und Alvi warten vor dem Kino, und du steckst im Dhaka-Verkehr fest. Zum G
 | l18-w4 | দেরি | de-ri | Verspätung | Gehört zu Dhaka wie der Tee. Kaum jemand ist deshalb böse. |  |
 | l18-w5 | জ্যাম | dschem | Stau | Vom englischen „jam“. Die beliebteste Entschuldigung der Stadt, und meistens stimmt sie. |  |
 | l18-w6 | তাড়াতাড়ি | ta-ra-ta-ri | schnell | Schon das Wort hat es eilig. Dreimal hintereinander ist es ein guter Zungenbrecher. |  |
+| l18-w7 | পনেরো | po-ne-ro | fünfzehn | Endet wie elf, zwölf und dreizehn auf „-ro“. |  |
 
 **Phrases**
 
@@ -743,6 +758,7 @@ Bei Afra steht die Tür offen, der Teller auf dem Tisch ist leer, und unter dem 
 | l19-w4 | দরজা | dor-dscha | Tür | Davor stehen oft ganz viele Schuhe. Deine kommen dazu. |  |
 | l19-w5 | জানালা | dscha-na-la | Fenster | Abends lieber zu, sonst kommen die Mücken zum Essen. |  |
 | l19-w6 | দুষ্টু | dusch-tu | frech | Klingt wie „dusch du!“ und ist meistens lieb gemeint. |  |
+| l19-w7 | ষোলো | scho-lo | sechzehn | „Scholo ana“ heißt: voll und ganz. Früher hatte eine Rupie 16 Anna. |  |
 
 **Phrases**
 
@@ -810,6 +826,7 @@ Es klingelt, bimmelt und leuchtet bunt: An der Ecke warten die Rikschas. Heute s
 | l21-w4 | বামে | ba-me | links | Für Fortgeschrittene: Wer rechts und links verwechselt, lernt mehr von Dhaka kennen. |  |
 | l21-w5 | সোজা | scho-dscha | geradeaus | Heißt auch „einfach“. In Dhaka ist beides selten dasselbe. |  |
 | l21-w6 | থামেন | tha-men | halten Sie an | Früh genug rufen, denn eine Rikscha hat viel Schwung. |  |
+| l21-w7 | সতেরো | scho-te-ro | siebzehn | Endet wieder auf „-ro“, wie fast alle Zahlen bis achtzehn. |  |
 
 **Phrases**
 
@@ -853,6 +870,7 @@ Irgendwo hier fährt dein Bus ab, aber jede Straße sieht gleich aus. Zum Glück
 | l22-w4 | কোনদিকে | kon-di-ke | in welche Richtung | Die Antwort kommt fast immer mit ausgestrecktem Arm. |  |
 | l22-w5 | কাছে | ka-tsche | nah | Vorsicht: „Ganz nah“ kann in Dhaka auch zwanzig Minuten bedeuten. |  |
 | l22-w6 | দূরে | du-re | weit weg | Dann lieber eine Rikscha nehmen. Wie das geht, weißt du ja schon. |  |
+| l22-w7 | আঠারো | ah-tha-ro | achtzehn | Beginnt wie acht, „aht“: ah-tha-ro. |  |
 
 **Phrases**
 
@@ -896,6 +914,7 @@ Der Bus rollt langsam an, und der Schaffner winkt aus der offenen Tür. Schnell 
 | l23-w4 | নামবো | nam-bo | ich steige aus | Nicht verwechseln: „nam“ ist der Name, „nam-bo“ ist dein Ausstieg. |  |
 | l23-w5 | খালি | kha-li | leer / frei | Das schönste Wort im Bus, gleich nach „angekommen“. |  |
 | l23-w6 | ভিড় | bhir | Gedränge | Die halbe Stadt will mit. Tasche nach vorne nehmen! |  |
+| l23-w7 | উনিশ | u-nisch | neunzehn | „Un“ heißt: eins weniger. Neunzehn ist eins weniger als zwanzig. |  |
 
 **Phrases**
 
@@ -939,6 +958,7 @@ In Alt-Dhaka schaukeln Hunderte Boote auf dem Fluss Buriganga. Meem zeigt dir de
 | l24-w4 | বড় | bo-ro | groß | Große Flüsse, große Portionen, große Familien: Das Wort brauchst du oft. |  |
 | l24-w5 | পুরান | pu-ran | alt (bei Dingen) | Pu-ran Dha-ka ist die Altstadt, mit engen Gassen und berühmtem Essen. |  |
 | l24-w6 | ঘুরতে | ghur-te | bummeln / herumfahren | Ohne Plan und mit guter Laune, genau so ist es gemeint. |  |
+| l24-w7 | বিশ | bisch | zwanzig | Bei Preisen hörst du „bisch“ ständig: „bisch taka“. |  |
 
 **Phrases**
 
@@ -1006,6 +1026,7 @@ Drei Mal abgebogen, und plötzlich kennst du keine einzige Straße mehr. Keine S
 | l26-w4 | পুলিশ | pu-lisch | Polizei | Den Notruf erreichst du in Bangladesch unter 999, für Polizei, Feuerwehr und Krankenwagen. |  |
 | l26-w5 | ডাকেন | da-ken | rufen Sie | So bittest du jemanden, Hilfe zu holen. |  |
 | l26-w6 | কীভাবে | ki-bha-be | wie / auf welche Weise | „Ke-mon“ fragt nach dem Befinden, „ki-bha-be“ nach dem Weg oder der Methode. |  |
+| l26-w7 | একুশ | e-kusch | einundzwanzig | „Ekusch“ erinnert alle an den 21. Februar, den Tag der Muttersprache. |  |
 
 **Phrases**
 
@@ -1049,6 +1070,7 @@ Dein Kopf brummt, und die Stirn ist heiß. Die Ärztin nimmt sich Zeit und möch
 | l27-w4 | জ্বর | dschor | Fieber | Bei Fieber in der Regenzeit lieber gleich in die Praxis, es kann Dengue sein. |  |
 | l27-w5 | শরীর | scho-rir | Körper | Fragt jemand nach deinem „scho-rir“, will er wissen, wie es dir gesundheitlich geht. |  |
 | l27-w6 | ওষুধ | o-schudh | Medizin | Am Ende steckt ein kleiner Hauch. Genau das Richtige bei Schnupfen. |  |
+| l27-w7 | বাইশ | ba-isch | zweiundzwanzig | Beginnt mit „ba“ wie zwölf, „baro“. |  |
 
 **Phrases**
 
@@ -1092,6 +1114,7 @@ An der Ecke leuchtet das grüne Kreuz. Der Apotheker sucht schon in der Schublad
 | l28-w4 | রাতে | ra-te | nachts / am späten Abend | „Ich rate dir, nachts zu schlafen.“ Schon hast du dir das Wort gemerkt. |  |
 | l28-w5 | আগে | ah-ge | vorher | Im Verkehr ruft man es auch: „Ich zuerst!“ |  |
 | l28-w6 | পরে | po-re | nachher | Auch als freundliches „später“: „Po-re kha-bo“, ich esse später. |  |
+| l28-w7 | তেইশ | te-isch | dreiundzwanzig | Beginnt mit „te“ wie dreizehn, „tero“. |  |
 
 **Phrases**
 
@@ -1135,6 +1158,7 @@ Eben stand sie noch neben dir, jetzt ist sie weg. Tief durchatmen und zurück zu
 | l29-w4 | কালো | ka-lo | schwarz | Praktisch für Beschreibungen. Leider ist fast jede Tasche schwarz. |  |
 | l29-w5 | পাসপোর্ট | pass-port | Reisepass | Mach vorher ein Foto davon. Mit einer Kopie geht im Notfall alles schneller. |  |
 | l29-w6 | ভিতরে | bhi-to-re | drin / innen | Hörst du auch an der Haustür: Komm herein! |  |
+| l29-w7 | খয়েরি | khoe-ri | braun | Braun wie eine Ledertasche. Manche sagen auch „badami“. |  |
 
 **Phrases**
 
@@ -1203,6 +1227,7 @@ Ein paar freie Tage, ein Zug und der längste Strand des Landes. Am Bahnhof in D
 | l31-w4 | হোটেল | ho-tel | Hotel | Fast wie im Deutschen, nur mit der Betonung vorne. |  |
 | l31-w5 | রুম | rum | Zimmer | Vom englischen „room“. Mit Meerblick kostet es ein bisschen mehr. |  |
 | l31-w6 | ট্রেন | tren | Zug | Seit 2023 fährt ein Zug von Dhaka bis nach Cox’s Bazar. |  |
+| l31-w7 | চব্বিশ | tschob-bisch | vierundzwanzig | „Tschobbisch ghonta“ heißt: rund um die Uhr. |  |
 
 **Phrases**
 
@@ -1246,6 +1271,7 @@ Vor dir nur Wasser bis zum Horizont. Subah hat die Schuhe schon in der Hand und 
 | l32-w4 | রোদ | rod | Sonnenschein | Nicht die Sonne am Himmel, sondern das, was auf der Nase brennt. |  |
 | l32-w5 | জুতা | dschu-ta | Schuhe | Am Strand ausziehen, und auch vor jeder Wohnungstür in Dhaka. |  |
 | l32-w6 | গোসল | go-ssol | Bad / Baden | Unter der Dusche oder im Meer, beides heißt so. |  |
+| l32-w7 | পঁচিশ | pon-tschisch | fünfundzwanzig | Wieder durch die Nase, wie bei fünf, „patsch“. |  |
 
 **Phrases**
 
@@ -1289,6 +1315,7 @@ Baden macht hungrig. Zwischen den Liegestühlen rollt ein Wagen voller grüner K
 | l33-w4 | চিংড়ি | tsching-ri | Garnele | In Cox’s Bazar gibt es sie in allen Größen, bis hin zu richtig riesig. |  |
 | l33-w5 | লবণ | lo-bon | Salz | Am Meer ist davon schon genug in der Luft. |  |
 | l33-w6 | চেয়ার | tsche-ar | Stuhl | Am Strand sind damit die Liegen unter den Schirmen gemeint. Sie kosten pro Stunde. |  |
+| l33-w7 | সবুজ | scho-budsch | grün | Grün wie eine junge Kokosnuss. Auch die Flagge ist grün, mit rotem Kreis. |  |
 
 **Phrases**
 
@@ -1332,6 +1359,7 @@ Der Strand wird leiser, das Licht wird golden. Afra hält ihr Handy schon bereit
 | l34-w4 | সন্ধ্যা | schon-dha | Abend | Die Zeit, in der es dunkel wird. In Dhaka heißt das: Teezeit, die zweite. |  |
 | l34-w5 | চাঁদ | tschad | Mond | Nach ihm richtet sich auch, wann Eid gefeiert wird. |  |
 | l34-w6 | শান্ত | schan-to | ruhig | Für das Meer, für Babys und manchmal sogar für Dhaka, freitags um sieben Uhr früh. |  |
+| l34-w7 | কমলা | kom-la | orange | Orange heißt wie die Frucht: „komla“ ist auch die Orange. |  |
 
 **Phrases**
 
@@ -1400,6 +1428,7 @@ In Shairas Straße wird geheiratet, und du sollst unbedingt dabei sein. Sie wink
 | l36-w4 | গিফট | gift | Geschenk | Achtung, falscher Freund: „Gift“ ist hier etwas Schönes! |  |
 | l36-w5 | শুক্রবার | schuk-ro-bar | Freitag | Der freie Tag der Woche. Deshalb wird so oft freitags geheiratet. |  |
 | l36-w6 | জামা | dscha-ma | Kleidung / Hemd / Kleid | Passt für fast alles, was man oben trägt. |  |
+| l36-w7 | হলুদ | ho-lud | gelb | Heißt auch Kurkuma! Bei der Holud-Feier vor der Hochzeit ist alles gelb. |  |
 
 **Phrases**
 
@@ -1443,6 +1472,7 @@ In Shairas Straße wird geheiratet, und du sollst unbedingt dabei sein. Sie wink
 | l37-w4 | হাত | hat | Hand | Gut zu merken: Man „hat“ meistens zwei davon. |  |
 | l37-w5 | মেহেদি | me-he-di | Henna | Je dunkler die Farbe am nächsten Tag, desto mehr Glück, sagt man. |  |
 | l37-w6 | লাগছে | lag-tsche | sieht aus / fühlt sich gerade an | „La-ge“ gilt immer, „lag-tsche“ genau jetzt. |  |
+| l37-w7 | গোলাপি | go-la-pi | rosa | Kommt von „golap“, der Rose. Rosa wie eine Rose! |  |
 
 **Phrases**
 
@@ -1486,6 +1516,7 @@ Lange Tische, große Platten und Leute, die ständig nachlegen. Wer hier satt se
 | l38-w4 | প্লেট | plet | Teller | Vom englischen „plate“. Leer bleibt er hier höchstens zehn Sekunden. |  |
 | l38-w5 | দই | do-i | Joghurt | Süß und aus dem Tontopf ist er eine Spezialität aus Bogura. |  |
 | l38-w6 | বোরহানি | bor-ha-ni | Borhani (würziges Joghurtgetränk) | Mit Minze und Senf. Klingt wild, hilft aber großartig nach dem Biryani. |  |
+| l38-w7 | ছাব্বিশ | tschab-bisch | sechsundzwanzig | Beginnt mit „tsch“ wie sechs, „tscho-i“. |  |
 
 **Phrases**
 
@@ -1529,6 +1560,7 @@ Die Musik wird lauter, und Alvi hat dich entdeckt. Weglaufen ist jetzt zwecklos.
 | l39-w4 | শুরু | schu-ru | Anfang | „Schu-ru ho-je-tsche“ heißt: Es hat angefangen. Meistens später als geplant. |  |
 | l39-w5 | হাসি | ha-schi | Lachen / Lächeln | Verstehst du mal kein Wort? Damit kommst du trotzdem durch den Abend. |  |
 | l39-w6 | ভিডিও | bhi-di-o | Video | Irgendwer filmt immer. Meistens genau dann, wenn du tanzt. |  |
+| l39-w7 | বেগুনি | be-gu-ni | lila | Kommt von „begun“, der Aubergine. „Beguni“ ist auch ein frittierter Snack! |  |
 
 **Phrases**
 
@@ -1597,6 +1629,7 @@ Sadman kommt um die Ecke, und irgendetwas ist neu an ihm. Ein gutes Wort kostet 
 | l41-w4 | চশমা | tschosch-ma | Brille | „Tschosch-ma“ klingt, als würde sie gerade geputzt. |  |
 | l41-w5 | চুল | tschul | Haare | Auf Bangla steht das Wort in der Einzahl, auch wenn es viele sind. |  |
 | l41-w6 | মানায় | ma-na-i | steht (jemandem gut) | Für Kleidung, Farben und Frisuren. |  |
+| l41-w7 | সাতাশ | scha-tasch | siebenundzwanzig | Beginnt wie sieben, „schat“: scha-tasch. |  |
 
 **Phrases**
 
@@ -1639,6 +1672,7 @@ Schon im Treppenhaus duftet es. Die Tante hat gekocht, und jetzt fehlt ihr nur n
 | l42-w4 | রেসিপি | re-ssi-pi | Rezept (zum Kochen) | Vom englischen „recipe“. Die Mengen stehen selten dabei: „nach Gefühl“. |  |
 | l42-w5 | বাসা | ba-scha | Wohnung | Die Wohnung in der Stadt. „Ba-ri“ ist eher das Haus der Familie auf dem Land. |  |
 | l42-w6 | সেরা | sche-ra | der / die / das Beste | Kurz, stark und passt auf Menschen wie auf Mangos. |  |
+| l42-w7 | আটাশ | ah-tasch | achtundzwanzig | Beginnt wie acht, „aht“: ah-tasch. |  |
 
 **Phrases**
 
@@ -1682,6 +1716,7 @@ Subah zeigt dir Fotos vom Meer, und du kannst kaum glauben, dass sie die selbst 
 | l43-w4 | গলা | go-la | Stimme / Hals | Beides sitzt ja auch an derselben Stelle. |  |
 | l43-w5 | কষ্ট | kosch-to | Mühe / Anstrengung | Wer sich „kosch-to“ macht, hat ein Dankeschön verdient. |  |
 | l43-w6 | শিল্পী | schil-pi | Künstler / Künstlerin | Für Maler, Sängerinnen und alle, die einen Rikscha-Rücken bemalen. |  |
+| l43-w7 | ঊনত্রিশ | un-trisch | neunundzwanzig | Wieder „un“: eins weniger als dreißig. |  |
 
 **Phrases**
 
@@ -1725,6 +1760,7 @@ Jetzt bekommst du selbst ein Kompliment. Einfach „danke“ geht auch, aber mit
 | l44-w4 | মানুষ | ma-nusch | Mensch | „Ma-nusch“ gilt für alle. Einfacher geht es nicht. |  |
 | l44-w5 | বন্ধু | bon-dhu | Freund / Freundin | Ein Wort für beide, wie so oft auf Bangla. |  |
 | l44-w6 | অবশ্যই | o-bosch-scho-i | auf jeden Fall | Die sicherste Antwort, wenn dich jemand zum Tee einlädt. |  |
+| l44-w7 | ত্রিশ | trisch | dreißig | Geschafft! Jetzt kannst du bis dreißig zählen. |  |
 
 **Phrases**
 
@@ -1921,6 +1957,7 @@ Zehn Minuten Regen, und die Straße ist ein Fluss. Klatschnass stehst du bei Mee
 | l49-w4 | ভেজা | bhe-dscha | nass | Von den Haaren bis zu den Socken. |  |
 | l49-w5 | কাদা | ka-da | Matsch | In der Regenzeit gehört er zu jeder Straße und jeder Hose. |  |
 | l49-w6 | কামড় | ka-mor | Biss / Stich | Mücken „beißen“ auf Bangla. So fühlt es sich ja auch an. |  |
+| l49-w7 | ধূসর | dhu-schor | grau | Grau wie der Himmel, kurz bevor der Regen kommt. |  |
 
 **Phrases**
 

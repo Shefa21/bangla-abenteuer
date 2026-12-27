@@ -63,6 +63,14 @@ export const chapter08: Level[] = [
         tip: "Passt für fast alles, was man oben trägt.",
         register: "neutral",
       },
+      {
+        id: "l36-w7",
+        germanPhonetic: "**ho**-lud",
+        bangla: "হলুদ",
+        german: "gelb",
+        tip: "Heißt auch Kurkuma! Bei der Holud-Feier vor der Hochzeit ist alles gelb.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -237,6 +245,14 @@ export const chapter08: Level[] = [
         register: "neutral",
         similar: ["l08-w1"],
       },
+      {
+        id: "l37-w7",
+        germanPhonetic: "**go**-la-pi",
+        bangla: "গোলাপি",
+        german: "rosa",
+        tip: "Kommt von „golap“, der Rose. Rosa wie eine Rose!",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -409,6 +425,14 @@ export const chapter08: Level[] = [
         tip: "Mit Minze und Senf. Klingt wild, hilft aber großartig nach dem Biryani.",
         register: "neutral",
       },
+      {
+        id: "l38-w7",
+        germanPhonetic: "**tschab**-bisch",
+        bangla: "ছাব্বিশ",
+        german: "sechsundzwanzig",
+        tip: "Beginnt mit „tsch“ wie sechs, „tscho-i“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -577,6 +601,14 @@ export const chapter08: Level[] = [
         bangla: "ভিডিও",
         german: "Video",
         tip: "Irgendwer filmt immer. Meistens genau dann, wenn du tanzt.",
+        register: "neutral",
+      },
+      {
+        id: "l39-w7",
+        germanPhonetic: "**be**-gu-ni",
+        bangla: "বেগুনি",
+        german: "lila",
+        tip: "Kommt von „begun“, der Aubergine. „Beguni“ ist auch ein frittierter Snack!",
         register: "neutral",
       },
     ],

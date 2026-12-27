@@ -63,6 +63,14 @@ export const chapter05: Level[] = [
         tip: "Früh genug rufen, denn eine Rikscha hat viel Schwung.",
         register: "apni",
       },
+      {
+        id: "l21-w7",
+        germanPhonetic: "**scho**-te-ro",
+        bangla: "সতেরো",
+        german: "siebzehn",
+        tip: "Endet wieder auf „-ro“, wie fast alle Zahlen bis achtzehn.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -233,6 +241,14 @@ export const chapter05: Level[] = [
         bangla: "দূরে",
         german: "weit weg",
         tip: "Dann lieber eine Rikscha nehmen. Wie das geht, weißt du ja schon.",
+        register: "neutral",
+      },
+      {
+        id: "l22-w7",
+        germanPhonetic: "**ah**-tha-ro",
+        bangla: "আঠারো",
+        german: "achtzehn",
+        tip: "Beginnt wie acht, „aht“: ah-tha-ro.",
         register: "neutral",
       },
     ],
@@ -409,6 +425,14 @@ export const chapter05: Level[] = [
         tip: "Die halbe Stadt will mit. Tasche nach vorne nehmen!",
         register: "neutral",
       },
+      {
+        id: "l23-w7",
+        germanPhonetic: "**u**-nisch",
+        bangla: "উনিশ",
+        german: "neunzehn",
+        tip: "„Un“ heißt: eins weniger. Neunzehn ist eins weniger als zwanzig.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -582,6 +606,14 @@ export const chapter05: Level[] = [
         bangla: "ঘুরতে",
         german: "bummeln / herumfahren",
         tip: "Ohne Plan und mit guter Laune, genau so ist es gemeint.",
+        register: "neutral",
+      },
+      {
+        id: "l24-w7",
+        germanPhonetic: "**bisch**",
+        bangla: "বিশ",
+        german: "zwanzig",
+        tip: "Bei Preisen hörst du „bisch“ ständig: „bisch taka“.",
         register: "neutral",
       },
     ],

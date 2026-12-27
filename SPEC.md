@@ -164,7 +164,7 @@ Every new star brings a floating `+10 XP`. The third one completes the level: pi
 
 **Teaching level:** one clear everyday situation, such as "Guten Morgen!", in 3 rounds of about 3-5 minutes.
 
-1. **Wörter:** 6 new words, then 5 exercises
+1. **Wörter:** 6 new words, then 5 exercises. Most levels add a seventh: the numbers 1-30 in order, one per level, and the colours where they fit the scene, so every learner can count to 30 and name all the basic colours.
 2. **Phrasen:** 4 phrases using those words, then 5 exercises
 3. **Im Gespräch:** 3 sentences and a mini dialogue of 4-6 lines from real life with Shefa or other people in Dhaka, then 5 exercises
 

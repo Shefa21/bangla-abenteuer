@@ -216,7 +216,8 @@ interface Plan {
 
 function planFor(round: number, boss: boolean, material: Material): Plan {
   const { words, phrases, sentences, dialogue } = material;
-  const count = boss ? 8 : 5;
+  // A seventh word, a number or a colour, gets one more exercise, so every word comes up.
+  const count = boss ? 8 : round === 0 ? Math.max(5, words.length - 1) : 5;
   const all = (pool: Spoken[]) => ({ meaning: pool, phonetic: pool, listen: pool, pairs: pool, order: pool, gap: pool });
   if (round === 0) {
     return { count, always: ["pairs", "meaning", "phonetic", "order"], fill: ["listen", "meaning", "phonetic", "pairs", "order"], pools: all(words) };

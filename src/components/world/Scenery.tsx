@@ -1,5 +1,6 @@
 import type { Chapter } from "@/data/chapters";
 import type { MapSize } from "@/lib/map-layout";
+import { mapTalk } from "@/data/map-talk";
 import { COMPANION, QUEST, type PlacedSprite } from "@/lib/scenery-layout";
 import { biomeArt, findSheet } from "../pixel-art/biomes";
 import { lookOf } from "../pixel-art/looks";
@@ -31,7 +32,8 @@ export function Scenery({ chapter, items, size: { scale }, night }: Props) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       {items.map(({ sprite, flip, drive, left, top }, i) => {
-        if (sprite === COMPANION || sprite === QUEST) return null;
+        // Vehicles that talk drive in <ChapterSection>, so they can be tapped.
+        if (sprite === COMPANION || sprite === QUEST || (drive && sprite in mapTalk)) return null;
         const sheet = findSheet(art, sprite);
         const offset = (left % 37) / 10;
         const mirrored = (x: number) => (flip ? sheet.w - 1 - x : x);

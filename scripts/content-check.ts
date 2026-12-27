@@ -143,7 +143,8 @@ levels.forEach((level, index) => {
   const prefix = `l${String(level.number).padStart(2, "0")}`;
   if (level.kind === "teach") {
     const { words, phrases, sentences } = level;
-    checkCount(`${name}, words`, words, 6);
+    // 6 words, and in most levels one more: a number or a colour.
+    checkCount(`${name}, words`, words, 6, 7);
     checkCount(`${name}, phrases`, phrases, 4);
     checkCount(`${name}, sentences`, sentences, 3);
     words.forEach((item, i) => {

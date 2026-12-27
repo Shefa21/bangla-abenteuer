@@ -1,5 +1,5 @@
 /**
- * What the people on the map say when they are tapped: tips and fun facts that fit who they are.
+ * What the people and the drivers on the map say when they are tapped: tips and fun facts that fit who they are.
  * Like everything in the app, for any learner. Bangla words are written as a German speaker reads them.
  */
 export const mapTalk: Record<string, { label: string; lines: string[] }> = {
@@ -101,6 +101,36 @@ export const mapTalk: Record<string, { label: string; lines: string[] }> = {
       "„Ami oschustho“ heißt: Ich bin krank.",
       "„Matha betha“ ist Kopfschmerz. „Betha“ heißt Schmerz.",
       "Kurze Pausen beim Lernen helfen dem Gedächtnis. Ärztlicher Rat!",
+    ],
+  },
+  rickshaw: {
+    label: "Mit dem Rikschafahrer reden",
+    lines: [
+      "„Kothae dschaben?“ heißt: Wohin möchten Sie? Das fragt hier jeder Fahrer.",
+      "Hörst du das „tring tring“? So klingeln Rikschas, wenn sie vorbei wollen.",
+      "Erst den Preis ausmachen, dann einsteigen. „Koto?“ heißt: Wie viel?",
+      "„Ekhane thamen“ heißt: Bitte hier anhalten.",
+      "Die bunten Bilder auf meiner Rikscha sind alle von Hand gemalt!",
+    ],
+  },
+  cng: {
+    label: "Mit dem CNG-Fahrer reden",
+    lines: [
+      "Ich bin eine CNG. Ich fahre mit Erdgas, daher der Name!",
+      "„Bame“ heißt links, „dane“ heißt rechts. Damit kommst du überall hin.",
+      "Im Stau hilft nur eins: Geduld. Und danach ein Cha!",
+      "Fahrer nennt man oft „Mama“ oder „Bhai“. Das ist freundlich gemeint.",
+      "Lieber vor der Fahrt den Preis ausmachen. Dann gibt es keinen Streit.",
+    ],
+  },
+  ambulance: {
+    label: "Mit dem Krankenwagen reden",
+    lines: [
+      "Bitte Platz machen! In Notfällen hilft die Nummer 999.",
+      "„Ambulance dakun!“ heißt: Rufen Sie einen Krankenwagen!",
+      "Das Krankenhaus heißt „Haspatal“. Klingt fast wie im Englischen.",
+      "„Schahaddscho korun!“ heißt: Bitte helfen Sie!",
+      "Keine Sorge, ich drehe nur meine Runde. Heute ist alles gut!",
     ],
   },
   guard: {

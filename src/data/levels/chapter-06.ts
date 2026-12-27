@@ -64,6 +64,14 @@ export const chapter06: Level[] = [
         register: "neutral",
         similar: ["l01-w5"],
       },
+      {
+        id: "l26-w7",
+        germanPhonetic: "**e**-kusch",
+        bangla: "একুশ",
+        german: "einundzwanzig",
+        tip: "„Ekusch“ erinnert alle an den 21. Februar, den Tag der Muttersprache.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -237,6 +245,14 @@ export const chapter06: Level[] = [
         bangla: "ওষুধ",
         german: "Medizin",
         tip: "Am Ende steckt ein kleiner Hauch. Genau das Richtige bei Schnupfen.",
+        register: "neutral",
+      },
+      {
+        id: "l27-w7",
+        germanPhonetic: "**ba**-isch",
+        bangla: "বাইশ",
+        german: "zweiundzwanzig",
+        tip: "Beginnt mit „ba“ wie zwölf, „baro“.",
         register: "neutral",
       },
     ],
@@ -415,6 +431,14 @@ export const chapter06: Level[] = [
         tip: "Auch als freundliches „später“: „Po-re kha-bo“, ich esse später.",
         register: "neutral",
       },
+      {
+        id: "l28-w7",
+        germanPhonetic: "**te**-isch",
+        bangla: "তেইশ",
+        german: "dreiundzwanzig",
+        tip: "Beginnt mit „te“ wie dreizehn, „tero“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -587,6 +611,14 @@ export const chapter06: Level[] = [
         bangla: "ভিতরে",
         german: "drin / innen",
         tip: "Hörst du auch an der Haustür: Komm herein!",
+        register: "neutral",
+      },
+      {
+        id: "l29-w7",
+        germanPhonetic: "**khoe**-ri",
+        bangla: "খয়েরি",
+        german: "braun",
+        tip: "Braun wie eine Ledertasche. Manche sagen auch „badami“.",
         register: "neutral",
       },
     ],

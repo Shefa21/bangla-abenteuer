@@ -45,7 +45,7 @@ test("due words come first, the longest waiting before the others, then new ones
 
 test("the dictionary grows with every round", () => {
   const count = (stars: Record<number, string[]>) => learnedEntries(levels, stars).length;
-  assert.deepEqual([count({}), count({ 1: [today] }), count({ 1: [today, today] }), count({ 1: [today, today, today] })], [0, 6, 10, 13]);
+  assert.deepEqual([count({}), count({ 1: [today] }), count({ 1: [today, today] }), count({ 1: [today, today, today] })], [0, 7, 11, 14]);
 });
 
 test("search finds phonetics without hyphens, German and Bangla", () => {

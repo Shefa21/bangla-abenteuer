@@ -15,7 +15,12 @@ import { OrangeBeardNpc } from "./pixel-art/OrangeBeardNpc";
 import { Ambient, CloudShadows } from "./world/Ambient";
 import { Ground } from "./world/Ground";
 import { Scenery } from "./world/Scenery";
-import { Talker } from "./world/Talker";
+import { SheetSprite } from "./world/SheetSprite";
+import { Talker, type Drive } from "./world/Talker";
+import { biomeArt, findSheet } from "./pixel-art/biomes";
+import { lookOf, type Look } from "./pixel-art/looks";
+import type { Sheet } from "./pixel-art/sheet";
+import type { PlacedSprite } from "@/lib/scenery-layout";
 
 interface Props {
   chapter: Chapter;
@@ -37,6 +42,8 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
   const quest = items.find((item) => item.sprite === QUEST);
   const companion = items.find((item) => item.sprite === COMPANION);
   const talkers = items.filter((item) => item.sprite in mapTalk);
+  const art = biomeArt(biome);
+  const look = lookOf(chapter);
   const today = useToday();
   const day = Math.floor(Date.parse(today) / 86_400_000);
 
@@ -48,7 +55,14 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
         <Scenery chapter={chapter} items={items} size={size} night={night} />
         <Ambient chapter={chapter} items={items} size={size} night={night} />
         {talkers.map((item) => (
-          <Talker key={`${item.sprite}-${item.left}`} spot={item} size={size} label={mapTalk[item.sprite]!.label} say={() => personLine(item.sprite, day)!} />
+          <Talker
+            key={`${item.sprite}-${item.left}`}
+            spot={item}
+            size={size}
+            label={mapTalk[item.sprite]!.label}
+            say={() => personLine(item.sprite, day)!}
+            drive={item.drive ? driveOf(item, findSheet(art, item.sprite), size.scale, night, look) : undefined}
+          />
         ))}
         {numbers.map((number) => (
           <div
@@ -84,3 +98,15 @@ export const ChapterSection = memo(function ChapterSection({ chapter, size, nigh
     </>
   );
 });
+
+/** The same trip as in <Scenery>. */
+function driveOf({ drive, left }: PlacedSprite, sheet: Sheet, scale: number, night: boolean, look: Look): Drive {
+  return {
+    distance: drive,
+    w: sheet.w * scale,
+    h: sheet.h * scale,
+    duration: drive / (13 * scale) + 3,
+    delay: -((left % 37) / 10) * 2,
+    sprite: <SheetSprite sheet={sheet} scale={scale} night={night} look={look} />,
+  };
+}

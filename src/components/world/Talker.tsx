@@ -1,15 +1,28 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { playBlip } from "@/lib/chime";
 import type { Box, MapSize } from "@/lib/map-layout";
 
 /** How long a bubble stays, in milliseconds. */
 const TALK = 7000;
 const BUBBLE_WIDTH = 232;
-/** Space for the bubble below the bars at the top of the screen. */
-const ROOM_ABOVE = 260;
+/** Space between the bubble and the bars at the top of the screen. */
+const GAP = 8;
+
+/** Something that drives back and forth on the map. It stops while it talks. */
+export interface Drive {
+  /** CSS pixels. */
+  distance: number;
+  /** In CSS pixels: the size of the vehicle itself. */
+  w: number;
+  h: number;
+  /** Seconds; keeps vehicles from moving in step. */
+  delay: number;
+  duration: number;
+  sprite: ReactNode;
+}
 
 interface Props {
   spot: Box;
@@ -20,12 +33,35 @@ interface Props {
   say: () => string;
   /** What is drawn; nothing when the sprite is drawn with the scenery and this is only the place to tap. */
   children?: (talking: boolean) => ReactNode;
+  drive?: Drive;
+}
+
+interface Talk {
+  text: string;
+  id: number;
+  /** Where the speaker is now, from the left of the spot. */
+  middle: number;
+  below: boolean;
+}
+
+/** The lowest edge of the bars that stay at the top of the screen, such as the chapter header, where they cover `left`-`right`. */
+function coveredUntil(left: number, right: number): number {
+  let bottom = 0;
+  for (const bar of document.querySelectorAll("header")) {
+    const { position } = window.getComputedStyle(bar);
+    if (position !== "sticky" && position !== "fixed") continue;
+    const box = bar.getBoundingClientRect();
+    if (box.top < window.innerHeight / 2 && box.right > left && box.left < right) bottom = Math.max(bottom, box.bottom);
+  }
+  return bottom;
 }
 
 /** Somebody on the map who says something short in a speech bubble when tapped. */
-export function Talker({ spot, size, label, say, children }: Props) {
+export function Talker({ spot, size, label, say, children, drive }: Props) {
   const placeRef = useRef<HTMLDivElement>(null);
-  const [talk, setTalk] = useState<{ text: string; below: boolean; id: number } | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const [talk, setTalk] = useState<Talk | null>(null);
 
   useEffect(() => {
     if (!talk) return;
@@ -46,36 +82,67 @@ export function Talker({ spot, size, label, say, children }: Props) {
     };
   }, [talk]);
 
+  // A bubble above that a bar would cover goes below instead.
+  useLayoutEffect(() => {
+    const bubble = bubbleRef.current?.getBoundingClientRect();
+    if (!talk || talk.below || !bubble) return;
+    if (bubble.top < coveredUntil(bubble.left, bubble.right) + GAP) setTalk({ ...talk, below: true });
+  }, [talk]);
+
   const tap = () => {
     playBlip();
-    const top = placeRef.current?.getBoundingClientRect().top ?? 0;
-    setTalk((before) => ({ text: say(), below: top < ROOM_ABOVE, id: (before?.id ?? 0) + 1 }));
+    const place = placeRef.current?.getBoundingClientRect();
+    const speaker = buttonRef.current?.getBoundingClientRect();
+    const middle = place && speaker ? (speaker.left + speaker.right) / 2 - place.left : (spot.right - spot.left) / 2;
+    setTalk((before) => ({ text: say(), id: (before?.id ?? 0) + 1, middle, below: false }));
   };
 
   // The bubble stays on the screen, and its tip points at the speaker.
   const width = Math.min(BUBBLE_WIDTH, size.width - 24);
-  const middle = (spot.left + spot.right) / 2;
+  const middle = spot.left + (talk?.middle ?? (spot.right - spot.left) / 2);
   const left = Math.max(10, Math.min(size.width - width - 14, middle - width / 2));
+  const top = drive ? spot.bottom - spot.top - drive.h : 0;
+  const button = (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={tap}
+      aria-label={label}
+      className="pointer-events-auto block size-full cursor-pointer"
+      style={drive ? { width: drive.w, height: drive.h } : undefined}
+    >
+      {drive ? drive.sprite : children?.(talk !== null)}
+    </button>
+  );
+  const paused = talk ? "paused" : "running";
+  const trip = drive && { animationDuration: `${drive.duration}s`, animationDelay: `${drive.delay}s`, animationPlayState: paused };
   return (
     <div
       ref={placeRef}
-      className={`absolute ${talk ? "z-[15]" : ""}`}
+      className={`pointer-events-none absolute ${talk ? "z-[15]" : ""}`}
       style={{ left: spot.left, top: spot.top, width: spot.right - spot.left, height: spot.bottom - spot.top }}
     >
-      <button type="button" onClick={tap} aria-label={label} className="block size-full cursor-pointer">
-        {children?.(talk !== null)}
-      </button>
+      {drive ? (
+        <div className="drive absolute left-0" style={{ top, ...trip, ["--to" as string]: `${drive.distance}px` }}>
+          <div className="drive-turn" style={trip}>
+            {button}
+          </div>
+        </div>
+      ) : (
+        button
+      )}
       <div role="status" className="pointer-events-none">
         <AnimatePresence mode="wait">
           {talk && (
             <motion.div
               key={talk.id}
+              ref={bubbleRef}
               initial={{ opacity: 0, y: talk.below ? -6 : 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.14 }}
-              className={`absolute ${talk.below ? "top-full mt-3" : "bottom-full mb-3"}`}
-              style={{ left: left - spot.left, width }}
+              className="absolute"
+              style={{ left: left - spot.left, width, ...(talk.below ? { top: spot.bottom - spot.top + 12 } : { bottom: spot.bottom - spot.top - top + 12 }) }}
             >
               <p className="pixel-box bg-paper px-3 py-2 text-center text-base leading-snug font-bold text-balance text-ink">{talk.text}</p>
               <span

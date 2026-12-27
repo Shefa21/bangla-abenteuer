@@ -64,6 +64,14 @@ export const chapter09: Level[] = [
         tip: "Für Kleidung, Farben und Frisuren.",
         register: "neutral",
       },
+      {
+        id: "l41-w7",
+        germanPhonetic: "**scha**-tasch",
+        bangla: "সাতাশ",
+        german: "siebenundzwanzig",
+        tip: "Beginnt wie sieben, „schat“: scha-tasch.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -226,6 +234,14 @@ export const chapter09: Level[] = [
         bangla: "সেরা",
         german: "der / die / das Beste",
         tip: "Kurz, stark und passt auf Menschen wie auf Mangos.",
+        register: "neutral",
+      },
+      {
+        id: "l42-w7",
+        germanPhonetic: "**ah**-tasch",
+        bangla: "আটাশ",
+        german: "achtundzwanzig",
+        tip: "Beginnt wie acht, „aht“: ah-tasch.",
         register: "neutral",
       },
     ],
@@ -397,6 +413,14 @@ export const chapter09: Level[] = [
         tip: "Für Maler, Sängerinnen und alle, die einen Rikscha-Rücken bemalen.",
         register: "neutral",
       },
+      {
+        id: "l43-w7",
+        germanPhonetic: "**un**-trisch",
+        bangla: "ঊনত্রিশ",
+        german: "neunundzwanzig",
+        tip: "Wieder „un“: eins weniger als dreißig.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -564,6 +588,14 @@ export const chapter09: Level[] = [
         bangla: "অবশ্যই",
         german: "auf jeden Fall",
         tip: "Die sicherste Antwort, wenn dich jemand zum Tee einlädt.",
+        register: "neutral",
+      },
+      {
+        id: "l44-w7",
+        germanPhonetic: "**trisch**",
+        bangla: "ত্রিশ",
+        german: "dreißig",
+        tip: "Geschafft! Jetzt kannst du bis dreißig zählen.",
         register: "neutral",
       },
     ],

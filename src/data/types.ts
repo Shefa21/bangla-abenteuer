@@ -75,7 +75,7 @@ interface LevelBase {
 
 export interface TeachingLevel extends LevelBase {
   kind: "teach";
-  /** 6 */
+  /** 6, and in most levels one more: a number from 1 to 30 or a colour */
   words: Item[];
   /** 4 */
   phrases: Item[];

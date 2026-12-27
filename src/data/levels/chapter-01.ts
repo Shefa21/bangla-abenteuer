@@ -65,6 +65,14 @@ export const chapter01: Level[] = [
         tip: "Beim „bh“ kommt ein kleiner Luftstoß mit: b und h fast gleichzeitig.",
         register: "neutral",
       },
+      {
+        id: "l01-w7",
+        germanPhonetic: "**ek**",
+        bangla: "এক",
+        german: "eins",
+        tip: "Klingt wie „Eck“. „Ek kap tscha“ ist eine Tasse Cha.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -240,6 +248,14 @@ export const chapter01: Level[] = [
         tip: "Klingt etwas förmlich. Im Alltag reicht oft ein Lächeln.",
         register: "neutral",
       },
+      {
+        id: "l02-w7",
+        germanPhonetic: "**du**-i",
+        bangla: "দুই",
+        german: "zwei",
+        tip: "Zwei Silben für die Zwei: du-i.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -399,6 +415,14 @@ export const chapter01: Level[] = [
         bangla: "একটু",
         german: "ein bisschen",
         tip: "Macht jede Aussage bescheiden und jede Portion hoffentlich kleiner.",
+        register: "neutral",
+      },
+      {
+        id: "l03-w7",
+        germanPhonetic: "**tin**",
+        bangla: "তিন",
+        german: "drei",
+        tip: "Klingt wie das englische „tin“, nur mit weichem T.",
         register: "neutral",
       },
     ],
@@ -575,6 +599,14 @@ export const chapter01: Level[] = [
         german: "ja (höflich)",
         tip: "Das kleinste höfliche Wort der Welt. Bei Älteren immer richtig.",
         register: "apni",
+      },
+      {
+        id: "l04-w7",
+        germanPhonetic: "**tschar**",
+        bangla: "চার",
+        german: "vier",
+        tip: "Mit „tsch“ wie in Tschüss. Ein Tisch hat „tschar“ Beine.",
+        register: "neutral",
       },
     ],
     phrases: [

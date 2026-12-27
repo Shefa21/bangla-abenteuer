@@ -576,6 +576,14 @@ export const chapter10: Level[] = [
         tip: "Mücken „beißen“ auf Bangla. So fühlt es sich ja auch an.",
         register: "neutral",
       },
+      {
+        id: "l49-w7",
+        germanPhonetic: "**dhu**-schor",
+        bangla: "ধূসর",
+        german: "grau",
+        tip: "Grau wie der Himmel, kurz bevor der Regen kommt.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {

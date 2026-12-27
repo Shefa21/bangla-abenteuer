@@ -65,6 +65,14 @@ export const chapter04: Level[] = [
         tip: "Macht das nächste Wort hundertprozentig.",
         register: "neutral",
       },
+      {
+        id: "l16-w7",
+        germanPhonetic: "**te**-ro",
+        bangla: "তেরো",
+        german: "dreizehn",
+        tip: "Reimt sich auf zwölf: baro, tero.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -237,6 +245,14 @@ export const chapter04: Level[] = [
         bangla: "ছাতা",
         german: "Regenschirm",
         tip: "Hilft gegen Regen und gegen Sonne. Nicht mit „tscha“ verwechseln, sonst wird es nass.",
+        register: "neutral",
+      },
+      {
+        id: "l17-w7",
+        germanPhonetic: "**tschoud**-do",
+        bangla: "চৌদ্দ",
+        german: "vierzehn",
+        tip: "Das doppelte D hört man deutlich: tschoud-do.",
         register: "neutral",
       },
     ],
@@ -416,6 +432,14 @@ export const chapter04: Level[] = [
         tip: "Schon das Wort hat es eilig. Dreimal hintereinander ist es ein guter Zungenbrecher.",
         register: "neutral",
       },
+      {
+        id: "l18-w7",
+        germanPhonetic: "**po**-ne-ro",
+        bangla: "পনেরো",
+        german: "fünfzehn",
+        tip: "Endet wie elf, zwölf und dreizehn auf „-ro“.",
+        register: "neutral",
+      },
     ],
     phrases: [
       {
@@ -589,6 +613,14 @@ export const chapter04: Level[] = [
         bangla: "দুষ্টু",
         german: "frech",
         tip: "Klingt wie „dusch du!“ und ist meistens lieb gemeint.",
+        register: "neutral",
+      },
+      {
+        id: "l19-w7",
+        germanPhonetic: "**scho**-lo",
+        bangla: "ষোলো",
+        german: "sechzehn",
+        tip: "„Scholo ana“ heißt: voll und ganz. Früher hatte eine Rupie 16 Anna.",
         register: "neutral",
       },
     ],

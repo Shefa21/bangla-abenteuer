@@ -65,8 +65,8 @@ export interface RoundInfo {
   text: string;
 }
 
-const teachingRounds: RoundInfo[] = [
-  { title: "Wörter", text: "6 neue Wörter" },
+const teachingRounds = (words: number): RoundInfo[] => [
+  { title: "Wörter", text: `${words} neue Wörter` },
   { title: "Phrasen", text: "4 kurze Phrasen" },
   { title: "Im Gespräch", text: "3 Sätze und ein Gespräch" },
 ];
@@ -78,5 +78,6 @@ const bossRounds: RoundInfo[] = [
 ];
 
 export function getRounds(number: number): RoundInfo[] {
-  return isBossLevel(number) ? bossRounds : teachingRounds;
+  const level = getLevel(number);
+  return level?.kind === "teach" ? teachingRounds(level.words.length) : bossRounds;
 }
