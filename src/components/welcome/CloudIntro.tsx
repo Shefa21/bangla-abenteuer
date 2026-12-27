@@ -12,6 +12,7 @@ import { AccountForm } from "../account/AccountForm";
 import { InstallStep } from "../install/InstallOffer";
 import { LegalLinks } from "../legal/LegalLinks";
 import { NameForm } from "../NameForm";
+import { AppLogo } from "../pixel-art/AppLogo";
 import { PixelDialog } from "../PixelDialog";
 import { Clouds, PARTING, TwinklingStars } from "./Clouds";
 
@@ -75,7 +76,10 @@ export function CloudIntro({ leaving, onGone }: Props) {
             >
               {muted ? <VolumeX size={22} aria-hidden /> : <Volume2 size={22} aria-hidden />}
             </button>
-            <p className="px-8 font-pixel text-xs leading-relaxed text-terracotta">{appConfig.appName}</p>
+            <div className="flex flex-col items-center gap-3">
+              <AppLogo size={96} />
+              <p className="px-8 font-pixel text-xs leading-relaxed text-terracotta">{appConfig.appName}</p>
+            </div>
             <h1 id="welcome-title" className="text-3xl leading-tight font-black text-balance">
               Schön, dass du da bist!
             </h1>

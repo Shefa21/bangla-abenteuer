@@ -6,12 +6,14 @@ import { useInstallState } from "@/lib/install";
 import { totalStars } from "@/lib/path";
 import { changeSettings, exportProgress, parseProgress, resetProgress, restoreProgress, useProgress, type Progress } from "@/lib/progress";
 import { useAccount } from "@/lib/account";
+import { appConfig } from "@/config/app";
 import { AccountPanel } from "../account/AccountPanel";
 import { Choices } from "../Choices";
 import { InstallPanel } from "../install/InstallPanel";
 import { LegalLinks } from "../legal/LegalLinks";
 import { Loading } from "../Loading";
 import { NameForm } from "../NameForm";
+import { AppLogo } from "../pixel-art/AppLogo";
 import { PixelDialog } from "../PixelDialog";
 
 const dayTimes = { auto: "Auto", day: "Tag", night: "Nacht" };
@@ -29,7 +31,13 @@ export function SettingsPage() {
   if (!progress) return <Loading />;
   return (
     <div className="flex flex-col gap-6 px-4 py-6">
-      <h1 className="font-pixel text-lg leading-relaxed">Einstellungen</h1>
+      <header className="flex items-center gap-4">
+        <AppLogo size={64} />
+        <div className="flex flex-col gap-1">
+          <h1 className="font-pixel text-lg leading-relaxed">Einstellungen</h1>
+          <p className="text-base text-muted">{appConfig.appName}</p>
+        </div>
+      </header>
 
       <Card title="Wie heißt du?">
         {/* A new key fills in the new name after a file was loaded. */}
