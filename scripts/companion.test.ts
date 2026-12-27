@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { companionLines } from "../src/data/companion.ts";
-import { companionLine } from "../src/lib/companion.ts";
+import { readFileSync } from "node:fs";
+import { mapTalk } from "../src/data/map-talk.ts";
+import { companionLine, personLine } from "../src/lib/companion.ts";
 
 test("the companion talks about the learner first, then says everything once before he repeats himself", () => {
   const streak = { current: 3, doneToday: true };
@@ -27,4 +29,23 @@ test("his lines fit into the bubble and are for everybody", () => {
     assert.ok(line.length <= 85, line);
     assert.doesNotMatch(line, /Bruder|Schwester|Schatz|Marvin/);
   }
+});
+
+test("everybody on the map has something to say, and says it all before repeating", () => {
+  // The drawings only load in the app, so their names are read from the file.
+  const drawn = readFileSync(new URL("../src/components/pixel-art/people.ts", import.meta.url), "utf8").split("export const people")[1]!.split("};")[0]!;
+  assert.deepEqual(Object.keys(mapTalk).sort(), [...drawn.matchAll(/^  (\w+): person\(/gm)].map((match) => match[1]).sort());
+  for (const [person, { label, lines }] of Object.entries(mapTalk)) {
+    assert.match(label, /^Mit .+ reden$/);
+    assert.ok(lines.length >= 4, person);
+    for (const day of [0, 3]) {
+      const said = lines.map((_, tap) => personLine(person, day, tap));
+      assert.deepEqual([...said].sort(), [...lines].sort(), person);
+    }
+    for (const line of lines) {
+      assert.ok(line.length <= 85, line);
+      assert.doesNotMatch(line, /Bruder|Schwester|Schatz|Marvin/);
+    }
+  }
+  assert.equal(personLine("cat", 0, 0), null);
 });
