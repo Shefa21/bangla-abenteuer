@@ -42,18 +42,19 @@ interface Talk {
   /** Where the speaker is now, from the left of the spot. */
   middle: number;
   below: boolean;
+  /** It already went to the other side once. */
+  moved: boolean;
 }
 
-/** The lowest edge of the bars that stay at the top of the screen, such as the chapter header, where they cover `left`-`right`. */
-function coveredUntil(left: number, right: number): number {
-  let bottom = 0;
+/** Whether one of the bars that stay on the screen, such as the chapter headers, covers part of this box. */
+function isCovered(box: DOMRect): boolean {
   for (const bar of document.querySelectorAll("header")) {
     const { position } = window.getComputedStyle(bar);
     if (position !== "sticky" && position !== "fixed") continue;
-    const box = bar.getBoundingClientRect();
-    if (box.top < window.innerHeight / 2 && box.right > left && box.left < right) bottom = Math.max(bottom, box.bottom);
+    const edge = bar.getBoundingClientRect();
+    if (edge.right > box.left && edge.left < box.right && edge.bottom + GAP > box.top && edge.top < box.bottom) return true;
   }
-  return bottom;
+  return false;
 }
 
 /** Somebody on the map who says something short in a speech bubble when tapped. */
@@ -82,11 +83,21 @@ export function Talker({ spot, size, label, say, children, drive }: Props) {
     };
   }, [talk]);
 
-  // A bubble above that a bar would cover goes below instead.
+  // A bubble that a header covers goes to the other side of the speaker, also when the page scrolls under the header later.
+  // When that side is covered too, or the speaker is, the bubble closes.
   useLayoutEffect(() => {
-    const bubble = bubbleRef.current?.getBoundingClientRect();
-    if (!talk || talk.below || !bubble) return;
-    if (bubble.top < coveredUntil(bubble.left, bubble.right) + GAP) setTalk({ ...talk, below: true });
+    if (!talk) return;
+    const check = () => {
+      const bubble = bubbleRef.current?.getBoundingClientRect();
+      const speaker = buttonRef.current?.getBoundingClientRect();
+      if (!bubble || !speaker) return;
+      const head = new DOMRect(speaker.left, speaker.top, speaker.width, speaker.height / 2);
+      if (isCovered(head)) setTalk(null);
+      else if (isCovered(bubble)) setTalk(talk.moved ? null : { ...talk, below: !talk.below, moved: true });
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
   }, [talk]);
 
   const tap = () => {
@@ -94,7 +105,7 @@ export function Talker({ spot, size, label, say, children, drive }: Props) {
     const place = placeRef.current?.getBoundingClientRect();
     const speaker = buttonRef.current?.getBoundingClientRect();
     const middle = place && speaker ? (speaker.left + speaker.right) / 2 - place.left : (spot.right - spot.left) / 2;
-    setTalk((before) => ({ text: say(), id: (before?.id ?? 0) + 1, middle, below: false }));
+    setTalk((before) => ({ text: say(), id: (before?.id ?? 0) + 1, middle, below: false, moved: false }));
   };
 
   // The bubble stays on the screen, and its tip points at the speaker.

@@ -2,7 +2,8 @@ import { biomeArt, findSheet, isUnique } from "@/components/pixel-art/biomes";
 import type { BiomeArt, Cluster, Prop } from "@/components/pixel-art/biomes/types";
 import { orangeBeard } from "@/components/pixel-art/orange-beard";
 import type { Chapter } from "@/data/chapters";
-import { CHAPTER_HEIGHT, nodeOffset, nodeY, trailX, keepClear, overlaps, type Box, type MapSize } from "./map-layout";
+import { mapTalk } from "@/data/map-talk";
+import { CHAPTER_HEIGHT, HEADER_HEIGHT, nodeOffset, nodeY, trailX, keepClear, overlaps, type Box, type MapSize } from "./map-layout";
 import { getMessage } from "./quest";
 import { seededRandom, shuffle } from "./random";
 
@@ -19,6 +20,8 @@ export interface PlacedSprite extends Box {
 
 /** The companion with the orange beard. He can be tapped, so <Scenery> leaves him to <OrangeBeardNpc>. */
 export const COMPANION = "companion";
+/** Whoever talks stands this far below the chapter header, so a speech bubble above them stays clear of it. */
+const TALK_TOP = HEADER_HEIGHT + 100;
 
 /** The voice message of the chapter, next to its last level. <Scenery> leaves it to <QuestNode>. */
 export const QUEST = "quest";
@@ -62,7 +65,8 @@ export function sceneryFor(chapter: Chapter, size: MapSize): PlacedSprite[] {
     for (const [i, prop] of cluster.props.entries()) {
       const sprite = toSprite(art, prop, x + (mirror ? -prop.x : prop.x) * size.scale, y + prop.y * size.scale, mirror, size);
       const taken = isUnique(prop.sprite) && [...placed, ...group].some((other) => other.sprite === prop.sprite);
-      const fits: boolean = !taken && (before || !prop.attached) && isFree(sprite) && standsWell(sprite, prop.water ?? false);
+      const lowEnough = !(prop.sprite in mapTalk) || sprite.top >= TALK_TOP;
+      const fits: boolean = !taken && lowEnough && (before || !prop.attached) && isFree(sprite) && standsWell(sprite, prop.water ?? false);
       before = fits;
       if (fits) group.push(sprite);
       else if (!prop.optional && !(onlyFirst && i > 0)) return null;
@@ -75,7 +79,7 @@ export function sceneryFor(chapter: Chapter, size: MapSize): PlacedSprite[] {
     // Very narrow phones may need a closer look.
     for (const step of [6, 3]) {
       let best: { score: number; box: Box } | null = null;
-      for (let top = 0; top + h <= CHAPTER_HEIGHT; top += step) {
+      for (let top = TALK_TOP; top + h <= CHAPTER_HEIGHT; top += step) {
         for (let left = step; left + w <= size.width - step; left += step) {
           const score = rate(left, top);
           if (best && score <= best.score) continue;
