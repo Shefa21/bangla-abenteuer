@@ -21,7 +21,7 @@ export function WordsPage() {
       <section className="px-5 py-10">
         <div className="pixel-box flex flex-col gap-5 bg-paper px-5 py-10 text-center">
           <h1 className="font-pixel text-base leading-relaxed">Dein Wörterbuch</h1>
-          <p className="text-lg">Noch ist es leer. Nach deiner ersten Runde stehen hier die ersten sechs Wörter.</p>
+          <p className="text-lg">Noch ist es leer. Nach deiner ersten Runde stehen hier deine ersten Wörter.</p>
           <Link href="/" className="pixel-button bg-emerald text-white">
             Zum Pfad
           </Link>

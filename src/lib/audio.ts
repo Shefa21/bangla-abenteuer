@@ -1,12 +1,16 @@
 import manifest from "@/generated/audio-manifest.json";
 import type { Spoken } from "@/data/types";
-import { isSlowSpeech } from "./progress";
+import { getPlayer, isSlowSpeech } from "./progress";
 
 const recordings: Record<string, string> = manifest;
 
+/** What the learner says can also be recorded in a man's voice ("l01-d2@m"), for the player in the T-shirt. */
+export const MALE = "@m";
+
 /** The address of a recording, or null while there is none. */
 export function recordingOf(item: Spoken): string | null {
-  return recordings[item.id] ?? null;
+  const learner = "speaker" in item && item.speaker === "learner";
+  return (learner && getPlayer() === "shirt" ? recordings[item.id + MALE] : undefined) ?? recordings[item.id] ?? null;
 }
 
 /** Every new playback gets its own number, so older ones know they were replaced. */
@@ -94,7 +98,7 @@ export async function playItem(item: Spoken): Promise<boolean> {
   const mine = playback;
   const replaced = () => playback !== mine;
 
-  const url = recordings[item.id];
+  const url = recordingOf(item);
   if (url) {
     try {
       recording = new Audio(url);

@@ -50,11 +50,13 @@ An "h" after a vowel only makes it longer. The open "ä"-like vowel is written "
 
 Every word, phrase, sentence and dialogue line has an audio button:
 
-1. Play a recording if it exists at `public/audio/{id}.mp3` or `.m4a`.
+1. Play a recording if it exists at `public/audio/{id}.mp3` or `.m4a`. A line the learner says can also exist as `{id}@m.mp3` in a man's voice; the player in the T-shirt hears that one.
 2. Otherwise use the Web Speech API: `bn-BD`, then `bn-IN`.
 3. If the device has no Bangla voice, show a small friendly tip in German. Never fail silently.
 
 Lines with the learner's name are never recorded, because a recording cannot say every name.
+
+Until a native speaker records them, the lesson recordings are made with the open voice model Indic Parler-TTS (AI4Bharat, Apache 2.0): Aditi for women and for words, phrases and sentences, Arjun for men. A native speaker's recording simply replaces the file with the same name.
 
 A script generates a list of the existing audio files before each build, so the app never requests missing files. Provide `npm run audio:missing`, which lists item IDs without a recording next to their Bangla text and German meaning.
 

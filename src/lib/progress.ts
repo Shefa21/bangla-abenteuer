@@ -225,6 +225,10 @@ export function isSlowSpeech(): boolean {
   return read().slowSpeech;
 }
 
+export function getPlayer(): Player {
+  return read().player;
+}
+
 export function toggleFavorite(id: string) {
   const progress = read();
   const others = progress.favorites.filter((other) => other !== id);
