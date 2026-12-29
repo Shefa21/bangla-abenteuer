@@ -10,3 +10,6 @@ npm-debug.log*
 
 # created by "npm run audio:manifest" before every dev/build
 src/generated/
+
+# created by "npm run audio:manifest" for the service worker
+public/audio-list.json

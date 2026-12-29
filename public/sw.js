@@ -1,5 +1,6 @@
 // Keeps a complete copy of the app on the device, so it opens without internet.
 // Pages come from the internet first, so everybody gets new versions right away.
+// The recordings are kept apart and loaded in the background, so lessons can be heard without internet too.
 
 const PAGES = ["/", "/lektion", "/ueben", "/hoeren", "/woerter", "/notizen", "/optionen", "/datenschutz", "/impressum"];
 const PREFIX = "app-";
@@ -7,13 +8,16 @@ const PREFIX = "app-";
 const COMPLETE = "/complete";
 /** After this long on a bad connection, the copy opens instead. */
 const PATIENCE = 4000;
+/** Every recording, with its version. Written by "npm run audio:manifest". */
+const AUDIO_LIST = "/audio-list.json";
+const AUDIO = "recordings";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(update().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(self.clients.claim().then(() => saveRecordings()));
 });
 
 self.addEventListener("fetch", (event) => {
@@ -23,6 +27,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") event.respondWith(openPage(event, url.pathname));
   // The names of these files change with their content, so a copy is never out of date.
   else if (url.pathname.startsWith("/_next/static/")) event.respondWith(getFile(request));
+  else if (url.pathname.startsWith("/audio/")) event.respondWith(playRecording(request, url.pathname));
 });
 
 async function openPage(event, path) {
@@ -33,7 +38,7 @@ async function openPage(event, path) {
     return response;
   });
   if (!saved) return fresh.catch(async () => (await copy?.match("/")) ?? Response.error());
-  event.waitUntil(fresh.catch(() => {}));
+  event.waitUntil(fresh.then(() => saveRecordings()).catch(() => {}));
   const late = new Promise((resolve) => setTimeout(() => resolve(saved.clone()), PATIENCE));
   return Promise.race([fresh, late]).catch(() => saved);
 }
@@ -115,4 +120,59 @@ async function load(path) {
 async function fingerprint(text) {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(hash)].slice(0, 8).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function playRecording(request, path) {
+  const saved = await (await caches.open(AUDIO)).match(path);
+  if (!saved) return fetch(request);
+  // Safari asks for the recording in pieces.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
+  if (!range) return saved;
+  const blob = await saved.blob();
+  const start = range[1] ? Number(range[1]) : Math.max(0, blob.size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), blob.size - 1) : blob.size - 1;
+  return new Response(blob.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      "Content-Type": saved.headers.get("Content-Type") ?? "audio/mpeg",
+      "Content-Range": `bytes ${start}-${end}/${blob.size}`,
+      "Content-Length": String(end - start + 1),
+      "Accept-Ranges": "bytes",
+    },
+  });
+}
+
+let recordingsChecked = 0;
+let savingRecordings = null;
+
+/** Loads every recording that is missing or has changed, a few at a time. What is done stays done if the connection drops. */
+function saveRecordings() {
+  if (Date.now() - recordingsChecked < 10 * 60 * 1000) return Promise.resolve();
+  savingRecordings ??= loadRecordings()
+    .then(() => (recordingsChecked = Date.now()))
+    .catch(() => {})
+    .finally(() => (savingRecordings = null));
+  return savingRecordings;
+}
+
+async function loadRecordings() {
+  const list = await (await fetch(AUDIO_LIST, { cache: "no-store" })).json();
+  const store = await caches.open(AUDIO);
+  for (const request of await store.keys()) {
+    if (!(new URL(request.url).pathname in list)) await store.delete(request);
+  }
+  const missing = [];
+  for (const [path, version] of Object.entries(list)) {
+    if ((await store.match(path))?.headers.get("X-Version") !== version) missing.push([path, version]);
+  }
+  const next = async () => {
+    for (let job = missing.shift(); job; job = missing.shift()) {
+      const [path, version] = job;
+      const response = await fetch(`${path}?v=${version}`);
+      if (!response.ok) continue;
+      const headers = { "Content-Type": response.headers.get("Content-Type") ?? "audio/mpeg", "X-Version": version };
+      await store.put(path, new Response(await response.blob(), { headers }));
+    }
+  };
+  await Promise.all([next(), next(), next(), next()]);
 }
