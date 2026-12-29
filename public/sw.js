@@ -17,7 +17,13 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim().then(() => saveRecordings()));
+  event.waitUntil(self.clients.claim());
+});
+
+// The page asks for this once it is open. The download must never be part of "activate":
+// until that is over, every request of the page would wait.
+self.addEventListener("message", (event) => {
+  if (event.data === "save-recordings") event.waitUntil(saveRecordings());
 });
 
 self.addEventListener("fetch", (event) => {

@@ -47,9 +47,14 @@ export function startInstall() {
   });
   // While developing, a saved copy would only hide changes.
   if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {
-      // The app works without it, just not offline.
-    });
+    navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .then(() => navigator.serviceWorker.ready)
+      // Loads the recordings in the background, so lessons can be heard offline.
+      .then((registration) => registration.active?.postMessage("save-recordings"))
+      .catch(() => {
+        // The app works without it, just not offline.
+      });
   }
 }
 
