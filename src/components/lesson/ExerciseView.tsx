@@ -8,6 +8,7 @@ import { AudioButton } from "../AudioButton";
 import { Phonetic } from "../Phonetic";
 import { Character } from "./Character";
 import { Bubble } from "./DialogueView";
+import { Speak } from "./Speak";
 
 interface Shared {
   answered: boolean;
@@ -18,6 +19,7 @@ interface Shared {
 interface Props extends Shared {
   exercise: Exercise;
   onCannotListen: () => void;
+  onCannotSpeak: () => void;
 }
 
 const headings: Record<Exercise["type"], string> = {
@@ -28,15 +30,18 @@ const headings: Record<Exercise["type"], string> = {
   reply: "Was antwortest du?",
   pairs: "Was gehört zusammen?",
   order: "Baue den Satz!",
+  speak: "Sprich nach!",
 };
 
-export function ExerciseView({ exercise, answered, onAnswer, onCannotListen }: Props) {
+export function ExerciseView({ exercise, answered, onAnswer, onCannotListen, onCannotSpeak }: Props) {
   const heading = exercise.type === "order" && exercise.unit === "syllable" ? "Baue das Wort!" : headings[exercise.type];
   return (
     <section className="flex flex-col gap-5">
       <h1 className="font-pixel text-base leading-relaxed">{heading}</h1>
       {exercise.type === "pairs" ? (
         <Pairs exercise={exercise} answered={answered} onAnswer={onAnswer} />
+      ) : exercise.type === "speak" ? (
+        <Speak exercise={exercise} answered={answered} onAnswer={onAnswer} onCannotSpeak={onCannotSpeak} />
       ) : exercise.type === "order" ? (
         <Order exercise={exercise} answered={answered} onAnswer={onAnswer} />
       ) : (

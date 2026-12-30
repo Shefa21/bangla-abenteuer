@@ -93,7 +93,7 @@ function speak(speech: SpeechSynthesis, voice: SpeechSynthesisVoice, text: strin
  * Plays a recording, or a Bangla voice of the device.
  * Resolves to false if nothing could be heard, so the UI can show a tip.
  */
-export async function playItem(item: Spoken): Promise<boolean> {
+export async function playItem(item: Spoken, onEnd?: () => void): Promise<boolean> {
   stopAudio();
   const mine = playback;
   const replaced = () => playback !== mine;
@@ -103,6 +103,7 @@ export async function playItem(item: Spoken): Promise<boolean> {
     try {
       recording = new Audio(url);
       recording.playbackRate = isSlowSpeech() ? 0.75 : 1;
+      if (onEnd) recording.onended = onEnd;
       await recording.play();
       return true;
     } catch {
@@ -110,7 +111,7 @@ export async function playItem(item: Spoken): Promise<boolean> {
     }
   }
 
-  return speakWithDevice(item.bangla, isSlowSpeech() ? 0.6 : 0.85, replaced);
+  return speakWithDevice(item.bangla, isSlowSpeech() ? 0.6 : 0.85, replaced, onEnd);
 }
 
 /** A longer text, read by the device. Call stopAudio() before. Resolves to false if nothing could be heard. */

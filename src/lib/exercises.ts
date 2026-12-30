@@ -3,7 +3,7 @@ import type { BossLevel, DialogueLine, Item, Level, Spoken, TeachingLevel } from
 import { shuffle } from "./random.ts";
 import { plainPhonetic, sensesOf, syllablesOf, wordsOf } from "./text.ts";
 
-export type ExerciseType = "meaning" | "phonetic" | "pairs" | "order" | "gap" | "listen" | "reply";
+export type ExerciseType = "meaning" | "phonetic" | "pairs" | "order" | "gap" | "listen" | "reply" | "speak";
 
 export interface Option {
   id: string;
@@ -52,7 +52,12 @@ export interface OrderExercise extends Base {
   answers: string[][];
 }
 
-export type Exercise = ChoiceExercise | GapExercise | ReplyExercise | PairsExercise | OrderExercise;
+/** Listen, record yourself, and compare. The learner judges it, so it can never be wrong. */
+export interface SpeakExercise extends Base {
+  type: "speak";
+}
+
+export type Exercise = ChoiceExercise | GapExercise | ReplyExercise | PairsExercise | OrderExercise | SpeakExercise;
 
 /** Everything exercises are made from: only what the learner has already seen. */
 export interface Material {
@@ -220,20 +225,20 @@ function planFor(round: number, boss: boolean, material: Material): Plan {
   const count = boss ? 8 : round === 0 ? Math.max(5, words.length - 1) : 5;
   const all = (pool: Spoken[]) => ({ meaning: pool, phonetic: pool, listen: pool, pairs: pool, order: pool, gap: pool });
   if (round === 0) {
-    return { count, always: ["pairs", "meaning", "phonetic", "order"], fill: ["listen", "meaning", "phonetic", "pairs", "order"], pools: all(words) };
+    return { count, always: ["pairs", "meaning", "phonetic", "order", "speak"], fill: ["listen", "meaning", "phonetic", "pairs", "order"], pools: { ...all(words), speak: words } };
   }
   if (round === 1) {
     const pool = boss ? [...phrases, ...sentences] : phrases;
-    return { count, always: ["gap", "order", "meaning", "pairs"], fill: ["listen", "phonetic", "gap", "order", "meaning"], pools: { ...all(pool), pairs: phrases } };
+    return { count, always: ["gap", "order", "meaning", "pairs", "speak"], fill: ["listen", "phonetic", "gap", "order", "meaning"], pools: { ...all(pool), pairs: phrases, speak: pool } };
   }
   const talk = boss ? dialogue : sentences;
   const replies = dialogue.filter((line) => line.wrongReplies);
   return {
     count,
-    always: boss ? ["reply", "reply", "reply", "gap", "order", "meaning"] : ["reply", "reply", "gap", "order"],
+    always: boss ? ["reply", "reply", "reply", "gap", "order", "meaning", "speak"] : ["reply", "reply", "gap", "order", "speak"],
     fill: ["listen", "meaning", "phonetic", "gap", "order"],
     // Taking apart lines of several sentences makes no sense, so order stays with the sentences.
-    pools: { ...all(talk), pairs: [], order: sentences, gap: [...sentences], reply: replies },
+    pools: { ...all(talk), pairs: [], order: sentences, gap: [...sentences], reply: replies, speak: sentences },
   };
 }
 
@@ -270,6 +275,9 @@ export function buildExercise(type: ExerciseType, item: Spoken, material: Materi
       return pairs(item, partners, material);
     case "reply":
       return reply(item, material);
+    case "speak":
+      // Without something to listen to there is nothing to compare with.
+      return material.isAudible(item) ? { type: "speak", item } : null;
   }
 }
 

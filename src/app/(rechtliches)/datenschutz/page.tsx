@@ -97,11 +97,18 @@ export default function DatenschutzPage() {
 
       <LegalSection title="Wenn du dir etwas anhörst">
         <p>
-          Zum Vorlesen nutzt die App eine Stimme deines Browsers oder Geräts. Einige Browser schicken den Text dafür an ihren Hersteller, zum Beispiel Microsoft oder Google. Es geht
-          nur um das Wort oder den Satz, den du antippst. Manchmal steht darin der Name, den du eingegeben hast. Das passiert erst, wenn du etwas abspielst. Darauf, was dein Browser dabei macht,
+          Die meisten Wörter und Sätze spielt die App als Aufnahme ab, die in der App selbst liegt. Nur wo es keine Aufnahme gibt, nutzt sie eine Stimme deines Browsers oder Geräts.
+          Einige Browser schicken den Text dafür an ihren Hersteller, zum Beispiel Microsoft oder Google. Es geht nur um das Wort oder den Satz, den du antippst. Manchmal steht darin der Name, den du eingegeben hast. Das passiert erst, wenn du etwas abspielst. Darauf, was dein Browser dabei macht,
           habe ich keinen Einfluss.
         </p>
         <p>Rechtsgrundlage ist mein berechtigtes Interesse daran, dass du die Aussprache hören kannst (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      </LegalSection>
+
+      <LegalSection title="Wenn du nachsprichst">
+        <p>
+          Bei „Sprich nach!“ nimmt die App deine Stimme mit dem Mikrofon auf, aber nur, wenn du auf „Aufnehmen“ tippst und dein Browser die Erlaubnis dafür hat. Die Aufnahme bleibt im
+          Arbeitsspeicher deines Geräts, damit du sie mit der App vergleichen kannst. Sie wird nicht gespeichert, nicht übertragen und ist weg, sobald die Übung vorbei ist.
+        </p>
       </LegalSection>
 
       <LegalSection title="Wenn du mir schreibst">

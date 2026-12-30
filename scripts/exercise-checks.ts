@@ -49,6 +49,7 @@ export function check(exercise: Exercise, material: Material, name: string) {
     }
     return;
   }
+  if (exercise.type === "speak") return;
 
   assert.ok(exercise.options.length >= 3, `${name}: too few answers`);
   assert.equal(exercise.options.filter((option) => option.correct).length, 1, `${name}: not exactly one right answer`);

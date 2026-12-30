@@ -11,7 +11,17 @@ import { everything, forEveryRound, levels } from "./exercise-checks.ts";
 test("listening comes up when there is audio", () => {
   const types = new Set<string>();
   forEveryRound(true, (level, round, material) => createExercises(round, level.kind === "boss", material).forEach((exercise) => types.add(exercise.type)));
-  assert.deepEqual([...types].sort(), ["gap", "listen", "meaning", "order", "pairs", "phonetic", "reply"]);
+  assert.deepEqual([...types].sort(), ["gap", "listen", "meaning", "order", "pairs", "phonetic", "reply", "speak"]);
+});
+
+test("every round has one speaking exercise when there is audio, and none without", () => {
+  forEveryRound(true, (level, round, material) => {
+    const speaking = createExercises(round, level.kind === "boss", material).filter((exercise) => exercise.type === "speak");
+    assert.equal(speaking.length, 1, `level ${level.number}, round ${round + 1}`);
+  });
+  forEveryRound(false, (level, round, material) => {
+    assert.ok(!createExercises(round, level.kind === "boss", material).some((exercise) => exercise.type === "speak"));
+  });
 });
 
 test("the name is filled in everywhere and stays in one piece", () => {

@@ -189,6 +189,7 @@ Opening a level shows its situation and its 3 rounds. Progress is saved after ea
 | `gap` | fill the gap in a phrase |
 | `listen` | listen and choose; left out if no audio is available, and learners can swap it for another exercise when they cannot listen |
 | `reply` | choose the right reply in a dialogue |
+| `speak` | listen, record yourself, then "Vergleichen" plays the app's recording and the learner's one after the other; the learner decides with "Ja, klingt ähnlich" or records again. One in every round of every level, left out if no audio is available. It is never wrong. "Ich kann gerade nicht sprechen" swaps it for another exercise, and leaves speaking out of the next rounds too until the app is reloaded. Without a microphone or its permission, the learner says it aloud and taps "Laut nachgesprochen". The recording stays in memory on the device (`src/lib/microphone.ts`) and is never saved or sent. Automatic checking would need a paid speech service: the free Gemini key may not be used for users in the EU, and iPhones may not understand Bangla. |
 
 - Each exercise has exactly one clearly correct answer. Items with the same or a similar meaning are never offered against each other (`similar`). Wrong replies are chosen by hand (`wrongReplies`), and other correct word orders are accepted (`alsoCorrect`).
 - A wrong answer gets kind German feedback with the right answer, and comes back at the end of the round. Nobody can ever fail a round.

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Spoken } from "@/data/types";
 import type { Exercise, Material } from "@/lib/exercises";
-import { answerRun, skipListening, startRun } from "@/lib/round";
+import { answerRun, skipListening, skipSpeaking, startRun } from "@/lib/round";
 import { ExerciseView } from "./ExerciseView";
 import { Feedback } from "./Feedback";
 import { RoundFrame } from "./RoundFrame";
@@ -20,9 +20,12 @@ interface Props {
   onDone: (missed: ReadonlySet<string>) => void;
 }
 
+/** Once the learner cannot speak, the next rounds leave speaking out too, until the app is opened again. */
+let speakingOff = false;
+
 /** Goes through exercises until every one of them was right. */
 export function ExercisePlayer({ exercises, material, label, closeHref, closeLabel, pagesBefore = 0, onDone }: Props) {
-  const [run, setRun] = useState(() => startRun(exercises));
+  const [run, setRun] = useState(() => (speakingOff ? skipSpeaking(startRun(exercises), undefined, material) : startRun(exercises)));
   /** How many exercises were shown; also remounts the exercise when one comes back. */
   const [shown, setShown] = useState(1);
   const [lastType, setLastType] = useState<Exercise["type"]>();
@@ -68,6 +71,11 @@ export function ExercisePlayer({ exercises, material, label, closeHref, closeLab
         }}
         onCannotListen={() => {
           setRun(skipListening(run, lastType, material));
+          setShown(shown + 1);
+        }}
+        onCannotSpeak={() => {
+          speakingOff = true;
+          setRun(skipSpeaking(run, lastType, material));
           setShown(shown + 1);
         }}
       />
