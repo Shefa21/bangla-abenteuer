@@ -45,11 +45,14 @@ test("each round opens the next one, and the third star opens the next level", (
 });
 
 test("levels without content are placeholders, and numbers outside the path are locked", () => {
-  const stars = starsUpTo(lastWritten);
-  assert.equal(currentLevel(stars), lastWritten + 1);
-  assert.equal(getAccess(lastWritten + 1, stars), "placeholder");
-  assert.equal(getRoundAccess(lastWritten + 1, 0, stars), "placeholder");
-  assert.equal(getAccess(lastWritten + 2, stars), "locked");
+  // Only while the path still has levels without content.
+  if (lastWritten + 2 <= TOTAL_LEVELS) {
+    const stars = starsUpTo(lastWritten);
+    assert.equal(currentLevel(stars), lastWritten + 1);
+    assert.equal(getAccess(lastWritten + 1, stars), "placeholder");
+    assert.equal(getRoundAccess(lastWritten + 1, 0, stars), "placeholder");
+    assert.equal(getAccess(lastWritten + 2, stars), "locked");
+  }
   for (const number of [0, -1, 1.5, TOTAL_LEVELS + 1, NaN]) assert.equal(getAccess(number, starsUpTo(TOTAL_LEVELS)), "locked");
   for (const round of [-1, 3, 0.5, NaN]) assert.equal(getRoundAccess(1, round, { 1: full }), "locked");
 });
@@ -93,7 +96,7 @@ test("old test data starts fresh, and broken data is repaired and kept as a back
   assert.equal(app.parseProgress("not json").damaged, true);
 
   const mixed = app.parseProgress(
-    JSON.stringify({ version: 2, stars: { 1: full, 2: [day, "gestern"], 3: [], 61: full, 4: [day, day, day, day] }, activeDays: [day, 5], showBangla: false }),
+    JSON.stringify({ version: 2, stars: { 1: full, 2: [day, "gestern"], 3: [], 101: full, 4: [day, day, day, day] }, activeDays: [day, 5], showBangla: false }),
   );
   assert.deepEqual(mixed, { progress: { ...defaults, version: 2, name: "", stars: { 1: full }, activeDays: [day], showBangla: false }, damaged: true });
 

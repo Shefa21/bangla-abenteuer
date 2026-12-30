@@ -1,5 +1,5 @@
 /** The shape of the course. Kept free of imports so scripts can use it too. */
-export const TOTAL_LEVELS = 60;
+export const TOTAL_LEVELS = 100;
 export const LEVELS_PER_CHAPTER = 5;
 export const ROUNDS_PER_LEVEL = 3;
 export const XP_PER_STAR = 10;

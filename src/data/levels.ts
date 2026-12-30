@@ -8,6 +8,16 @@ import { chapter07 } from "./levels/chapter-07.ts";
 import { chapter08 } from "./levels/chapter-08.ts";
 import { chapter09 } from "./levels/chapter-09.ts";
 import { chapter10 } from "./levels/chapter-10.ts";
+import { chapter11 } from "./levels/chapter-11.ts";
+import { chapter12 } from "./levels/chapter-12.ts";
+import { chapter13 } from "./levels/chapter-13.ts";
+import { chapter14 } from "./levels/chapter-14.ts";
+import { chapter15 } from "./levels/chapter-15.ts";
+import { chapter16 } from "./levels/chapter-16.ts";
+import { chapter17 } from "./levels/chapter-17.ts";
+import { chapter18 } from "./levels/chapter-18.ts";
+import { chapter19 } from "./levels/chapter-19.ts";
+import { chapter20 } from "./levels/chapter-20.ts";
 import type { Level } from "./types.ts";
 
 /**
@@ -26,4 +36,14 @@ export const levels: Level[] = [
   ...chapter08,
   ...chapter09,
   ...chapter10,
+  ...chapter11,
+  ...chapter12,
+  ...chapter13,
+  ...chapter14,
+  ...chapter15,
+  ...chapter16,
+  ...chapter17,
+  ...chapter18,
+  ...chapter19,
+  ...chapter20,
 ];
