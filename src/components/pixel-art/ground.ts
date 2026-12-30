@@ -5,6 +5,7 @@ import { biomeArt } from "./biomes";
 import type { GroundStyle, Motif } from "./biomes/types";
 import { lookOf } from "./looks";
 import { Grid, color, hash, ramp, smoothNoise, toRgba, type Color } from "./grid";
+import { planks } from "./palette";
 
 /** Size of one ground tile; every tile holds at most one motif. */
 const TILE = 8;
@@ -12,6 +13,8 @@ const TILE = 8;
 const dirt = ramp("#d9b27c #c79a64 #a97b4c #7d5637");
 const cobbles = [ramp("#f7ead0 #e4cda4 #c3a679"), ramp("#efe2d3 #d3c1b0 #ad9a8c"), ramp("#fbe0c8 #e9c0a0 #c6967a")];
 const trailEdge = color("#5f4330");
+/** Rails and posts of the bridges where the trail crosses water. */
+const rail = color("#5c3a22");
 
 /** The ground of a chapter and the colours of its season. */
 interface Surface {
@@ -95,11 +98,16 @@ export function drawGround(chapter: number, size: MapSize): Grid {
     }
   }
 
-  drawTrail(grid, chapter, size, top, middle);
+  const wet = (px: number, y: number) => {
+    const x = px - middle;
+    return surfaceAt(x, y).style.water?.(x, top + y) ?? false;
+  };
+  drawTrail(grid, chapter, size, top, middle, wet);
   return grid;
 }
 
-function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, middle: number) {
+/** `wet` says whether there is water at a pixel of this chapter; the trail crosses it on a wooden bridge. */
+function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, middle: number, wet: (px: number, y: number) => boolean) {
   const { scale } = size;
   const half = trailHalf(size) / scale;
   const first = nodeY(1) / scale;
@@ -111,6 +119,16 @@ function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, midd
     if (number >= 1 && number <= TOTAL_LEVELS) places.push([trailX(nodeY(number), size) / scale, nodeY(number) / scale]);
   }
 
+  // A row of the trail becomes a bridge if any of it is over water, and a little before and after, so it starts on land.
+  const overWater = Array.from({ length: grid.h }, (_, y) => {
+    const gy = top + y;
+    if (gy < first || gy > last) return false;
+    const centre = trailX(gy * scale, size) / scale;
+    for (let dx = -half - 2; dx <= half + 2; dx += 2) if (wet(Math.round(centre + dx), y)) return true;
+    return false;
+  });
+  const bridged = overWater.map((_, y) => overWater.slice(Math.max(0, y - 3), y + 4).some(Boolean));
+
   for (let y = 0; y < grid.h; y++) {
     const gy = top + y;
     const centre = trailX(gy * scale, size) / scale;
@@ -121,6 +139,11 @@ function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, midd
       if (distance > half + 4) continue;
 
       const x = px - middle;
+      // A bridge, or a wooden deck where a level stands in the water
+      if ((bridged[y] || wet(px, y)) && distance <= half + 1) {
+        grid.set(px, y, plank(x, gy, half - distance));
+        continue;
+      }
       const fromEdge = half - distance + (smoothNoise(x, gy, 5, 30) - 0.5) * 2.6;
       if (fromEdge < -1.2) continue;
       if (fromEdge < 0) {
@@ -131,6 +154,17 @@ function drawTrail(grid: Grid, chapter: number, size: MapSize, top: number, midd
       grid.set(px, y, cobble(x, gy, fromEdge));
     }
   }
+}
+
+/** Boards across the trail with dark gaps, and a rail with posts along both edges. */
+function plank(x: number, y: number, fromEdge: number): Color {
+  if (fromEdge < 2) return fromEdge < 1 || y % 9 < 2 ? rail : planks[4]!;
+  const row = Math.floor(y / 4);
+  if (y % 4 === 3) return planks[4]!;
+  // Boards are as long as the bridge is wide, with a joint here and there
+  if ((x + Math.floor(hash(row, 0, 61) * 30)) % 31 === 0) return planks[4]!;
+  const tone = Math.floor(hash(row, Math.floor((x + hash(row, 1, 62) * 30) / 31), 63) * 3) + 1;
+  return y % 4 === 0 ? planks[tone - 1]! : planks[tone]!;
 }
 
 /** Rounded stones of different sizes, set in dirt. */
