@@ -18,6 +18,11 @@ import { chapter17 } from "./levels/chapter-17.ts";
 import { chapter18 } from "./levels/chapter-18.ts";
 import { chapter19 } from "./levels/chapter-19.ts";
 import { chapter20 } from "./levels/chapter-20.ts";
+import { chapter21 } from "./levels/chapter-21.ts";
+import { chapter22 } from "./levels/chapter-22.ts";
+import { chapter23 } from "./levels/chapter-23.ts";
+import { chapter24 } from "./levels/chapter-24.ts";
+import { chapter25 } from "./levels/chapter-25.ts";
 import type { Level } from "./types.ts";
 
 /**
@@ -46,4 +51,9 @@ export const levels: Level[] = [
   ...chapter18,
   ...chapter19,
   ...chapter20,
+  ...chapter21,
+  ...chapter22,
+  ...chapter23,
+  ...chapter24,
+  ...chapter25,
 ];

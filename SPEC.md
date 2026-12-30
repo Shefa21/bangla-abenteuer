@@ -1,6 +1,6 @@
 # SPEC: Bangla-Abenteuer
 
-A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla. Learners pick up everyday spoken Bangla through a playful, 100-level pixel-art adventure, and the dialogues use their own name.
+A mobile-first PWA for Vercel, for any German speaker who wants to learn Bangla. Learners pick up everyday spoken Bangla through a playful, 125-level pixel-art adventure, and the dialogues use their own name.
 
 ## 1. Rules for working on this project
 
@@ -34,7 +34,7 @@ Use one consistent system everywhere:
 |---|---|---|
 | English "sh" | sch | |
 | English "ch" | tsch | |
-| English "j" | dsch | |
+| English "j" | dsch | Only জার্মানি is written "Germany" |
 | English "y" | j | as in "ja" |
 | sharp s | ss | "ssa-lam"; a single s sounds voiced to Germans |
 | voiced z | s | never write z, Germans read it as "ts" |
@@ -95,8 +95,8 @@ A script generates a list of the existing audio files before each build, so the 
 ## 8. The path (`Pfad`)
 
 **Structure**
-- 100 levels, `Level 1` to `Level 100`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: learners can do as much as they like in one day.
-- 20 chapters of 5 levels, two rounds through the 10 biomes. After the last biome they start again with harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
+- 125 levels, `Level 1` to `Level 125`, on a vertically scrolling S-curve trail. A level is not tied to a calendar day: learners can do as much as they like in one day.
+- 25 chapters of 5 levels: two rounds through the 10 biomes, then chapters with a theme of their own: festivals and national days, the learner's family, shopping, wishes and dreams, and neighbours and childhood. After the last biome they start again with harder content on the same themes, and the chapter title gets a "II". Chapters are defined in data and have a sticky header card.
 - Levels 1-4 of each chapter teach new content. Level 5 is a **boss level**: it teaches nothing new and reviews the chapter with a longer dialogue and mixed exercises.
 - Every level has 3 rounds, and every round earns a star (section 9).
 - The path starts with greetings: chapter 1 covers a good morning with tea at Shefa's place, visiting her parents, introducing yourself, and saying goodbye.
@@ -127,7 +127,7 @@ A script generates a list of the existing audio files before each build, so the 
 - Locked: weathered stone with a padlock, sandstone by day and slate by night
 - The current and completed levels show their 3 stars
 
-Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level the learner is on, such as `Level 12 / 100`.
+Every new star brings a floating `+10 XP`. The third one completes the level: pixel confetti, the next node popping open, and an updated counter. The counter shows the level the learner is on, such as `Level 12 / 125`.
 
 **The world:** a lively, cozy 16-bit game world, never an empty or static background.
 
@@ -279,7 +279,7 @@ interface Dialogue {
 
 interface TeachingLevel {
   kind: "teach";
-  number: number;          // position on the path, 1-100
+  number: number;          // position on the path, 1-125
   title: string;           // German
   situation: string;       // German, one or two sentences
   words: Item[];           // 6
@@ -308,7 +308,7 @@ interface BossLevel {
 ## 14. Build phases
 
 1. **Working core:** setup, config, data types, chapter 1 (levels 1-5), path with unlocking and rounds, lesson flow, saved progress, audio with fallback. Simple placeholder scenery.
-2. **Content:** chapters 2-20 (levels 6-100), chapter by chapter with a review after each. No app code changes.
+2. **Content:** chapters 2-25 (levels 6-125), chapter by chapter with a review after each. No app code changes.
 3. **Practice:** words and dictionary, notes, settings, export and import. (Done.)
 4. **Polish:** pixel scenery, animations, sounds, dark mode, PWA and offline support.
 

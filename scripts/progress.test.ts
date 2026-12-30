@@ -96,7 +96,7 @@ test("old test data starts fresh, and broken data is repaired and kept as a back
   assert.equal(app.parseProgress("not json").damaged, true);
 
   const mixed = app.parseProgress(
-    JSON.stringify({ version: 2, stars: { 1: full, 2: [day, "gestern"], 3: [], 101: full, 4: [day, day, day, day] }, activeDays: [day, 5], showBangla: false }),
+    JSON.stringify({ version: 2, stars: { 1: full, 2: [day, "gestern"], 3: [], 126: full, 4: [day, day, day, day] }, activeDays: [day, 5], showBangla: false }),
   );
   assert.deepEqual(mixed, { progress: { ...defaults, version: 2, name: "", stars: { 1: full }, activeDays: [day], showBangla: false }, damaged: true });
 

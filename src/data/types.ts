@@ -64,7 +64,7 @@ export interface VoiceMessage extends Spoken {
 }
 
 interface LevelBase {
-  /** Position on the path, 1-100. */
+  /** Position on the path, 1-125. */
   number: number;
   /** German */
   title: string;

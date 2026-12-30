@@ -149,7 +149,7 @@ export const chapter12: Level[] = [
       lines: [
         { id: "l59-d1", speaker: "subah", germanPhonetic: "**dost**, **e**-i-ta **go**-pon **ko**-tha.", bangla: "দোস্ত, এইটা গোপন কথা।", german: "Du, das ist ein Geheimnis." },
         { id: "l59-d2", speaker: "learner", germanPhonetic: "**at**-tscha, **bo**-lo!", bangla: "আচ্ছা, বলো!", german: "Okay, erzähl!", wrongReplies: ["l21-p4", "l31-p4"] },
-        { id: "l59-d3", speaker: "subah", germanPhonetic: "**ah**-mi **dschar**-ma-ni-te **dscha**-bo, **por**-te!", bangla: "আমি জার্মানিতে যাবো, পড়তে!", german: "Ich gehe nach Deutschland, zum Studieren!" },
+        { id: "l59-d3", speaker: "subah", germanPhonetic: "**ah**-mi **Germany**-te **dscha**-bo, **por**-te!", bangla: "আমি জার্মানিতে যাবো, পড়তে!", german: "Ich gehe nach Deutschland, zum Studieren!" },
         { id: "l59-d4", speaker: "subah", germanPhonetic: "**ka**-u-ke **bol**-be **na**!", bangla: "কাউকে বলবে না!", german: "Sag es niemandem!" },
         { id: "l59-d5", speaker: "learner", germanPhonetic: "**na**, **na**! **ah**-mi **schob**-scho-mo-i **to**-mar **pa**-sche **ah**-tschi.", bangla: "না, না! আমি সবসময় তোমার পাশে আছি।", german: "Nein, nein! Ich bin immer für dich da.", wrongReplies: ["l12-p4", "l47-p1"] },
         { id: "l59-d6", speaker: "subah", germanPhonetic: "**to**-ma-ke **bisch**-schasch **ko**-ri, **dost**!", bangla: "তোমাকে বিশ্বাস করি, দোস্ত!", german: "Ich vertraue dir, Kumpel!" },
@@ -174,7 +174,7 @@ export const chapter12: Level[] = [
         { id: "l60-d8", speaker: "fahim", germanPhonetic: "**thik** **ah**-tsche! **tscho**-lo **ko**-tha **bo**-li.", bangla: "ঠিক আছে! চলো কথা বলি।", german: "Schon gut! Lass uns reden." },
         { id: "l60-d9", speaker: "subah", germanPhonetic: "**ah**-mi **ek**-ta **go**-pon **ko**-tha **bol**-bo …", bangla: "আমি একটা গোপন কথা বলবো …", german: "Ich erzähle euch ein Geheimnis …" },
         { id: "l60-d10", speaker: "learner", germanPhonetic: "**bo**-lo! **am**-ra **ka**-u-ke **bol**-bo **na**!", bangla: "বলো! আমরা কাউকে বলবো না!", german: "Erzähl! Wir sagen es niemandem!", wrongReplies: ["l29-p1", "l33-p1"] },
-        { id: "l60-d11", speaker: "subah", germanPhonetic: "**ah**-mi **dschar**-ma-ni-te **dscha**-bo!", bangla: "আমি জার্মানিতে যাবো!", german: "Ich gehe nach Deutschland!" },
+        { id: "l60-d11", speaker: "subah", germanPhonetic: "**ah**-mi **Germany**-te **dscha**-bo!", bangla: "আমি জার্মানিতে যাবো!", german: "Ich gehe nach Deutschland!" },
         { id: "l60-d12", speaker: "anika", germanPhonetic: "**bah**! **am**-ra **schob**-scho-mo-i **to**-mar **pa**-sche **ah**-tschi!", bangla: "বাহ! আমরা সবসময় তোমার পাশে আছি!", german: "Wow! Wir sind immer für dich da!" },
       ],
     },

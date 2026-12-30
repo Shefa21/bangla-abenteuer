@@ -12,8 +12,8 @@ import { meer } from "./meer";
 import { notfall } from "./notfall";
 import type { BiomeArt } from "./types";
 
-/** Compliments and complaints happen in places the learner already knows, in another season. */
-const biomes: Record<string, BiomeArt> = { familie, freunde, essen, alltag, dhaka, notfall, meer, hochzeit, komplimente: freunde, meckern: dhaka };
+/** Compliments, complaints and the chapters after the two rounds happen in places the learner already knows, in another season. */
+const biomes: Record<string, BiomeArt> = { familie, freunde, essen, alltag, dhaka, notfall, meer, hochzeit, komplimente: freunde, meckern: dhaka, feste: hochzeit, zuhause: familie, einkaufen: essen, traeume: freunde, damals: alltag };
 
 export function biomeArt(biome: Biome): BiomeArt {
   const art = biomes[biome.id];

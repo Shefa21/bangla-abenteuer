@@ -46,7 +46,8 @@ function checkPhonetic(item: Spoken) {
   if (!/\*\*[^*\s]+\*\*/.test(text)) errors.push(`${item.id}: phonetics have no stressed syllable`);
   if (/\*/.test(text.replace(/\*\*[^*\s]+\*\*/g, ""))) errors.push(`${item.id}: unbalanced ** in phonetics`);
   // The spelling rules from section 3 of SPEC.md.
-  const wrong = plain.match(/[zvwyqx]|ph|ei|ie|eu|(?<![a-zäöü])s[tp]/i);
+  // "Germany" is the one word that keeps its English spelling: German speakers know it by sight.
+  const wrong = plain.replaceAll("Germany", "").match(/[zvwyqx]|ph|ei|ie|eu|(?<![a-zäöü])s[tp]/i);
   if (wrong) errors.push(`${item.id}: "${wrong[0]}" is not allowed in the phonetics "${plain}"`);
 }
 

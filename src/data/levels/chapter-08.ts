@@ -791,7 +791,7 @@ export const chapter08: Level[] = [
         {
           id: "l40-d8",
           speaker: "learner",
-          germanPhonetic: "**o**-a-la-i-kum **as**-ssa-lam! **ah**-mar **ba**-ri **dschar**-ma-ni.",
+          germanPhonetic: "**o**-a-la-i-kum **as**-ssa-lam! **ah**-mar **ba**-ri **Germany**.",
           bangla: "ওয়ালাইকুম আসসালাম! আমার বাড়ি জার্মানি।",
           german: "Guten Tag! Ich komme aus Deutschland.",
           wrongReplies: ["l33-p4", "l18-p1"],

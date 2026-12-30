@@ -459,11 +459,11 @@ export const chapter01: Level[] = [
       },
       {
         id: "l03-p4",
-        germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni",
+        germanPhonetic: "**ah**-mar **ba**-ri **Germany**",
         bangla: "আমার বাড়ি জার্মানি",
         german: "Ich komme aus Deutschland.",
         literal: "Mein Zuhause Deutschland",
-        tip: "„Dschar-ma-ni“ kommt vom englischen „Germany“. Und wieder ganz ohne „ist“: Bangla spart, wo es kann.",
+        tip: "Wie das englische „Germany“, mit weichem „Dsch“ am Anfang. Und wieder ganz ohne „ist“: Bangla spart, wo es kann.",
         register: "neutral",
         alsoCorrect: ["জার্মানি আমার বাড়ি"],
       },
@@ -479,7 +479,7 @@ export const chapter01: Level[] = [
       },
       {
         id: "l03-s2",
-        germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni, **ap**-nar **ba**-ri **ko**-tha-i?",
+        germanPhonetic: "**ah**-mar **ba**-ri **Germany**, **ap**-nar **ba**-ri **ko**-tha-i?",
         bangla: "আমার বাড়ি জার্মানি, আপনার বাড়ি কোথায়?",
         german: "Ich komme aus Deutschland, und woher kommen Sie?",
         tip: "Zwei Phrasen, ein Gespräch. Danach musst du nur noch nicken und zuhören.",
@@ -515,7 +515,7 @@ export const chapter01: Level[] = [
         {
           id: "l03-d3",
           speaker: "learner",
-          germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni. **ah**-mi **bang**-la **schikh**-tschi.",
+          germanPhonetic: "**ah**-mar **ba**-ri **Germany**. **ah**-mi **bang**-la **schikh**-tschi.",
           bangla: "আমার বাড়ি জার্মানি। আমি বাংলা শিখছি।",
           german: "Ich komme aus Deutschland. Ich lerne gerade Bangla.",
           wrongReplies: ["l02-p4", "l01-p1"],
@@ -777,7 +777,7 @@ export const chapter01: Level[] = [
         {
           id: "l05-d7",
           speaker: "learner",
-          germanPhonetic: "**ah**-mar **ba**-ri **dschar**-ma-ni. **ap**-nar **ba**-ri **ko**-tha-i?",
+          germanPhonetic: "**ah**-mar **ba**-ri **Germany**. **ap**-nar **ba**-ri **ko**-tha-i?",
           bangla: "আমার বাড়ি জার্মানি। আপনার বাড়ি কোথায়?",
           german: "Ich komme aus Deutschland. Woher kommen Sie?",
           wrongReplies: ["l01-p3", "l04-p2"],

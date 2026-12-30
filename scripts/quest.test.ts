@@ -76,7 +76,7 @@ test("a voice message counts once, but every time for the streak", async () => {
 
 test("progress from before the Hör-Challenge still opens, and nonsense is left out", () => {
   assert.deepEqual(parse({}).quests, []);
-  assert.deepEqual(parse({ quests: [3, 1, 3, 0, 21, 1.5, "2", null] }).quests, [1, 3]);
+  assert.deepEqual(parse({ quests: [3, 1, 3, 0, 999, 1.5, "2", null] }).quests, [1, 3]);
   assert.deepEqual(parse({ quests: "1" }).quests, []);
 });
 
