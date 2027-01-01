@@ -1,8 +1,14 @@
 # Bangla-Abenteuer
 
+**Live App:** [https://bangla-abenteuer.vercel.app/](https://bangla-abenteuer.vercel.app/)
+
 A mobile-first Progressive Web App (PWA) for German speakers learning everyday spoken **Bangladeshi Bangla** (standard spoken Dhaka Bangla) through a 125-level 16-bit pixel-art adventure.
 
 All UI copy, tips, and translations are written in natural German—no knowledge of English or Bangla script is required. Learners read German-style phonetics (with optional Bangla script), listen to bundled audio recordings offline, practice pronunciation by comparing their own voice, and review vocabulary with spaced repetition.
+
+## Demo
+
+https://github.com/user-attachments/assets/625523fe-72d8-40f2-9ebe-5bf4c1fa0b95
 
 ## Features
 
@@ -23,12 +29,12 @@ All UI copy, tips, and translations are written in natural German—no knowledge
 
 ## Getting Started
 
+Try the live app at [https://bangla-abenteuer.vercel.app/](https://bangla-abenteuer.vercel.app/), or run it locally:
+
 ```bash
 npm install
 npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Scripts
 
